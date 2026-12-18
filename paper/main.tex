@@ -1,0 +1,2257 @@
+\pdfoutput=1
+% Build: latexmk (settings in .latexmkrc; the PDF is build/main.pdf). Appearance is in preamble.tex.
+% Figures: figures/make_figures.py (reads data/seg, data/proof and data/num). Numbers and tables: make_tables.py,
+% which reads data/seg, data/proof, data/dseg, data/depth, data/hseg, data/bdepth and data/sub and writes
+% generated/results.tex and generated/table_*.tex.
+\documentclass[11pt, a4paper]{article}
+\input{preamble}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{proposition}{Proposition}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\T}{\mathbb{T}}
+\newcommand{\dd}{\mathrm{d}}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\Hil}{\mathcal{H}}
+\newcommand{\E}{\mathsf{E}}
+\newcommand{\Od}{\mathsf{O}}
+\newcommand{\cP}{\mathcal{P}}
+\newcommand{\cR}{\mathcal{R}}
+\newcommand{\sigs}{\varphi_6}
+\input{generated/results}
+% Address of the repository of the programs and data, and the commit that the text describes.
+\newcommand{\depositaddress}{\url{https://github.com/marcoshernanz/nonsymmetric-stokes-waves}}
+\newcommand{\depositcommit}{\href{https://github.com/marcoshernanz/nonsymmetric-stokes-waves/tree/793aed20681f2b5bb5a65183b2824076a1090bb7}{\texttt{793aed20681f}}}
+
+\title{Periodic Gravity Waves\\ Without a Vertical Axis of Symmetry}
+\runningtitle{Periodic Gravity Waves Without a Vertical Axis of Symmetry}
+\author{Marcos Hernanz}
+\contact{marcos@hernanz.io}
+\headnote{\textbf{Technical report}}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+  We prove with computer assistance that two-dimensional periodic traveling gravity waves on water of infinite
+  depth, in irrotational flow and without surface tension, need not be symmetric. Zufiria computed such waves in
+  1987 at the end of a chain of bifurcations that starts at the Stokes waves with six crests per period, and whether
+  they exist has been open since. We prove that a continuous curve of solutions of the equation of Babenko leads from
+  the flat surface through Stokes waves, a tripling of the period, a doubling of the period and a symmetry-breaking
+  bifurcation to waves whose surface has no vertical axis of symmetry. Every wave on the curve is free of stagnation
+  points, its surface is a graph, and the three bifurcations are nondegenerate. We also prove the existence of a
+  second nonsymmetric wave at a lower speed. On water of finite depth a continuous curve of nonsymmetric waves starts
+  at the first one and reaches every mean depth above $\dendratio$ times the wavelength, the whole chain is proved
+  at one finite depth of the conformal strip, and each of its bifurcation points continues along a curve of
+  nondegenerate bifurcation points, among them symmetric waves of every mean depth above $\bdendratio$ times the
+  wavelength from which nonsymmetric waves bifurcate when the depth of the conformal strip is fixed. The same method
+  proves a bifurcation of the Stokes waves into waves of six times their period and gives a second proof of their
+  first period doubling. The proofs are Newton--Kantorovich arguments
+  for all parameters in an interval at once, with approximate solutions and preconditioners that are polynomials in
+  the parameter, and a desingularization of each bifurcation that turns it into a regular zero of an enlarged system.
+\end{abstract}
+
+\tableofcontents
+
+\section{Introduction}
+\label{sec:introduction}
+
+\begin{figure}[!b]
+  \centering
+  \includegraphics[width=\linewidth]{chain}
+  \caption{The curve of \cref{thm:chain} and the branches that cross it, as covered by the proof. (a) The height
+    $w(\pi/6)-w(0)$ of the Stokes waves with six crests in the period $2\pi$ against the speed $c$, from the flat
+    surface to just beyond the bifurcation point $P_3$. (b)--(d) The three stages that start at the bifurcation
+    points $P_3$, $P_{3,6}$ and $P_{6b}$, each to the end of its last segment, just beyond the next point or the
+    wave $w_1$. The vertical axis is the norm of the part of $w$ in the class $\cR$ in which the new branch leaves
+    the old one
+    (\cref{tab:points}), which vanishes on the old branch. The dashed line continues the nonsymmetric branch in
+    floating point, and the circle marks the wave $w_1$ of \cref{thm:waves}. The names of the branches are those of
+    \citet{zufiria1987}.}
+  \label{fig:chain}
+\end{figure}
+
+A two-dimensional periodic traveling wave on the surface of an ideal fluid of infinite depth under gravity is a
+wave of permanent form that moves at a constant speed, with an irrotational flow below it. The waves found by \citet{stokes1847} and
+constructed rigorously by \citet{nekrasov1921} and \citet{levicivita1925} are symmetric about the vertical lines
+through their crests and troughs, and so are all the waves of the global theory that continues them up to a wave
+of greatest height \citep{keady1978,toland1978,amick1982,buffoni2000b,buffoni2003}. Symmetry is not imposed by
+the equations. It follows from them for waves with a single crest and a single trough in each period, under
+assumptions that are discussed in \cref{sec:related} \citep{garabedian1965,toland2000,okamoto2001}, but nothing
+excludes waves with several crests of different heights in a period whose arrangement has no axis of symmetry.
+
+\Citet{zufiria1987} computed such waves. He started from the Stokes waves with six crests per period and followed a
+chain of bifurcations, each of which breaks a symmetry of the previous branch: a branch P-3 of waves of three times
+the period of the Stokes wave, found by \citet{chen1980}, bifurcates at a point $P_3$, a branch P-6 of twice that
+period bifurcates from it at a
+point $P_{3,6}$, and from this branch of symmetric waves with six crests of three different heights a branch P-6a of
+waves without an axis of symmetry bifurcates at a point $P_{6b}$ of P-6 (the names are Zufiria's).
+\Citet[p.~91]{okamoto1990} called it an open question whether the existence of a nonsymmetric wave could be proved
+rigorously. \Citet{wang2026}, who cite the question from \citet[p.~128]{constantin2011} as well, recently
+constructed nonsymmetric periodic waves on finite depth in flows with vorticity, which they describe as an answer in
+the class of rotational flows, and nonsymmetric waves are known for related models with surface tension
+(\cref{sec:related}).
+
+We prove that a chain of bifurcations with the structure that Zufiria found exists, at speeds that agree with his
+computations (\cref{tab:points}). We choose units in which the acceleration of gravity is one and the period
+of the wave is $2\pi$, and we write $c$ for the speed of the wave. The surface of the fluid is described by the
+equation of \citet{babenko1987} for a function $w$ on $\T=\R/2\pi\Z$ and the number $\lambda$, which on deep water
+is $c^2$ (\cref{sec:results-babenko}). With the Fourier multiplier $\abs{D}$ of the symbol $\abs{k}$, its solutions
+with $\lambda-2w>0$ and $1+\abs{D}w>0$ correspond to waves whose
+surface is the graph of a function, and the surface has a vertical axis of symmetry if and only if $w$ is even about
+some point (\cref{lem:waves}). The main results are the following.
+\begin{itemize}
+  \item \Cref{thm:waves}: two solutions, at the speeds $c=\cSixshort$ and $c=\cTwentyshort$, that are not even
+        about any point. They describe waves of minimal period $2\pi$ without a vertical axis of symmetry. Each is enclosed in a
+        ball of radius below $\rmaxwaves$ about an explicit trigonometric polynomial.
+  \item \Cref{thm:chain}: a continuous curve of solutions from the flat surface to the first of these waves. It consists
+        of Stokes waves of minimal period $\pi/3$, then even waves of minimal period $\pi$, then even waves of minimal
+        period $2\pi$, and finally waves without an axis of symmetry. All waves on the curve are regular with
+        surfaces that are graphs.
+  \item \Cref{thm:bifurcations}: at each of the three points where the curve changes its symmetry class, the
+        linearization restricted to the complement of the old class in the new one has a one-dimensional kernel, and
+        near the point
+        the solutions in the larger class form exactly two curves, the old branch and the new one. At the last
+        point both statements hold after the translations are removed.
+  \item \Cref{thm:depth}: the first wave persists on water of finite depth. A continuous curve of nonsymmetric
+        waves with the same value of $\lambda$ leads from it to waves on water of every mean depth above
+        $\dendratio$ times the wavelength.
+  \item \Cref{thm:hchain}: the whole chain exists at a finite depth as well. At the depth $H=2$ of the conformal
+        strip a continuous curve of waves leads from the flat surface through the same three nondegenerate
+        bifurcations to the wave of \cref{thm:depth} at this depth. The mean depth depends on the wave: it is $2$
+        at the flat surface and about $2.0105$, which is $0.32$ times the period $2\pi$, at the three
+        bifurcation points.
+  \item \Cref{thm:bdepth}: each of the three bifurcation points continues along a curve of nondegenerate
+        bifurcation points on water of finite depth, on which the mean depth takes every value above
+        $\bdendratio$ times the period $2\pi$. So for every mean depth $d$ above $\bdendratio$ times the
+        wavelength there is a symmetric wave of mean depth $d$ from which a branch of waves without a vertical axis
+        of symmetry bifurcates, at a fixed depth of the conformal strip.
+  \item \Cref{prop:sub}: two further nondegenerate bifurcation points on the Stokes waves next to $P_3$, at which
+        waves of six times and of twice the period of the Stokes wave bifurcate. The first, at the steepness
+        $\steepSsix\ldots$, lies before $P_3$, where \citet{zufiria1987} located a bifurcation of period six
+        without giving its value, and between the steepnesses $0.1286$ and $0.1284$ that \citet{saffman1980}
+        computed for five and ten times the period. The second, at the steepness $\steepStwo\ldots$, is the
+        period doubling found numerically by \citet{chen1980}. It was proved by \citet{hernanz2026stokes} with
+        another method, and the enclosures here contain the values given there.
+  \item \Cref{prop:stokes}: the waves of the first part of the curve are Stokes waves in the sense of the global
+        theory. They lie on the primary branch of \citet{buffoni2000b}, so that each has one crest and one trough
+        in its period and is monotone between them. This also follows from \citet{hernanz2026stokes}.
+\end{itemize}
+\Cref{fig:chain} shows the curve. The speeds of the three bifurcation points agree with those computed by
+\citet{zufiria1987} within one unit of the last digit he gives (\cref{tab:points}).
+
+The proof is computer-assisted, and its main difficulty is that the chain is nearly degenerate. The three
+bifurcation points lie within a relative distance of about $10^{-4}$ in the speed. On the branches after $P_3$ the
+linearization has several eigenvalues below $10^{-2}$ in absolute value, some of order $10^{-4}$ or smaller, and in
+the norms of the proof its inverse is of size $10^4$ to $10^6$. A Newton--Kantorovich argument at a single point
+there has a radius of uniqueness of order $10^{-8}$ to $10^{-7}$, while the bifurcation points are at distances of
+order $10^{-2}$ to $10^{-1}$ from each other in the norm of the proof. Three ingredients make the proof work. The
+first is a desingularization of each bifurcation by the classical ansatz of \citet{crandall1971} for the
+bifurcation from a simple eigenvalue, applied relative to a nontrivial branch. In validated numerics it is in the
+spirit of the blow-up that \citet{vandenberg2021} use for
+Hopf bifurcations, of the extended systems for pitchfork bifurcations \citep{lessard2017,rizzi2024} and of the
+scaling by which \citet{cadiot2026} desingularize the bifurcation of water waves with constant vorticity from the
+flat state: the new
+branch is written as $p+sr$ with $p$ in the old symmetry class, $r$ in its complement and a normalization of $r$,
+and the equations for $(p,r,\lambda)$ divided by the appropriate powers of $s$ have a solution at $s=0$ at which
+their derivative is invertible (\cref{sec:formulation}). The second is a
+Newton--Kantorovich argument that holds for all parameters in an interval at once. As in the proof of
+\citet{cadiot2026}, the approximate solution and
+the preconditioner are polynomials in the parameter, and the approximate inverse of the finite part of the
+linearization is the interpolant of inverses computed at Chebyshev points. Bounds that hold for all parameters
+follow from the values at finitely many points through Lebesgue constants and an inequality of
+\citet{ehlich1964} (\cref{sec:segment}). The third is a block decomposition of the linearization into a
+finite part with $2400$, $3000$ or $3600$ Fourier modes and a tail on which the preconditioned operator is close to the identity
+(\cref{lem:tail}). The preconditioner of \cref{eq:precond}, \cref{lem:nk,lem:block,lem:tail} and the first
+form of $e_{21}$ in \cref{eq:be} are adapted from \citet{hernanz2026stokes}, where the bifurcation from the flat
+surface is desingularized by the height, and \citet[Lemma~4.5]{cadiot2026} use an approximate inverse of the same
+kind on the tail. The curve of \cref{thm:chain} is covered by $\nseg$ segments, intervals of the parameters on
+which one such argument holds, and they are joined by the uniqueness parts of the proofs (\cref{sec:junctions}). The proof of \cref{thm:chain} takes about
+$\totalhours$ hours on a laptop, that of \cref{thm:depth} about $\dseghours$ hours, that of \cref{thm:hchain}
+about $\hseghours$ hours and that of \cref{thm:bdepth} about $\bseghours$ hours. The programs, the data and
+the results of all proofs are public at \depositaddress\ (\cref{app:reproduce}).
+
+The result does not reach the end of the nonsymmetric branch, which in the computations appears to approach waves with
+a stagnation point at three of the six crests, and it does not describe all nonsymmetric waves.
+\Cref{sec:discussion} discusses what limits the computation and which questions remain.
+
+\section{Related Work}
+\label{sec:related}
+
+\paragraph{Symmetry.} According to \citet[p.~90]{okamoto1990}, \citet{garabedian1965} proved for irrotational waves
+on finite depth that a periodic wave with a single crest and a single trough in each period is symmetric if its
+profile is monotone between crest and trough. In the account of \citet{matioc2014} the assumption of
+\citet{garabedian1965} is that every streamline has a single maximum and a single minimum per period,
+\citet{toland2000} simplified the proof, and \citet{okamoto2001} proved with the method of moving planes that an
+irrotational wave whose surface has a single crest per period is symmetric. We know these three works through
+these accounts only. For waves with vorticity on finite depth and without stagnation points, \citet{constantin2007} proved that
+waves with a profile that is monotone between trough and
+crest are symmetric, whatever the distribution of the vorticity, and in the account of \citet{matioc2014},
+\citet{hur2007} proved symmetry when the wave has a single lowest point per period, the profile is monotone near it
+and every streamline has its minimum below it. These theorems leave room
+for nonsymmetric waves with several crests in a period. \Citet{zufiria1987} found such waves numerically: he located
+the chain described above, with its three bifurcation points, by two independent methods and computed the
+nonsymmetric waves with the first of them. \Citet{zufiria1987b} found nonsymmetric periodic waves that arise by symmetry-breaking bifurcation in a weakly nonlinear model on finite depth.
+\Citet{baesens1992} wrote the problem as a reversible Hamiltonian system in the horizontal variable and explained,
+under the assumptions of a nondegenerate fold and a center manifold, why no symmetry-breaking bifurcation is observed
+at a fold point of the Stokes family, and \citet{aston1991} developed group-theoretic methods for symmetry-breaking
+bifurcations and applied them to the gravity wave problem. Apart from \citet{zufiria1987}, we know of no computation
+of nonsymmetric periodic irrotational gravity waves on deep water without surface tension. The spatially
+quasi-periodic gravity waves on deep water that \citet{wilkening2023} computed, which bifurcate from periodic
+waves, have no two crests of the same shape but are not periodic, and \citet{baumstein1999} computed nonsymmetric
+gravity waves on a shear flow. With surface tension, \citet{zufiria1987c} found nonsymmetric Wilton ripples on
+finite depth in a similar weakly nonlinear model, \citet{aider2004} computed nonsymmetric periodic
+gravity--capillary waves on deep water and reported a symmetry-breaking bifurcation of gravity waves with a very
+weak surface tension near the limiting profile, \citet{shimizu2012} computed nonsymmetric periodic waves on deep
+water with six peaks per wavelength and waves of a new type, and \citet{gao2017} computed them with two to seven
+peaks per wavelength on deep water, and also on finite depth. The bifurcations of Stokes waves into waves of a
+multiple of the period were found by \citet{chen1980} and \citet{saffman1980}, and the waves with two crests per
+period that bifurcate at the period-doubling point were followed by \citet{semenova2025}. According to
+\citet{zufiria1987}, \citet{longuethiggins1985} showed with the same method as \citet{saffman1980} that no nonsymmetric
+waves bifurcate from the Stokes waves over a range of their steepness.
+
+\paragraph{Existence of nonsymmetric waves.}\looseness=-1 % one line shorter, so that Section 2 ends on its second page
+\Citet{wang2026} construct nonsymmetric periodic waves on finite
+depth for every surface tension, zero included, in flows with vorticity concentrated near three point vortices at a
+nonsymmetric critical point of a function of Kirchhoff--Routh type; without surface tension the flow has in addition
+a background of constant vorticity. For the gravity--capillary Whitham equation, \citet{maehlen2024} proved the
+existence of small nonsymmetric periodic waves for weak surface tension. \Citet{svensson2025} derived necessary and
+sufficient conditions for nonsymmetric periodic solutions of small amplitude of a class of equations. For the
+gravity--capillary Whitham and Babenko equations on infinite depth these conditions give the nonexistence of such
+solutions under a nondegeneracy condition on all pairs of resonant modes, and he attributes the nonexistence of
+small nonsymmetric gravity--capillary waves that bifurcate from the flat surface on infinite depth to
+\citet[Thm.~4.5]{okamoto2001}. \Citet{wang2026} mention work in progress of Buffoni, Dahne, Ehrnstr\"om and
+Svensson Seth on nonsymmetric periodic gravity--capillary waves, by an analysis of resonant interactions of high
+order that is supplemented by computer-assisted estimates. In three dimensions, \citet{iooss2011}
+constructed periodic traveling gravity waves on deep water whose pattern is not symmetric with respect to the
+direction of propagation; the question considered here concerns two-dimensional flows. For
+waves with critical layers on finite depth, \citet{kozlov2019} found small nonsymmetric steady solutions, not shown to
+be periodic, when the dispersion relation has at least two roots. The equation we use was found by
+\citet{babenko1987}, and \citet{buffoni2000a,buffoni2000b} developed its regularity theory and its global analytic
+bifurcation theory, presented in the book of \citet{buffoni2003}. \Citet[Thm.~4.3]{buffoni2000b} proved that at the
+regular even solutions with one crest per period that are monotone between crest and trough, the kernel of the
+linearization on odd functions is spanned by the derivative of the wave, so that no waves without symmetry and of
+the same period bifurcate from the primary branch. They also proved \citep[Thm.~4.2]{buffoni2000b} that even waves
+of large prime multiples of the period bifurcate from it where its Morse index changes, and
+\citet{kozlov2023,kozlov2024} proved, under assumptions on the branch of Stokes waves and on the spectrum of
+its linearization that \citet{kozlov2025} examines, subharmonic bifurcations of Stokes waves on finite depth, with or
+without vorticity, into waves of large multiples of the period. None of these results produces two-dimensional
+periodic waves without symmetry for irrotational flow under gravity alone.
+
+\paragraph{Computer-assisted proofs.}\enlargethispage{\baselineskip} % with the \looseness above, Section 2 ends on its second page; recheck after edits to Sections 1 and 2
+The a posteriori Newton--Kantorovich method and its use for continuation in a
+parameter are described by \citet{vandenberg2015} and \citet{vandenberg2010}. \Citet{lessard2017} and
+\citet{rizzi2024} validate folds and pitchfork bifurcations that are induced by a symmetry as nondegenerate zeros of
+extended systems, \citet{breden2026sym} propose a framework for symmetry-induced transcritical and pitchfork
+bifurcations of this kind, and \citet{kubica2025} prove a pitchfork bifurcation that creates nonsymmetric
+equilibria of the Kuramoto--Sivashinsky equation. \Citet{vandenberg2021} regularize the continuation problem near a
+Hopf bifurcation by a blow-up and follow the branch from the bifurcation point; the desingularized system of
+\cref{sec:formulation} does the same for the steady bifurcations of the chain. \Citet{arioli2021} represent a
+branch by a Taylor polynomial in the parameter and verify it on a complex disc. With such expansions they prove that a
+branch of nonsymmetric solutions of the steady Navier--Stokes equations in a square, under Navier boundary
+conditions, bifurcates from a branch of symmetric ones, through a reduction to a bifurcation function of two variables that vanishes on the symmetric
+branch and that they divide by the amplitude. \Citet{breden2026cheb}
+approximate a branch by a Chebyshev interpolation polynomial in the parameter and verify a contraction near it.
+For water waves, \citet{cadiot2026} validate a global branch of periodic waves with constant vorticity on finite
+depth, from the flat state to overhanging profiles, with a method close to ours. Their approximate solution and the
+finite part of their approximate inverse are Chebyshev polynomials in the parameter, the latter obtained from
+inverses computed at Chebyshev points, and their bounds for all parameters of an interval follow from values at
+Chebyshev points through Lebesgue constants. Near the flat state they desingularize the bifurcation by a scaling
+and verify the scaled system down to zero amplitude. We use the same structure. The form $p+sr$ of the desingularization is the ansatz of \citet{crandall1971}.
+What we add is the use of the
+inequality of \citet{ehlich1964} in \cref{lem:cheb}(b), the second form of $e_{21}$ after \cref{eq:be}, and
+the use of this ansatz in a validated continuation at secondary bifurcations, at which a symmetry of a nontrivial
+branch breaks: with it the argument on a segment starts at the bifurcation point and covers the new branch, and
+several such bifurcations are joined in a chain. \Citet{kobayashi2004} proved
+with computer assistance the uniqueness of the positive solution of the equation of Nekrasov for a range of its
+parameter, \citet{hernanz2026stokes} proved folds, period doublings and instability of the Stokes waves on deep
+water with Newton--Kantorovich arguments on complex discs of the height, and \citet{shavit2026} give a rigorous
+residual bound for one gravity--capillary profile. These results concern symmetric waves.
+
+\section{Main Results}
+\label{sec:results}
+
+\subsection{The Equation of Babenko}
+\label{sec:results-babenko}
+
+Let $\abs{D}$ be the Fourier multiplier that maps $e^{iku}$ to $\abs{k}e^{iku}$, and $\Hil$ the periodic Hilbert
+transform, the multiplier with the symbol $-i\operatorname{sgn}k$, so that $\partial_u\Hil=\abs{D}$. Write real
+functions on $\T$ as
+\[
+  f(u)=a_0+\sum_{k\ge1}\bigl(a_k\cos(ku)+b_k\sin(ku)\bigr),
+\]
+and let $Y$ and $X$ be the spaces of such functions with the finite norms
+\[
+  \norm{f}_Y=\abs{a_0}+\sum_{k\ge1}\bigl(\abs{a_k}+\abs{b_k}\bigr), \qquad
+  \norm{f}_X=\abs{a_0}+\sum_{k\ge1}k\bigl(\abs{a_k}+\abs{b_k}\bigr).
+\]
+Then $Y$ is a Banach algebra of continuous functions, $X\subset C^1(\T)$, $\norm{\,\abs{D}f\,}_Y\le\norm{f}_X$ and
+$\norm{f'}_Y\le\norm{f}_X$. We write $\hat f_k$ for the coefficient of $e^{iku}$ in $f$, so that $\hat f_0=a_0$,
+$\hat f_k=(a_k-ib_k)/2$ and $\hat f_{-k}=(a_k+ib_k)/2$ for $k\ge1$. The equation of \citet{babenko1987}, in the normalization of \citet{dyachenko2016}, is
+\begin{equation}
+  F(w,\lambda) = \lambda\abs{D}w - w - w\abs{D}w - \frac{1}{2}\abs{D}(w^2) = 0 .
+  \label{eq:babenko}
+\end{equation}
+It is invariant under translations $w\mapsto w(\cdot+u_0)$ and under the reflection $w\mapsto w(-\cdot)$. Its
+linearization at $w$ is
+\begin{equation}
+  L_wk = \lambda\abs{D}k - k - k\abs{D}w - w\abs{D}k - \abs{D}(wk),
+  \label{eq:L}
+\end{equation}
+and its second derivative in $w$ is $D^2F[k,k']=-k\abs{D}k'-k'\abs{D}k-\abs{D}(kk')$, independent of $w$ and $\lambda$.
+The trivial solutions are $w=0$ with any $\lambda$. Let
+\[
+  \Phi(\zeta)=\zeta+i\hat w_0+2i\sum_{k\ge1}\hat w_{-k}e^{-ik\zeta}
+\]
+for $\zeta$ in the closed lower half-plane $\overline{\C_-}$. On the real line $\Phi(u)=u+\Hil w(u)+iw(u)$, so that
+$w(u)$ is the height of the point $\Phi(u)$, and $\Phi(\zeta+2\pi)=\Phi(\zeta)+2\pi$.
+
+\begin{lemma}
+  \label{lem:waves}
+  Let $w\in X$ and $\lambda\in\R$ satisfy \cref{eq:babenko}, with
+  \begin{equation}
+    q=\lambda-2w>0 \quad\text{and}\quad 1+\abs{D}w>0 \quad\text{on } \T .
+    \label{eq:regular}
+  \end{equation}
+  \begin{enumerate}[label=(\alph*)]
+    \item $\lambda>0$, $\Phi$ is injective on $\overline{\C_-}$, $\Phi(\R)$ is the graph of a $2\pi$-periodic
+          $C^1$ function $\eta$, and $\Omega=\Phi(\C_-)$ is the region below this graph. In the frame moving with speed $c=\lambda^{1/2}$, the complex
+          potential $c\,\Phi^{-1}$ on $\Omega$ describes an irrotational flow of an incompressible fluid that tends
+          to the uniform flow of speed $c$ at depth, for which the surface is a streamline and the pressure is
+          constant on the surface, and whose velocity does not vanish in $\overline\Omega$. So $(\eta,c)$ is a
+          periodic traveling gravity wave on water of infinite depth without stagnation points.
+    \item The surface $\Phi(\R)$ is symmetric about a vertical line if and only if $w$ is even about some
+          $u_0\in\T$, that is, $w(u_0+u)=w(u_0-u)$ for all $u$.
+    \item A number $L>0$ is a period of $\eta$ if and only if it is a period of $w$. If $w$ is not constant and
+          $k_1,\dots,k_n\ge1$ are indices of nonzero Fourier coefficients of $w$, then every period of $w$ is an
+          integer multiple of $2\pi/{\gcd(k_1,\dots,k_n)}$.
+  \end{enumerate}
+\end{lemma}
+
+The proof is in \cref{app:waves}. The conditions in \cref{eq:regular} have a physical meaning: $q$ is the square of the
+speed of the fluid at the surface in the frame of the wave, and $1+\abs{D}w$ is the derivative of the abscissa
+$u+\Hil w(u)$ of the surface. A solution is called regular if $q>0$. Regular solutions with $\lambda>0$ in the
+Sobolev space $W^{1,2}(\T)$, which contains $X$, are real-analytic by \citet[Thm.~1.7(a)]{shargorodsky2003}, whose
+equation (1.2) is \cref{eq:babenko} divided by $\lambda$, with their $\lambda$ equal to $1/\lambda$. Since $\lambda>0$ by
+\cref{lem:waves}(a), the surfaces of all waves on deep water below are real-analytic graphs.
+
+\subsection{Nonsymmetric Waves}
+\label{sec:results-waves}
+
+\begin{theorem}
+  \label{thm:waves}
+  Let $\lambda_1=\lamSix$ and $\lambda_2=\lamTwenty$, by which we mean the double-precision numbers nearest to
+  these decimal numbers, and let $\bar w_1$ and
+  $\bar w_2$ be the trigonometric polynomials of degree at most $\MSix$ and $\MTwenty$ in \textup{\file{data/proof}}
+  (\cref{app:reproduce}). For
+  $j=1,2$ there is a solution $w_j\in X$ of \cref{eq:babenko} with $\lambda=\lambda_j$ such that
+  $\norm{w_j-\bar w_j}_X\le r_j$, with $r_1=\rSix$ and $r_2=\rTwenty$. It satisfies \cref{eq:regular}, it is not
+  even about any point, and its minimal period is $2\pi$. Hence it describes a periodic traveling gravity wave with
+  the speed $c_j=\lambda_j^{1/2}$, that is, $c_1=\cSix$ and $c_2=\cTwenty$, whose surface has no vertical axis of
+  symmetry. Among the solutions of \cref{eq:babenko} with $\lambda=\lambda_j$ whose coefficient $b_6$ vanishes, it is
+  the only one at a distance less than $\ruSix$ (for $j=1$) and $\ruTwenty$ (for $j=2$) from $\bar w_j$ in $X$.
+\end{theorem}
+
+The condition $b_6=0$ removes the translations except those by multiples of $\pi/6$, since every solution
+with $a_6\neq0$ or $b_6\neq0$ has a translate with $b_6=0$. The asymmetry is quantified as follows. Since
+$a_6(w_j)\neq0$ and $b_6(w_j)=0$, a center of symmetry $u_0$ would satisfy $\sin(6u_0)=0$. For each of the twelve
+candidates $u_0\in(\pi/6)\Z$ modulo $2\pi$ the proof exhibits a mode $k\le60$ for which the imaginary part of
+$\hat w_ke^{iku_0}$ is bounded away from zero, by at least $\asymSix$ for $w_1$ and $\asymTwenty$ for $w_2$. In the
+approximate solutions $\bar w_j$ the elevations of the six crests are all different, and the difference between the
+largest and the smallest of them is about $\crestspreadSix$ for $w_1$ and $\crestspreadTwenty$ for $w_2$. Three
+crests are high and three are low, in an arrangement that has no axis of symmetry (\cref{fig:waves}). These
+statements on the crests describe $\bar w_j$ and are not part of the theorem.
+
+\begin{figure}[ht]
+  \centering
+  \includegraphics[width=\linewidth]{waves}
+  \caption{The waves of \cref{thm:waves}, computed from the approximate solutions $\bar w_j$. (a) The surface of
+    $w_2$ over one period, with the crests numbered; those of $w_1$ are numbered in the same way. (b) The elevations of the six crests of $w_1$ and $w_2$ minus their means.
+    A wave that is symmetric about a vertical line has a sequence of crest elevations that reads the same backward,
+    up to a cyclic shift, and these do not.}
+  \label{fig:waves}
+\end{figure}
+
+\subsection{The Chain of Bifurcations}
+\label{sec:results-chain}
+
+For $m\ge1$ let $\E_m\subset X$ be the closed subspace of the functions $\sum_{k\ge0}a_k\cos(mku)$, which are even
+and of period $2\pi/m$, and $\Od\subset X$ the closed subspace of odd functions. For $m$ dividing $m'$ let
+$\E_m\ominus\E_{m'}$ be the closed span of the $\cos(ku)$ with $k$ divisible by $m$ but not by $m'$, so that
+$\E_m=\E_{m'}\oplus(\E_m\ominus\E_{m'})$. The map $F(\cdot,\lambda)$ maps each of
+$\E_6\subset\E_2\subset\E_1\subset X$ into the corresponding subspace of $Y$. The chain of \citet{zufiria1987} runs
+through these four classes.
+
+\begin{theorem}
+  \label{thm:chain}
+  There is a continuous map $\tau\mapsto(w(\tau),\lambda(\tau))$ from $[0,4]$ to $X\times\R$ such that every value
+  is a solution of \cref{eq:babenko} that satisfies \cref{eq:regular}, with the following properties.
+  \begin{enumerate}[label=(\alph*)]
+    \item The value at $\tau=0$ is the flat surface, $w=0$, with $\lambda=1/6$.
+    \item For $0<\tau\le1$, $w(\tau)\in\E_6$ has the minimal period $\pi/3$.
+    \item For $1<\tau\le2$, $w(\tau)\in\E_2$ has the minimal period $\pi$.
+    \item For $2<\tau\le3$, $w(\tau)\in\E_1$ has the minimal period $2\pi$.
+    \item For $3<\tau\le4$, $w(\tau)$ is not even about any point and has the minimal period $2\pi$.
+    \item The value at $\tau=4$ is the solution $(w_1,\lambda_1)$ of \cref{thm:waves}.
+  \end{enumerate}
+  The points $P_3$, $P_{3,6}$ and $P_{6b}$, the values at $\tau=1$, $2$ and $3$, have the speeds
+  $\lambda^{1/2}$ given in \cref{tab:points}. The map is real-analytic on each of finitely many closed intervals
+  that cover $[0,4]$.
+\end{theorem}
+
+So the waves of parts (b) to (e) describe, in this order, Stokes waves with six crests in the period $2\pi$, waves
+of three times their period, waves of six times their period that are symmetric, and waves without an axis of
+symmetry. The waves of part (b) are Stokes waves in the sense of the global theory: by \cref{prop:stokes} they lie
+on the primary branch of \citet{buffoni2000b}, rescaled to the period $\pi/3$, and each of them has one crest and
+one trough in this period. The theorem does not claim that the map is injective, and its parametrization is the
+one of the proof.
+
+\begin{table}[ht]
+  \centering
+  \caption{The bifurcation points of \cref{thm:chain}. The second column gives the class $\cP$ of the branch before
+    the point and the third the complement $\cR$ in which the new branch leaves it. The speeds are enclosures from
+    the proof. The last column gives the values of \citet[Tables~1, 5 and~6]{zufiria1987} with the largest number of
+    modes.}
+  \label{tab:points}
+  {\small\input{generated/table_points}}
+\end{table}
+
+\begin{theorem}
+  \label{thm:bifurcations}
+  Let $(p_*,\lambda_*)$ be one of the points $P_3$, $P_{3,6}$, $P_{6b}$ of \cref{thm:chain}, with the classes
+  $\cP\subset\cP\oplus\cR$ of \cref{tab:points}.
+  \begin{enumerate}[label=(\alph*)]
+    \item The kernel of $L_{p_*}$ restricted to $\cR$ is spanned by one function $r_*$ at $P_3$ and $P_{3,6}$.
+          At $P_{6b}$ it is spanned by $r_*$ and the derivative $p_*'$, and $r_*$ spans the kernel on the
+          functions in $\cR$ with $b_6=0$. The function $r_*$ is normalized by $\ell(r_*)=\varrho$, where
+          $\varrho$ is the double-precision number nearest to $10^{-5}$ and $\ell$ is the bounded linear functional on
+          $\cR$ of \cref{sec:formulation}, which
+          is given by a trigonometric polynomial in the data of the proof that approximates the kernel.
+    \item There are a neighborhood $U$ of $(p_*,\lambda_*)$ in $(\cP\oplus\cR)\times\R$ and real-analytic maps
+          $\theta\mapsto(\tilde p(\theta),\tilde\lambda(\theta))$ and $s\mapsto(p(s),r(s),\lambda(s))$ from an
+          interval $(-\delta,\delta)$ to $\cP\times\R$ and to $\cP\times\cR\times\R$, with
+          $(\tilde p(0),\tilde\lambda(0))=(p_*,\lambda_*)$ and $(p(0),r(0),\lambda(0))=(p_*,r_*,\lambda_*)$, such that
+          the solutions of \cref{eq:babenko} in $U$, with $b_6(w)=0$ at $P_{6b}$, are exactly the points
+          $(\tilde p(\theta),\tilde\lambda(\theta))$ with $\abs{\theta}<\delta$ and $(p(s)+sr(s),\lambda(s))$ with
+          $0<\abs{s}<\delta$ that lie in $U$.
+          The points with $\theta\le0$ and those with $s\ge0$ lie on the curve of \cref{thm:chain}, on the two
+          sides of the point.
+  \end{enumerate}
+\end{theorem}
+
+We call a bifurcation point nondegenerate if the statement of (a) on the kernel and the statement of (b) hold for
+it, apart from the normalization of $r_*$, which only fixes its multiple, and from the last sentence of (b), which
+places the two curves on the curve of \cref{thm:chain}. So near each point the solutions form two
+curves that cross: the continuation of the old branch in $\cP$, which the curve of \cref{thm:chain} leaves at the
+point, and the new branch. For $P_{6b}$ the class $\cP\oplus\cR$ is the
+whole space $X$, and the condition $b_6(w)=0$ removes the translations (\cref{sec:formulation}). At $P_{3,6}$ and
+$P_{6b}$ the bifurcation is a pitchfork in the sense that $\lambda(s)$ is even: the translation by $\pi$ and
+the reflection $u\mapsto-u$, respectively, map solutions to solutions, keep the part in $\cP$ and change the sign
+of the part in $\cR$, so that for a neighborhood $U$ that is invariant under them the uniqueness in (b) gives
+$p(-s)=p(s)$, $r(-s)=r(s)$ and $\lambda(-s)=\lambda(s)$; we do not prove that the second derivative of $\lambda$
+at $s=0$ is not zero. At $P_3$ there is no such symmetry, and in floating point
+the bifurcation is transcritical: the derivative of $\lambda$ at $s=0$ is about $-6.4\cdot10^{-6}$ for the
+approximate solution $\bar z$ of the first segment of the stage (\file{data/seg/p3_00.npz}). The curve of \cref{thm:chain} follows $s>0$, which at $P_3$ is the side of
+decreasing speed in floating point, the side that \citet{zufiria1987} computed. The bifurcation of the Stokes waves from the flat
+surface at $\lambda=1/6$ is classical, and the proof treats it in the same way as the others;
+\citet{cadiot2026} treat the bifurcation of waves with constant vorticity from the flat state by a scaling of this
+kind.
+
+\subsection{Two Further Bifurcations of the Stokes Waves}
+\label{sec:results-sub}
+
+The point $P_3$ is one of three nearby bifurcations of the Stokes waves with six crests into waves of a multiple of
+their period. For $w\in\E_6$ we call
+$(w(\pi/6)-w(0))/(\pi/3)$ the steepness. The Stokes waves here have their troughs at the multiples of $\pi/3$ and
+their crests halfway between them (\cref{prop:stokes}), so that the steepness is the ratio of the height to the
+wavelength, a ratio that does not depend on the scaling. Let $\Od_3\subset X$ be the closed subspace of the
+functions $\sum_kb_k\sin(3ku)$ with odd $k$. Then $\E_6\oplus\Od_3$ consists of the functions of period $2\pi/3$
+that are even about $\pi/6$, and the classes $\cP=\E_6$ and $\cR=\Od_3$ satisfy the conditions of \cref{eq:classes}
+of \cref{sec:formulation} on the classes of a stage, as do $\cP=\E_6$ and $\cR=\E_1\ominus\E_6$.
+
+\begin{proposition}
+  \label{prop:sub}
+  The waves of the first stage of the proof of \cref{thm:chain} lie on a continuous curve in $\E_6\times\R$ that
+  starts at the flat surface, continues the curve of \cref{thm:chain}(b) beyond $P_3$ to a steepness above
+  $\stokesendsteep$, and consists of solutions that satisfy \cref{eq:regular}. It contains two further points,
+  $S_6$ before $P_3$ and $S_2$ after $P_3$, with the speeds and steepnesses of \cref{tab:sub}.
+  \begin{enumerate}[label=(\alph*)]
+    \item The statements of \cref{thm:bifurcations} hold at $S_6$ with $\cP=\E_6$ and $\cR=\E_1\ominus\E_6$ and at
+          $S_2$ with $\cP=\E_6$ and $\cR=\Od_3$, except that the last sentence of part (b) becomes: the points
+          $(\tilde p(\theta),\tilde\lambda(\theta))$ lie on this curve, on both sides of the point.
+    \item At $S_6$ the function $r_*$ lies in the closed span of the $\cos(ku)$ with $k\equiv\pm1\pmod6$, and,
+          after decreasing $\delta$ if necessary, the waves $p(s)+sr(s)$ with $0<\abs{s}<\delta$ are even and have
+          the minimal period $2\pi$.
+    \item At $S_2$, after decreasing $\delta$ if necessary, the waves $w=p(s)+sr(s)$ with $0<\abs{s}<\delta$ have
+          the minimal period $2\pi/3$, are even about $\pi/6$ and $\pi/2$, and satisfy $w(\pi/6)\neq w(\pi/2)$.
+  \end{enumerate}
+\end{proposition}
+
+\begin{table}[ht]
+  \centering
+  \caption{The bifurcation points of \cref{prop:sub} and $P_3$ in the order of the curve of Stokes waves, with the
+    class $\cR$ of the new branch. The steepness is $(w(\pi/6)-w(0))/(\pi/3)$. The enclosures of the speed and
+    the steepness come from the proofs, and $t_*$ is the parameter of the point in the last segment of the Stokes
+    waves (\cref{tab:segments}).}
+  \label{tab:sub}
+  \input{generated/table_sub}
+\end{table}
+
+The curve of \cref{prop:sub} consists of Stokes waves in the sense of the global theory. Let $W^{1,2}_{\mathrm e}$
+be the space of the even functions in the Sobolev space $W^{1,2}(\T)$. \Citet[Thm.~3.1]{buffoni2000b} construct a
+continuous map $\mathfrak{h}=(\mathfrak{h}_1,\mathfrak{h}_2)$ from $(0,\infty)$ to $\R\times W^{1,2}_{\mathrm e}$,
+whose image we call the primary branch, with the following properties, which we collect from parts (i), (ii),
+(iii) and (v) of that theorem and from the definitions of the sets $U$ and $S$ in it.
+\begin{enumerate}[label=(\roman*)]
+  \item For every $\theta>0$ the pair $(w,\lambda)=(\mathfrak{h}_2(\theta),1/\mathfrak{h}_1(\theta))$ is a solution
+        of \cref{eq:babenko} with $\lambda>0$, $w\neq0$ and $\lambda-2w>0$, and the function $w$ is nonincreasing
+        on $[0,\pi]$.
+  \item As $\theta\to0$, $\mathfrak{h}(\theta)$ tends to $(1,0)$, the flat surface with $\lambda=1$, and as
+        $\theta\to\infty$ the parameter $3\lambda^{1/2}(\lambda-2w(0))^{-3/2}$ of Nekrasov tends to infinity (in
+        their variables it is $3\lambda(1-2\lambda w(0))^{-3/2}$).
+  \item The map $\mathfrak{h}$ is injective on the set of the $\theta$ at which the derivative of their equation
+        with respect to $w$ is invertible from $W^{1,2}_{\mathrm e}$ to the even functions in $L^2(\T)$, and the
+        other values of $\theta$ are isolated.
+\end{enumerate}
+Their equation (3.1) is \cref{eq:babenko} divided by $\lambda$, with their $\lambda$ equal to $1/\lambda$.
+
+\begin{proposition}
+  \label{prop:stokes}
+  Let $(w,\lambda)$ be a point of the curve of \cref{prop:sub} with $w\neq0$, and let $W(u)=6w((u+\pi)/6)$. Then
+  $(1/(6\lambda),W)=\mathfrak{h}(\theta)$ for some $\theta>0$. In particular $w$ is increasing on $[0,\pi/6]$ and
+  decreasing on $[\pi/6,\pi/3]$.
+\end{proposition}
+
+The function $W$ is the wave $w$ rescaled to the period $2\pi$ and translated by half a period, which puts a crest
+at the origin, and $(W,6\lambda)$ is a solution of \cref{eq:babenko} (\cref{sec:proofs}). So every wave of the
+curve other than the flat surface has in each period $\pi/3$ one trough, at a multiple of $\pi/3$, and one crest,
+halfway between two troughs, and its surface is strictly monotone between them, because the abscissa
+$u+\Hil w(u)$ increases with $u$. This applies to the waves of \cref{thm:chain}(b) and to the points $S_6$, $P_3$
+and $S_2$. For the waves rescaled to the period $2\pi$, \cref{prop:stokes} also follows from
+\citet[Thm.~1 and Cor.~1]{hernanz2026stokes}: the curve of Stokes waves proved there, from the flat surface to
+the steepness $0.14106$, is the initial part of the primary branch, and every continuous curve of nontrivial even
+solutions that starts at the flat surface, with $w(0)>w(\pi)$ near it, lies on that curve or covers it, which the
+curve here does not: on its segments after the first the parameter is the truncated height, at most $0.1355$, which
+differs from the height by less than $10^{-12}$ (\cref{sec:proofs}), so that the steepness is below $0.13$, and on
+the first segment $\abs{s}\le0.01$ and the waves are lower still. We give the proof to keep the paper self-contained.
+
+At $S_2$ waves of twice the period of the Stokes wave bifurcate. Their class and the steepness of the point agree
+with the period doubling that \citet{chen1980} found numerically, at the steepness $0.1289$. In the
+computations these waves have two crests of different heights in the period $2\pi/3$. \Citet{semenova2025}, who followed
+them, quotes the steepness $0.1289$ of the point from \citet{chen1980} and uses the value $0.128903$ of
+\citet{dyachenkosemenova2023}, who computed it as $0.128903\pm2\cdot10^{-7}$, an interval that contains the enclosure
+of \cref{tab:sub}. \Citet[Thm.~6 and Cor.~2]{hernanz2026stokes} proved this period doubling, the first of ten
+on the part of the primary branch covered there: on the even functions that change sign under the translation
+by the period of the wave, the linearization has a one-dimensional kernel at the point, and one of its
+eigenvalues crosses zero there along the curve, which is parametrized by the height. In the scaling of that paper, where the Stokes wave has the period $2\pi$, the point
+has, rounded as given there, the steepness $\firstStwosteep$ and the speed $\firstStwospeed$, and the enclosures of \cref{tab:sub}, with
+the speed multiplied by $6^{1/2}$, contain these values. The proof here does not use that one. At $S_6$ the new
+branch consists of even waves of six times the period of the Stokes wave.
+\Citet{zufiria1987} located the three points on the Stokes waves with six crests as bifurcations of periods six,
+three and two, which he calls $P_6$, $P_3$ and $P_2$, and reports that his values for the first and the last agree
+to four figures with those of \citet{saffman1980}, who computed bifurcations into waves of $N$ times the period for
+many $N$; Saffman's table has no entry for $N=6$, and Zufiria does not print his values for these two points, so
+that we cannot trace the comparison for the period six. We know of no earlier proof of a bifurcation of
+the Stokes waves on deep water into waves of three or six times their period: the results of \citet{buffoni2000b}
+concern large prime multiples of the period, those of \citet{kozlov2023,kozlov2024}, which hold under
+assumptions on the branch, large multiples of the period on finite depth, and those of
+\citet{hernanz2026stokes} twice the period. In floating point we computed the eigenvalue nearest zero of $\abs{D}^{-1}L_p$ on the Stokes waves at
+speeds within $6\cdot10^{-4}$ of that of $P_3$, on a grid of spacing $5\cdot10^{-5}$, restricted to four classes:
+the cosines with $k\equiv\pm1$, those with $k\equiv\pm2$, the sines with $k\equiv3$ and the cosines with
+$k\equiv3\pmod6$. On the first three it changes sign only at $S_6$, $P_3$ and $S_2$, respectively, and on the last,
+whose kernel functions would give waves of twice the period that are even about the troughs, it does not change sign
+(\file{experiments/subharmonic_points.py}).
+
+\subsection{Finite Depth}
+\label{sec:results-depth}
+
+On water of finite depth the equation keeps its form. For $0<H<\infty$ let $K_H$ be the Fourier multiplier that
+maps $\cos(ku)$ and $\sin(ku)$ to $\sigma_k\cos(ku)$ and $\sigma_k\sin(ku)$, with $\sigma_k=k\coth(kH)$ for $k\ge1$
+and $\sigma_0=0$, and let
+\begin{equation}
+  F_H(w,\lambda) = \lambda K_Hw - w - wK_Hw - \frac{1}{2}K_H(w^2) = 0 .
+  \label{eq:depth}
+\end{equation}
+As $H\to\infty$, $\sigma_k\to k$ and $F_H\to F$. \Citet{kuznetsov2019} derived \cref{eq:depth} for symmetric
+waves, with the inner radius $e^{-H}$ of an annulus as the parameter in place of $H$, and noted that the mean depth depends on the solution as well
+as on this parameter; they also noted that their equation has the same form as one of \citet[Remark~4]{constantin2016}.
+\Citet{dinvay2019} derived an equivalent equation whose parameter is the mean depth. In the strip
+$\mathcal{S}_H=\{\zeta:-H<\operatorname{Im}\zeta<0\}$~let
+\[
+  \Phi_H(\zeta)=\zeta+ia_0+\sum_{k\ge1}\frac{a_k\sin\bigl(k(\zeta+iH)\bigr)-b_k\cos\bigl(k(\zeta+iH)\bigr)}{\sinh(kH)} .
+\]
+On the real line $\Phi_H(u)=u+\Hil_Hw(u)+iw(u)$, where $\Hil_H$ is the multiplier with the symbol
+$-i\coth(kH)$ for $k\neq0$ and $0$ for $k=0$, so that $\partial_u\Hil_H=K_H$, and on the line $\operatorname{Im}\zeta=-H$ the imaginary part of
+$\Phi_H$ is the constant $a_0-H$.
+
+\begin{lemma}
+  \label{lem:depth}
+  Let $0<H<\infty$, and let $w\in X$ and $\lambda\in\R$ satisfy \cref{eq:depth}, with $q=\lambda-2w>0$ and
+  $1+K_Hw>0$ on $\T$. Let
+  \begin{equation}
+    \nu(u)=1+\sum_{k\ge1}\frac{k}{\sinh(kH)}\bigl(a_k\cos(ku)+b_k\sin(ku)\bigr) .
+    \label{eq:regular-depth}
+  \end{equation}
+  \begin{enumerate}[label=(\alph*), midpenalty=10000] % (b) is one line: keep it with the end of (a)
+    \item $\nu>0$ on $\T$, $\Phi_H$ is injective on $\overline{\mathcal{S}_H}$, $\Phi_H(\R)$ is the graph of a
+          $2\pi$-periodic $C^1$ function $\eta$, and $\Omega=\Phi_H(\mathcal{S}_H)$ is the region between this graph and the bottom $y=a_0-H$. The number
+          $c^2=q\bigl((1+K_Hw)^2+w'^2\bigr)$ is a positive constant. In the frame of the wave, the complex potential
+          $c\,\Phi_H^{-1}$ on $\Omega$ describes an irrotational flow of an incompressible fluid for which the bottom and
+          the surface are streamlines, the pressure is constant on the surface, the velocity does not vanish in
+          $\overline\Omega$, and the horizontal velocity on the bottom has the mean $c$ over a period. So $(\eta,c)$ is a periodic traveling gravity wave on water of the
+          mean depth $d=H-a_0$, with the speed $c$ relative to the mean velocity at the bottom.
+    \item Parts (b) and (c) of \cref{lem:waves} hold for $\Phi_H$ and $\eta$.
+  \end{enumerate}
+\end{lemma}
+
+The proof is in \cref{app:waves}. The speed $c$ is that of the first definition of \citet{stokes1847}, the mean
+horizontal velocity of the fluid at the bottom in the frame of the wave. Since the velocity potential increases by
+$2\pi c$ over a period along every horizontal line in the fluid below the troughs, it is also the mean horizontal
+velocity on every such line. The horizontal velocity at the bottom is $c/\nu$, and the programs check $\nu>0$
+although it follows from the other conditions. On finite depth $\lambda$ is in general not $c^2$. By the proof of
+\cref{lem:depth}, $\lambda/2$ is the value at the surface of the constant of Bernoulli, half the square of the
+velocity plus the height $y$, when $y=0$ is the mean level of the surface.
+
+We write $\mu=e^{-2H}$, so that $\mu\to0$ as $H\to\infty$. For $k\ge1$ the symbol $\sigma_k=k(1+\mu^k)/(1-\mu^k)$ is
+an analytic function of $\mu$ in the disc $\abs{\mu}<1$, and $\mu=0$ gives $\sigma_k=k$ and \cref{eq:babenko}.
+
+\begin{theorem}
+  \label{thm:depth}
+  Let $\lambda=\lambda_1$ and $w_1$ be as in \cref{thm:waves}. There is a continuous map $\mu\mapsto w(\mu)$ from
+  $[0,e^{-2}]$ to $X$ whose value at $\mu=0$ is $w_1$, such that for $0<\mu\le e^{-2}$ the function $w(\mu)$ is a solution of
+  \cref{eq:depth} with $H=-(\log\mu)/2$ and $b_6(w(\mu))=0$ that satisfies the conditions of \cref{lem:depth},
+  is not even about any point and has the minimal period $2\pi$. The mean depth $d(\mu)=H-a_0(w(\mu))$ is a continuous
+  function of $\mu\in(0,e^{-2}]$ that tends to infinity as $\mu\to0$, and $d(e^{-2})<\dend$. Hence for every
+  $d\ge\dend$ there is a periodic traveling gravity wave of wavelength $2\pi$ on water of mean depth $d$ whose
+  surface has no vertical axis of symmetry.
+\end{theorem}
+
+So the ratio of the mean depth to the wavelength takes every value above $\dendratio$. The curve keeps the
+constant of Bernoulli $\lambda_1/2$ fixed, and not the speed $c$. Together with
+\cref{thm:chain}, \cref{thm:depth} gives a continuous curve of waves from the flat surface on deep water through
+the chain of bifurcations to nonsymmetric waves on water of finite depth. On finite depth the waves with one crest
+and one trough per period are symmetric under the assumptions of the results described in \cref{sec:related}, and
+\cref{thm:depth} shows that on finite depth, too, a wave with several crests in a period need not be symmetric. The curve
+is covered by $\ndseg$ segments in $\mu$ (\cref{tab:depth}). The proof of \cref{thm:waves} also carries over to
+single depths, and at the depths $H=\Hlist$ it gives the enclosures of the mean depth and of the speed $c$ in
+\cref{tab:depthpoints}. At each of these depths the solution of this proof is the wave $w(e^{-2H})$ of
+\cref{thm:depth}, by a junction with the segment that contains $\mu=e^{-2H}$ (proof of \cref{thm:depth}).
+
+In floating point the curve can be continued further. We followed it down to $H=0.7$, where the wave is still
+nonsymmetric (\file{experiments/finite_depth.py}, with the result in \file{data/num/finite_depth_lam1.npz}). As
+the depth decreases its asymmetry grows, the minimum of $\lambda-2w$ decreases, and more Fourier modes are needed to
+resolve it.
+
+\begin{table}[ht]
+  \centering
+  \caption{The segments of \cref{thm:depth}. The columns give the interval of $H=-(\log\mu)/2$ (its ends in $\mu$
+    are the double-precision numbers nearest to $e^{-2H}$), the number of
+    modes $M=N$, the degrees $d_x$ and $d_B$, the degree $D$ and the error $e_\sigma$ of the interpolation of the symbol
+    (proof of \cref{thm:depth}), the number $h$ and the radii $r_-$ and $r_+$ of \cref{lem:nk}, the margin of the
+    asymmetry (the lower bound of \cref{sec:results-waves}, valid for all parameters of the segment), and the time
+    in minutes. Values are rounded up, except $r_+$ and the margin, which are rounded down.}
+  \label{tab:depth}
+  \input{generated/table_dseg}
+\end{table}
+
+\begin{table}[ht]
+  \centering
+  \caption{Proofs at single depths. The columns give the depth $H$ of the conformal strip, enclosures of the mean
+    depth $d$ and of the speed $c$, the ratio of $d$ to the wavelength $2\pi$, the number of modes $M$, the number
+    $h$ and the radii $r_-$ and $r_+$ of \cref{lem:nk}, and the margin of the asymmetry. The digits of $d$, $c$
+    and the ratio are common to the enclosures; $h$ and $r_-$ are rounded up, $r_+$ and the margin down.}
+  \label{tab:depthpoints}
+  \input{generated/table_depth}
+\end{table}
+
+\subsection{The Chain on Finite Depth}
+\label{sec:results-hchain}
+
+The proof of \cref{thm:chain} carries over to a fixed finite depth, with $\abs{D}$ replaced by $K_H$ in all the
+systems. We carry it out at the depth $H=\Hchain$, through which the curve of \cref{thm:depth} passes at
+$\mu=e^{-2H}$.
+
+\begin{theorem}
+  \label{thm:hchain}
+  Let $H=\Hchain$, and let $w_1^{(H)}$ be the wave of \cref{thm:depth} at this depth, its value at $\mu=e^{-2H}$.
+  There is a continuous map $\tau\mapsto(w(\tau),\lambda(\tau))$ from $[0,4]$ to $X\times\R$ such that every value
+  is a solution of \cref{eq:depth} that satisfies the conditions of \cref{lem:depth}, with the properties (b) to
+  (e) of \cref{thm:chain}. Its value at $\tau=0$ is the flat surface, $w=0$, with $\lambda=1/\sigma_6=\tanh(6H)/6$,
+  and its value at $\tau=4$ is $(w_1^{(H)},\lambda_1)$. At the points $P_3$, $P_{3,6}$ and $P_{6b}$ of this curve,
+  its values at $\tau=1,2,3$, the statements of \cref{thm:bifurcations} hold with $F_H$ in place of $F$. Their
+  speeds are given in \cref{tab:hpoints}.
+\end{theorem}
+
+So at the fixed depth $H=\Hchain$ of the conformal strip the nonsymmetric waves arise from the even waves of
+minimal period $\pi/3$ that bifurcate from the flat surface, through the same chain of three nondegenerate
+bifurcations as on deep water; we do not prove at this depth that these waves have a single crest in their period. The mean depth $d=H-a_0(w)$ is not constant
+along the curve: it is $2$ at the flat surface and about $2.0105$, which is $0.32$ times the wavelength, at the
+three bifurcation points (\cref{tab:hpoints}) and at $w_1^{(H)}$ (\cref{tab:depthpoints}). At this depth the bottom acts
+mainly on the modes of the long period, with $\sigma_1=\coth2\approx1.037$, while for the Stokes waves with six crests
+$\sigma_6/6=\coth12$ differs from one by less than $10^{-10}$. The speeds of the points $P_{3,6}$ and $P_{6b}$
+increase by $\hshiftPthreesix$ and $\hshiftPsixb$, about a third and a quarter of the difference
+$1.9\cdot10^{-5}$ between their speeds on deep water, and that of $P_3$ only by $\hshiftPthree$
+(\cref{tab:hpoints}). The branch P-6a reaches $\lambda_1$ farther from
+$P_{6b}$ than on deep water. The curve is covered by $\nhseg$ segments
+(\cref{tab:hseg}).
+
+\begin{table}[ht]
+  \centering
+  \caption{The bifurcation points of \cref{thm:hchain} at the depth $H=\Hchain$. The columns give the speed $c$ on
+    deep water, where $c=\lambda^{1/2}$ (\cref{tab:points}), and at $H=\Hchain$ the speed $c$ relative to the mean
+    velocity at the bottom and the mean depth $d$ (\cref{lem:depth}). The digits shown are common to the enclosures
+    in the proofs. At $H=\Hchain$ the enclosures of $c$ and of $\lambda^{1/2}$ overlap.}
+  \label{tab:hpoints}
+  {\small\input{generated/table_hpoints}}
+\end{table}
+
+\begin{table}[ht]
+  \centering
+  \caption{The segments of \cref{thm:hchain} at the depth $H=\Hchain$. The columns give the stage, the system (d
+    desingularized, o original), the interval of the parameter ($s$ or $a$) from its start to its end along the
+    curve, the degrees $d_x$ and $d_B$, the bounds
+    $b$ of \cref{eq:be} and $\varepsilon$ of \cref{lem:tail}, the number $h$ and the radii $r_-$ and $r_+$ of
+    \cref{lem:nk}, and the time in minutes. An end of an
+    interval that is not exact with six digits is marked by $\approx$ and rounded to four digits. Values are rounded
+    up, except $r_+$, which is rounded down.}
+  \label{tab:hseg}
+  \input{generated/table_hseg}
+\end{table}
+
+\subsection{The Bifurcation Points on Finite Depth}
+\label{sec:results-bdepth}
+
+Each bifurcation point of the chain is a regular zero of its desingularized system at $s=0$
+(\cref{sec:formulation}), and as such it can be followed in the depth without the rest of the chain.
+\Cref{tab:bpoints} gives the speeds and mean depths of the points at $H=1$, and each point is followed by three
+segments in $\mu$ (\cref{tab:bdepth}).
+
+\begin{table}[t]
+  \centering
+  \caption{The bifurcation points of \cref{thm:bdepth}. The columns give the speed $c$ on deep water
+    (\cref{tab:points}), at $H=\Hchain$ (\cref{tab:hpoints}) and at $H=1$, where $c$ is the speed relative to the
+    mean velocity at the bottom, and the mean depth $d$ at $H=1$ (\cref{lem:depth}), from enclosures in the proofs.}
+  \label{tab:bpoints}
+  {\small\input{generated/table_bpoints}}
+
+  \bigskip
+  \caption{The segments of \cref{thm:bdepth}. The columns give the stage, the interval of $H=-(\log\mu)/2$, the
+    degrees $d_x$, $d_B$ and $D$, the error $e_\sigma$ of the interpolation of the symbol, the bound $\varepsilon$
+    of \cref{lem:tail}, the number $h$ and the radii $r_-$ and $r_+$ of \cref{lem:nk}, and the time in minutes. All segments use $M=N=2400$. Values are
+    rounded up, except $r_+$, which is rounded down.}
+  \label{tab:bdepth}
+  \input{generated/table_bdepth}
+\end{table}
+
+\begin{theorem}
+  \label{thm:bdepth}
+  Let $(p_*,\lambda_*)$ be one of the points $P_3$, $P_{3,6}$, $P_{6b}$ of \cref{thm:chain}, with the classes $\cP$
+  and $\cR$ and the function $r_*$ of \cref{tab:points,thm:bifurcations}. There is a continuous map
+  $\mu\mapsto(p(\mu),r(\mu),\lambda(\mu))$ from $[0,e^{-2}]$ to $\cP\times\cR\times\R$ whose value at $\mu=0$ is
+  $(p_*,r_*,\lambda_*)$, such that for $0<\mu\le e^{-2}$ and $H=-(\log\mu)/2$ the following hold.
+  \begin{enumerate}[label=(\alph*)]
+    \item $(p(\mu),\lambda(\mu))$ is a solution of \cref{eq:depth} that satisfies the conditions of
+          \cref{lem:depth}, and $p(\mu)$ has the minimal period $2\pi/m$ of the class $\cP=\E_m$. At $H=\Hchain$
+          the point $(p(\mu),\lambda(\mu))$ is the point of \cref{thm:hchain} of the same name.
+    \item The statements of \cref{thm:bifurcations} hold at $(p(\mu),\lambda(\mu))$ with $F_H$ in place of $F$ and
+          $r(\mu)$ in place of $r_*$, except the last sentence of part (b), with $U$, $\delta$ and the curves
+          $(\tilde p_\mu(\theta),\tilde\lambda_\mu(\theta))$ and $(p_\mu(s),r_\mu(s),\lambda_\mu(s))$ depending on
+          $\mu$.
+    \item The solutions $p_\mu(s)+sr_\mu(s)$ of the new branch with $0<\abs{s}<\delta$ satisfy the conditions of
+          \cref{lem:depth} for $\delta$ small enough and have the minimal period $2\pi/m'$, where
+          $\cP\oplus\cR=\E_{m'}$ at $P_3$ and $P_{3,6}$ and $m'=1$ at $P_{6b}$. At $P_{6b}$ they are not even about
+          any point.
+  \end{enumerate}
+  For each of the three points the mean depth $d(\mu)=H-a_0(p(\mu))$ is continuous on $(0,e^{-2}]$, tends to
+  infinity as $\mu\to0$ and satisfies $d(e^{-2})<\bdend$, so that it takes every value $d\ge\bdend$.
+\end{theorem}
+
+So each of the three bifurcation points continues to a nondegenerate one at every depth $H\ge1$ of the strip, and
+their mean depths take every value above $\bdendratio$ times the period $2\pi$. In particular, at $P_{6b}$, for
+every such mean depth $d$ there is a symmetric wave of minimal period $2\pi$ and mean depth $d$ from which a branch
+of waves without a vertical axis of symmetry bifurcates at a fixed depth $H$ of the strip. The mean depth of the
+waves of this branch depends on the wave and tends to $d$ at the bifurcation point; a bifurcation at a fixed mean
+depth is not proved. The theorem does not show that the new
+branch of one point reaches the next point, as it does in the chain from the flat surface; this is known only at
+$\mu=0$ and at $H=\Hchain$, by \cref{thm:chain,thm:bifurcations,thm:hchain}.
+
+\section{Formulation}
+\label{sec:formulation}
+
+\subsection{Classes and the Desingularized System}
+
+A stage of the chain is given by two disjoint sets of the basis functions $1$, $\cos(ku)$ and $\sin(ku)$,
+$k\ge1$. Let $\cP$ and $\cR$ be their closed spans in $X$, and $\cP_Y$ and $\cR_Y$ their closed spans in $Y$. We
+require that $F(\cdot,\lambda)$ maps $\cP\oplus\cR$ into $\cP_Y\oplus\cR_Y$ and that
+\begin{equation}
+  \cP_Y\cdot\cP_Y\subset\cP_Y, \qquad \cP_Y\cdot\cR_Y\subset\cR_Y .
+  \label{eq:classes}
+\end{equation}
+The four stages are listed in \cref{tab:stages}. We write $f_\cP$ and $f_\cR$ for the parts of a function
+$f\in\cP_Y\oplus\cR_Y$ in $\cP_Y$ and $\cR_Y$, so that $\norm{f}_Y=\norm{f_\cP}_Y+\norm{f_\cR}_Y$. For $p\in\cP$ the
+operator $L_p$ maps $\cP$ into $\cP_Y$ and $\cR$ into $\cR_Y$ by \cref{eq:classes}. Since $F$ is quadratic, for $p\in\cP$, $r\in\cR$ and a real $s$
+\begin{equation}
+  F(p+sr,\lambda) = \Bigl(F(p,\lambda)+\frac{s^2}{2}Q(r)_\cP\Bigr) + s\Bigl(L_pr+\frac{s}{2}Q(r)_\cR\Bigr),
+  \qquad Q(r)=D^2F[r,r],
+  \label{eq:split}
+\end{equation}
+where the first bracket lies in $\cP_Y$ and the second in $\cR_Y$.
+
+\begin{table}[ht]
+  \centering
+  \caption{The four stages. The Stokes stage starts at the flat surface, the others at the bifurcation point of
+    \cref{tab:points}. The last column gives the unfolding term and the phase condition of the last stage, which are
+    explained in the text.}
+  \label{tab:stages}
+  \small
+  \begin{tabular}{lllll}
+    \toprule
+    Stage & $\cP$ & $\cR$ & $\cP\oplus\cR$ & Unfolding \\
+    \midrule
+    Stokes & $\{0\}$ & $\E_6$ & $\E_6$ & --- \\
+    $P_3$ & $\E_6$ & $\E_2\ominus\E_6$ & $\E_2$ & --- \\
+    $P_{3,6}$ & $\E_2$ & $\E_1\ominus\E_2$ & $\E_1$ & --- \\
+    $P_{6b}$ & $\E_1$ & $\Od$ & $X$ & $\beta\sin(6u)$, $b_6=0$ \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+Here $\E_2\ominus\E_6$ is spanned by the $\cos(ku)$ with $k\equiv2,4\pmod6$ and $\E_1\ominus\E_2$ by the $\cos(ku)$
+with odd $k$. The inclusions in \cref{eq:classes} hold because products of cosines are sums of cosines of the sum and
+the difference of the frequencies, and products of a cosine and a sine are sums of sines. In the last stage the
+class $X$ contains the translates of every solution. We remove them with the condition $b_6(w)=0$ on the
+coefficient of $\sin(6u)$ and restore a square system with the unfolding parameter $\beta$ of the term
+$\beta\sin(6u)$. Let $\langle f,g\rangle$ be the mean of $fg$ over a period. Then
+\begin{equation}
+  \langle F(w,\lambda),w'\rangle=0 \qquad\text{for all } w\in X \text{ and } \lambda\in\R ,
+  \label{eq:identity}
+\end{equation}
+because $\langle w,w'\rangle$ is the mean of $(w^2)'/2$, which vanishes, and because $\abs{D}$ is symmetric and commutes with
+$\partial_u$, so that $\langle\abs{D}f,k'\rangle=-\langle f',\abs{D}k\rangle$ for $f,k\in X$, which gives
+$\langle\abs{D}w,w'\rangle=0$ and
+\[
+  \langle w\abs{D}w+\abs{D}(w^2)/2,w'\rangle=\langle\abs{D}w,(w^2)'/2\rangle-\langle(w^2)',\abs{D}w\rangle/2=0.
+\]
+So a
+solution of $F(w,\lambda)+\beta\sin(6u)=0$ satisfies $\beta\langle\sin(6u),w'\rangle=-3\beta a_6(w)=0$, and
+$\beta=0$ whenever $a_6(w)\neq0$.
+
+Let $\ell$ be a bounded linear functional on $\cR$ and $\varrho>0$. For the parameter $s$ the
+desingularized system for the unknown $z=(p,r,\lambda,\beta)\in\cP\times\cR\times\R\times\R$ is
+\begin{equation}
+  G^{\mathrm d}_s(z) = \Bigl(F(p,\lambda)+\frac{s^2}{2}Q(r)_\cP+\beta(\sigs)_\cP,\
+  L_pr+\frac{s}{2}Q(r)_\cR+\beta(\sigs)_\cR,\ \ell(r)-\varrho,\ b_6(r)\Bigr),
+  \label{eq:desing}
+\end{equation}
+where $\sigs(u)=\sin(6u)$, and where $\beta$ and the last component are present only in the last stage. There
+$\sigs\in\cR=\Od$, so that the term $\beta(\sigs)_\cP$ vanishes; we keep it to write the two components alike. Let further
+$\ell^{\mathrm o}$ be a bounded linear functional on $\cP\oplus\cR$. For the parameter $a$ the original system for
+$z=(w,\lambda,\beta)\in(\cP\oplus\cR)\times\R\times\R$ is
+\begin{equation}
+  G^{\mathrm o}_a(z) = \bigl(F(w,\lambda)+\beta\sigs,\ \ell^{\mathrm o}(w)-a,\ b_6(w)\bigr).
+  \label{eq:orig}
+\end{equation}
+As in \cref{eq:desing}, $\beta$ and the last component are present only in the last stage, so that in the first
+three stages $z=(w,\lambda)$ and $G^{\mathrm o}_a(z)=(F(w,\lambda),\ell^{\mathrm o}(w)-a)$.
+On $\cP\times\cR\times\R\times\R$ we use the norm $\norm{p}_X+\norm{r}_X+\abs{\lambda}+\abs{\beta}$, on
+$(\cP\oplus\cR)\times\R\times\R$ the norm $\norm{w}_X+\abs{\lambda}+\abs{\beta}$, and on the ranges the sum of the
+norms of $Y$ of the function components and of the absolute values of the others.
+
+\begin{lemma}
+  \label{lem:desing}
+  Let $z=(p,r,\lambda,\beta)$ be a zero of $G^{\mathrm d}_s$ in the last stage or $(p,r,\lambda)$ a zero in the
+  others, and $w=p+sr$.
+  \begin{enumerate}[label=(\alph*)]
+    \item $F(w,\lambda)+s\beta\sigs=0$, $b_6(w)=0$ and $\ell(w_\cR)=s\varrho$. So $(w,\lambda,s\beta)$, or $(w,\lambda)$ in
+          the first three stages, is a zero of $G^{\mathrm o}_a$ with $a=\ell^{\mathrm o}(w)$.
+    \item For $s=0$, $F(p,\lambda)=0$ and $L_pr=-\beta(\sigs)_\cR$. If $a_6(p)\neq0$, then $\beta=0$, so that
+          $r\neq0$ lies in the kernel of $L_p$ on $\cR$.
+    \item If $s\neq0$, then $w\notin\cP$. In the first three stages $w$ solves \cref{eq:babenko}, and in the last
+          stage it does so if $a_6(w)\neq0$, since then $\beta=0$.
+  \end{enumerate}
+\end{lemma}
+
+\begin{proof}
+  Part (a) is \cref{eq:split} with the first component plus $s$ times the second. For (b), differentiate
+  \cref{eq:identity} at $p$ in the direction $r$: since $F(p,\lambda)=0$, this gives $\langle L_pr,p'\rangle=0$,
+  hence $\beta\langle(\sigs)_\cR,p'\rangle=\beta\langle\sigs,p'\rangle=-3\beta a_6(p)=0$, where $(\sigs)_\cP=0$
+  because $\sigs\in\Od=\cR$. In (c), $w\notin\cP$ because $\ell(w_\cR)=s\varrho\neq0$, and the rest follows from (a)
+  and \cref{eq:identity}.
+\end{proof}
+
+Of the first three stages the lemma and its proof use only \cref{eq:classes} and that $F(\cdot,\lambda)$ maps
+$\cP\oplus\cR$ into $\cP_Y\oplus\cR_Y$, so that they hold for the classes of
+\cref{prop:sub} as well. We use the desingularized system near a bifurcation point, where the original system is singular or nearly so,
+and the original system on the rest of each stage. For the three bifurcation stages let $v\in\cR$ be a
+trigonometric polynomial of degree $M$ that approximates in floating point a function that spans the kernel of
+$L_{p_*}$ on $\cR$ (at $P_{6b}$, on the functions in $\cR$ with $b_6=0$), and let $\hat r_k$ and $\hat v_k$ be the
+coefficients of $r$ and $v$ in the basis of $\cR$. Then $\ell(r)=\sum_k\hat v_k\hat r_k/\sum_k\hat v_k^2$,
+$\varrho=10^{-5}$ and $\ell^{\mathrm o}(w)=\ell(w_\cR)$, so that $a=s\varrho$ for $w=p+sr$. (The programs, and with them \cref{thm:bifurcations}, use the nearest double-precision numbers for $\varrho$ and for the
+coefficients of $\ell$, which changes nothing below.) For the Stokes stage $\cP=\{0\}$, $\ell(r)=a_6(r)$
+and $\varrho=1$, so that $s=a_6(w)$. Along the Stokes waves the coefficient $a_6$ has an extremum shortly beyond
+$P_3$, in floating point at the height $0.137$, beyond the end of the stage, so that it is a poor parameter near
+$P_3$, and the original system of this stage uses the height $w(\pi/6)-w(0)=-2\sum_{j\text{ odd}}a_{6j}$ instead. Since
+\cref{lem:tail} needs a functional without coefficients above $N$, it uses the truncation
+$\ell^{\mathrm o}(w)=-2\sum_{j\text{ odd},\,6j\le M}a_{6j}$ of the height at the degree $M$.
+
+\subsection{Segments}
+\label{sec:segments}
+
+A segment is one of the two systems on an interval of its parameter, written as $s$ or $a=x(t)$ with
+$x(t)=x_m+x_ht$ and $t\in[-1,1]$. Its data are an approximate solution $\bar z(t)$ and a function $g(t)$, both
+polynomials in $t$ whose coefficients are trigonometric polynomials in the classes, with $\beta=0$ and $b_6=0$ in
+$\bar z$. The function $g(t)$ lies in $\cP$ for the desingularized system, except in the Stokes stage, where $p=0$
+and $g(t)$ is a constant in $u$, and in $\cP\oplus\cR$ for the original system. We write the Chebyshev expansion
+\[
+  \bar z(t)=\sum_{k=0}^{d_x}\bar z_kT_k(t), \qquad g(t)=\sum_{k=0}^{d_g}g_kT_k(t),
+\]
+with exact double-precision coefficients. The trigonometric polynomials $\bar z_k$ have degree at most $M$ and the
+$g_k$ degree at most $M_g$. The function $g(t)$ is an approximation of $1/(\lambda-2p)$ (of $1/(\lambda-2w)$ for the
+original system), and the preconditioner is
+\begin{equation}
+  A(t)(f_1,f_2,y_1,y_2)=\bigl(\Lambda^{-1}(g(t)f_1),\Lambda^{-1}(g(t)f_2),y_1,y_2\bigr),
+  \label{eq:precond}
+\end{equation}
+where $\Lambda$ is the multiplier with the symbol $\max(\abs{k},1)$, an isometry from $X$ onto $Y$. For the
+original system the function component is mapped to $\Lambda^{-1}(g(t)f)$. The data are computed in floating point by Newton's method at
+Chebyshev points of the parameter and interpolation (\cref{sec:computation}). The proof makes no assumption on how
+they were obtained: the programs verify the hypotheses of \cref{prop:segment} for the data as they are stored.
+
+\section{Proof on a Segment}
+\label{sec:segment}
+
+\subsection{The Newton--Kantorovich Argument}
+
+\begin{lemma}
+  \label{lem:nk}
+  Let $\mathcal{X},\mathcal{Y}$ be Banach spaces, $G\colon\mathcal{X}\to\mathcal{Y}$ a continuous polynomial of
+  degree two, $\bar z\in\mathcal{X}$, and $A\colon\mathcal{Y}\to\mathcal{X}$ an injective bounded operator. Suppose
+  that $W=A\,DG(\bar z)$ is invertible on $\mathcal{X}$ and that
+  \[
+    \norm{W^{-1}AG(\bar z)}\le\vartheta, \qquad \norm{W^{-1}}\le\kappa, \qquad
+    \norm{A\,D^2G[e,e']}\le\gamma\norm{e}\norm{e'} \quad\text{for all } e,e'\in\mathcal{X},
+  \]
+  with $\kappa,\gamma>0$ and $\vartheta\ge0$.
+  If $h=\kappa\gamma\vartheta<1/2$, let $r_\pm=(1\pm(1-2h)^{1/2})/(\kappa\gamma)$. Then $G$ has a zero $z$ with
+  $\norm{z-\bar z}\le r_-$, it is the only zero with $\norm{z-\bar z}<r_+$, and $DG(z)$ is injective with
+  $A\,DG(z)$ invertible.
+\end{lemma}
+
+\begin{proof}
+  Since $G(\bar z+e)=G(\bar z)+DG(\bar z)e+D^2G[e,e]/2$ and $A$ is injective, the zeros of $G$ are the points
+  $\bar z+e$ with $e=\mathcal{T}(e)$, where $\mathcal{T}(e)=-W^{-1}A(G(\bar z)+D^2G[e,e]/2)$. For
+  $\norm{e},\norm{e'}\le r$ we have $\norm{\mathcal{T}(e)}\le\vartheta+\kappa\gamma r^2/2$ and
+  $\norm{\mathcal{T}(e)-\mathcal{T}(e')}\le\kappa\gamma r\norm{e-e'}$. With $r=r_-$ the first bound equals
+  $r_-$ and $\kappa\gamma r_-<1$, so $\mathcal{T}$ is a contraction of the closed ball of radius $r_-$, which gives
+  the zero. If $e_1$ and $e_2$ are fixed points with $\norm{e_1}\le r_-$ and $\norm{e_2}<r_+$, then
+  $e_1-e_2=-W^{-1}A\,D^2G{[e_1-e_2,e_1+e_2]}/2$, so
+  $\norm{e_1-e_2}\le\kappa\gamma(r_-+\norm{e_2})\norm{e_1-e_2}/2$, and $\kappa\gamma(r_-+r_+)/2=1$ gives $e_1=e_2$.
+  Finally ${\norm{W^{-1}A(DG(z)-DG(\bar z))}}\le\kappa\gamma r_-<1$, so
+  \[
+    A\,DG(z)=W(1+W^{-1}A(DG(z)-DG(\bar z)))
+  \]
+  is invertible.
+\end{proof}
+
+For a segment, $\mathcal{X}$ is the space of the unknowns with the norm of \cref{sec:formulation}, $G=G_{x(t)}$
+and $A=A(t)$. The operator $A(t)$ is injective if $\norm{g(t)(\lambda-2p)-1}_Y<1$ for some $\lambda$ and $p$, since then
+$g(t)$ is invertible in the algebra $Y$. The second derivative of $G$ does not depend on $z$.
+
+\begin{lemma}
+  \label{lem:gamma}
+  For $\abs{s}\le1$ and both systems, $\norm{A(t)D^2G[e,e']}\le4\norm{g(t)}_Y\norm{e}\norm{e'}$.
+\end{lemma}
+
+\begin{proof}
+  For the desingularized system and $e=(p,r,\lambda,\beta)$, $e'=(p',r',\lambda',\beta')$, the first two
+  components of $D^2G[e,e']$ are the $\cP$-part and the $\cR$-part of
+  \[
+    D^2F[p,p']+D^2F[p,r']+D^2F[r,p']+\lambda\abs{D}(p'+r')+\lambda'\abs{D}(p+r)
+  \]
+  plus $s^2D^2F[r,r']_\cP$ and $sD^2F[r,r']_\cR$, respectively. The inequalities
+  \[
+    \norm{fk}_Y\le\norm{f}_Y\norm{k}_Y, \qquad \norm{fk}_X\le\norm{f}_X\norm{k}_Y+\norm{f}_Y\norm{k}_X,
+  \]
+  which hold because they hold for the basis functions $\cos(ju)$ and $\sin(ju)$, give
+  $\norm{D^2F[k,k']}_Y\le4\norm{k}_X\norm{k'}_X$.
+  Since $\norm{s^2f_\cP}_Y+\norm{sf_\cR}_Y\le\max(s^2,\abs{s})\norm{f}_Y$, the sum of the norms of the two components
+  is at most
+  \[
+    4(\norm{p}_X+\norm{r}_X)(\norm{p'}_X+\norm{r'}_X)+\abs{\lambda}(\norm{p'}_X+\norm{r'}_X)
+    +\abs{\lambda'}(\norm{p}_X+\norm{r}_X)\le4\norm{e}\norm{e'} .
+  \] Multiplication by $g$ and $\Lambda^{-1}$ adds the factor $\norm{g}_Y$.
+  The original system is the case $r=r'=0$.
+\end{proof}
+
+\subsection{The Inverse Bound}
+
+Let $N\ge M$. Split the space of the unknowns into the part $\mathcal{X}_N$ of the functions of degree at most $N$
+together with $\lambda$ and $\beta$, and the tail $\mathcal{X}_\infty$ of the functions whose coefficients vanish
+up to degree $N$. The norm of a sum is the sum of the norms. Write $W=A\,DG(\bar z)$ in block form with
+$W_{11}$ from $\mathcal{X}_N$ to itself, $W_{21}$ from $\mathcal{X}_N$ to $\mathcal{X}_\infty$, and so on.
+
+\begin{lemma}
+  \label{lem:block}
+  Suppose that $W_{11}$ is invertible with $\norm{W_{11}^{-1}}\le b$, $\norm{W_{21}W_{11}^{-1}}\le e_{21}$ and
+  $\norm{W_{11}^{-1}W_{12}}\le e_{12}$, and that $\norm{(W-1)x}\le\varepsilon\norm{x}$ for all
+  $x\in\mathcal{X}_\infty$. If $\hat\varepsilon=\max(1,e_{21})\varepsilon<1$, then $W$ is invertible with
+  \[
+    \norm{W^{-1}}\le\kappa=\max\Bigl(b+\frac{(1+e_{12})e_{21}}{1-\hat\varepsilon},\ \frac{1+e_{12}}{1-\hat\varepsilon}\Bigr),
+  \]
+  and for $v=v_1+v_2$, with $\xi_2=(\norm{v_2}+\norm{W_{21}W_{11}^{-1}v_1})/(1-\hat\varepsilon)$,
+  $\norm{W^{-1}v}\le\norm{W_{11}^{-1}v_1}+(1+e_{12})\xi_2$.
+\end{lemma}
+
+\begin{proof}
+  Let $Wx=v$ with $x=x_1+x_2$. The first row gives $x_1=W_{11}^{-1}(v_1-W_{12}x_2)$ and the second
+  $\mathcal{S}x_2=v_2-W_{21}W_{11}^{-1}v_1$ with $\mathcal{S}=W_{22}-W_{21}W_{11}^{-1}W_{12}$. For $x_2\in\mathcal{X}_\infty$,
+  $\norm{(\mathcal{S}-1)x_2}\le\norm{(W_{22}-1)x_2}+e_{21}\norm{W_{12}x_2}\le\max(1,e_{21})\norm{(W-1)x_2}\le\hat\varepsilon\norm{x_2}$,
+  so $\mathcal{S}$ is invertible, these two formulas give a solution $x$ for every $v$, and
+  $\norm{x_2}\le(\norm{v_2}+\norm{W_{21}W_{11}^{-1}v_1})/(1-\hat\varepsilon)$. Then
+  $\norm{x_1}\le\norm{W_{11}^{-1}v_1}+e_{12}\norm{x_2}$. With $\norm{W_{11}^{-1}v_1}\le b\norm{v_1}$ and
+  $\norm{W_{21}W_{11}^{-1}v_1}\le e_{21}\norm{v_1}$ the sum of the two bounds gives $\kappa$.
+\end{proof}
+
+In the proof the vector $v$ is $AG(\bar z)$, and \cref{lem:block} gives the number $\vartheta$ of \cref{lem:nk} as
+$\norm{W_{11}^{-1}v_1}+{(1+e_{12})\xi_2}$ with $\norm{W_{21}W_{11}^{-1}v_1}\le\norm{W_{21}}\norm{W_{11}^{-1}v_1}$
+(for the proofs at a single parameter the programs use
+$\norm{W_{21}Bv_1}+\norm{W_{21}}\omega\norm{Bv_1}/(1-\omega)$ instead, with $B$ and $\omega$ as in
+\cref{sec:uniform}). In
+practice this is much smaller than $\kappa\norm{v}$, because $v_1$ is not aligned with the directions in which
+$W_{11}^{-1}$ is large.
+
+\begin{lemma}
+  \label{lem:tail}
+  Let $N\ge\max(M,6)$, and suppose that $\ell$ and $\ell^{\mathrm o}$ have no nonzero coefficients above the degree
+  $N$. For $t\in[-1,1]$ with $\abs{s(t)}\le1$ let
+  \begin{align*}
+    \varepsilon_\cP &= \norm{g(\lambda-2p)-1}_Y+\frac{\norm{g(1+\abs{D}p)}_Y+\norm{gp'}_Y}{N+1}, \\
+    \varepsilon_\cR &= 2\norm{gr}_Y+\frac{\norm{g\abs{D}r}_Y+\norm{gr'}_Y}{N+1},
+  \end{align*}
+  with $(p,r,\lambda)$ the components of $\bar z(t)$ and $g=g(t)$ (for the original system $p=w$, $r=0$ and
+  $\varepsilon_\cR=0$, there is no condition on $s$, and the bound below is $\varepsilon_\cP$). Then
+  $\norm{(W(t)-1)x}\le(\varepsilon_\cP+\varepsilon_\cR)\norm{x}$ for $x\in\mathcal{X}_\infty$ if
+  $\cP\neq\{0\}$, and $\norm{(W(t)-1)x}\le(\varepsilon_\cP+\abs{s(t)}\varepsilon_\cR)\norm{x}$ if $\cP=\{0\}$.
+\end{lemma}
+
+\begin{proof}
+  It suffices to take $x=h_j$, one of the functions $\cos(ju)$ and $\sin(ju)$ with $j>N$, of norm $j$, since the
+  norm is the $\ell^1$ norm of the coefficients with these weights. Let $\tilde h_j$ be the other one of the two.
+  For a trigonometric polynomial $f$ of degree at most $M<j$, the product $fh_j$ contains only the frequencies
+  $j-M,\dots,j+M$, which are positive, and a computation with the product formulas gives $\abs{D}(fh_j)=jfh_j\pm f'\tilde h_j$, with the sign $+$ for
+  $h_j=\cos(ju)$ and $-$ for $h_j=\sin(ju)$. Hence
+  \[
+    L_fh_j=j(\lambda-2f)h_j-(1+\abs{D}f)h_j\mp f'\tilde h_j, \qquad
+    D^2F[f,h_j]=-2jfh_j-(\abs{D}f)h_j\mp f'\tilde h_j .
+  \]
+  Since $\Lambda^{-1}(jh_j)=h_j$ and $\norm{\Lambda^{-1}k}_X=\norm{k}_Y$,
+  \[
+    \norm{\Lambda^{-1}(gL_ph_j)-h_j}_X=\norm{j(g(\lambda-2p)-1)h_j-g(1+\abs{D}p)h_j\mp gp'\tilde h_j}_Y
+    \le j\varepsilon_\cP,
+  \]
+  using $\norm{kh_j}_Y\le\norm{k}_Y$, and in the same way $\norm{\Lambda^{-1}(gD^2F[r,h_j])}_X\le j\varepsilon_\cR$. For
+  $h_j\in\cP$ in the desingularized system, $(W-1)h_j$ is the sum of $\Lambda^{-1}(gL_ph_j)-h_j$ in $\cP$ and of
+  $\Lambda^{-1}(gD^2F[h_j,r])$ in $\cR$. For $h_j\in\cR$ it is $\Lambda^{-1}(gL_ph_j)-h_j$ in $\cR$ plus the
+  $\cR$-part of $s\Lambda^{-1}(gD^2F[r,h_j])$ and $s$ times its $\cP$-part, of total norm at most
+  $\max(\abs{s},s^2)j\varepsilon_\cR\le\abs{s}j\varepsilon_\cR$. Here we used that multiplication by $g$, which lies in $\cP$ or is
+  constant in $u$, and $\Lambda^{-1}$ preserve the two spans. The components of $W h_j$ that belong to $\ell$, $\ell^{\mathrm o}$ and $b_6$
+  vanish because $j>N\ge6$.
+\end{proof}
+
+The finite blocks are matrices. In the basis of $\mathcal{X}_N$ formed by the functions $\cos(ku)$, $\sin(ku)$ of
+the classes with $k\le N$ and the unit vectors of $\lambda$ and $\beta$, the norm is a weighted $\ell^1$ norm, and
+the norm of an operator is the largest weighted norm of a column divided by the norm of the basis vector. The
+column of $W$ that belongs to a function of degree $j$ has its nonzero entries in the degrees from $j-M-M_g$ to
+$j+M+M_g$, and those of $\lambda$ and $\beta$ in the degrees up to $\max(M,6)+M_g$. So $W_{21}$ has nonzero rows only up to
+the degree $N+M+M_g$, $W_{12}$ has nonzero columns only up to this degree, and both are finite matrices as well.
+
+\subsection{All Parameters at Once}
+\label{sec:uniform}
+
+The entries of $W_{11}(t)$, $W_{21}(t)$ and $W_{12}(t)$ are polynomials in $t$ of degree at most $d_T$, where
+$d_T=d_g+d_x$ for the original system and $d_T=d_g+d_x+2$ for the desingularized one, because of the factor $s^2$,
+a polynomial of degree two in $t$.
+The approximate inverse of $W_{11}(t)$ is
+\begin{equation}
+  B(t)=\sum_{m=0}^{d_B}\hat\ell_{\!m}(t)B_m,
+  \label{eq:Bt}
+\end{equation}
+where $B_m$ is a floating-point inverse of the midpoint matrix of $W_{11}(\hat t_m)$ at the $d_B+1$ Chebyshev points
+$\hat t_m=\cos((2m+1)\pi/(2d_B+2))$ and $\hat\ell_{\!m}$ are the Lagrange polynomials of these points. Then
+$1-B(t)W_{11}(t)$, $1-W_{11}(t)B(t)$, $W_{21}(t)B(t)$ and $B(t)W_{12}(t)$ are polynomials in $t$ of degree at most
+$d_B+d_T$. Two facts turn values at finitely many points into bounds for all $t$.
+
+\begin{lemma}
+  \label{lem:cheb}
+  Let $P$ be a polynomial of degree at most $d$ with values in a normed space, and let $t_j=\cos((2j+1)\pi/(2n))$,
+  $0\le j<n$, be the Chebyshev points of the first kind.
+  \begin{enumerate}[label=(\alph*)]
+    \item If $n\ge d+1$, then $\sup_{[-1,1]}\norm{P}\le\mathcal{L}_n\max_j\norm{P(t_j)}$ with
+          $\mathcal{L}_n\le(2/\pi)\log n+1$.
+    \item If $n\ge d+1$, then $\sup_{[-1,1]}\norm{P}\le\sec(\pi d/(2n))\max_j\norm{P(t_j)}$.
+  \end{enumerate}
+\end{lemma}
+
+\begin{proof}
+  (a) $P$ is its own interpolant at the $t_j$, so that
+  \[
+    P(t)=\sum_j\hat\ell_{\!j}(t)P(t_j), \qquad \norm{P(t)}\le\sum_j\abs{\hat\ell_{\!j}(t)}\max_j\norm{P(t_j)},
+  \]
+  with the Lagrange polynomials $\hat\ell_{\!j}$ of the points. The supremum of $\sum_j\abs{\hat\ell_{\!j}}$ is the Lebesgue
+  constant $\mathcal{L}_n$. The bound for it is a bound of Rivlin, as quoted by \citet[\S1]{smith2005}. (b) For
+  real polynomials this is the inequality of \citet[Satz~2]{ehlich1964}; the following proof follows theirs and
+  gives it for values in a normed space. If $P=0$ there is nothing to prove. Otherwise choose $t_*=\cos\theta_*$ with $\theta_*\in[0,\pi]$
+  where $\norm{P}$ is largest and a real linear functional $\phi$ of norm one with $\phi(P(t_*))=\norm{P(t_*)}>0$. Then
+  $\psi(\theta)=\phi(P(\cos\theta))$ is an even real trigonometric polynomial of degree at most $d$ with
+  $\max\abs{\psi}=\psi(\theta_*)$. By the inequality of \citet[Satz~8]{vandercorput1935},
+  $\psi'^2+d^2\psi^2\le d^2\psi(\theta_*)^2$, the function $\arccos(\psi/\psi(\theta_*))$ is continuous, and away
+  from the points where $\abs{\psi}=\psi(\theta_*)$ it is differentiable with a derivative of absolute value at most
+  $d$. These points are finitely many unless $\psi$ is constant, so in either case the function is $d$-Lipschitz. The points $\theta_j=(2j+1)\pi/(2n)$ divide $[0,\pi]$ into
+  intervals of length $\pi/n$ and two of length $\pi/(2n)$ at its ends, so some $\theta_j$ satisfies
+  $\abs{\theta_j-\theta_*}\le\pi/(2n)$, and then
+  $\psi(\theta_j)\ge\psi(\theta_*)\cos(d\pi/(2n))$, since $d\pi/(2n)<\pi/2$. Finally
+  $\norm{P(t_j)}\ge\psi(\theta_j)$.
+\end{proof}
+
+At each of the $n_M=d_B+d_T+1$ Chebyshev points $t_j$ the program encloses $W_{11}(t_j)$, $W_{21}(t_j)$ and
+$W_{12}(t_j)$, forms the computed sum $\hat B_j$ of \cref{eq:Bt} with a bound $\delta_j$ for the norm of
+$B(t_j)-\hat B_j$, which comes from the radii of the values $\hat\ell_{\!m}(t_j)$ and the rounding of the sum, and bounds
+the norms of $1-BW_{11}$, $1-W_{11}B$, $W_{21}B$, $BW_{12}$, $B$ and $W_{21}$ at $t_j$, with the help of
+$\norm{CD}\le\norm{C}\norm{D}$ for the part that involves $B(t_j)-\hat B_j$. Part (a) of \cref{lem:cheb} with
+$n=n_M$ then bounds the suprema $\omega$ of $\norm{1-BW_{11}}$, $\omega'$ of $\norm{1-W_{11}B}$, $e_{21}^B$ of $\norm{W_{21}B}$ and $e_{12}^B$ of $\norm{BW_{12}}$. Since $B$ has degree $d_B<n_M$
+and $W_{21}$ has degree $d_T<n_M$, part (a) or part (b), whichever gives the smaller factor, bounds $\norm{B}$ by
+$n_B$ and $\norm{W_{21}}$ by $n_{21}$. For $n_B$ the program takes the smaller of this bound and $\mathcal{L}_{d_B+1}\max_m\norm{B_m}$, which holds
+by part (a) at the points of \cref{eq:Bt}. If $\omega<1$, then for all $t$ the identity $W_{11}(t)^{-1}=(BW_{11})^{-1}B$~gives
+\begin{equation}
+  b=\frac{n_B}{1-\omega}, \qquad e_{12}=\frac{e_{12}^B}{1-\omega}, \qquad
+  e_{21}=e_{21}^B+\frac{n_{21}n_B\omega}{1-\omega},
+  \label{eq:be}
+\end{equation}
+and if also $\omega'<1$, then the identity $W_{11}(t)^{-1}=B(W_{11}B)^{-1}$ gives the bound $e_{21}^B/(1-\omega')$, and $e_{21}$
+is the smaller of the two. The second form of $e_{21}$ avoids the product of the large number $n_B$ with $\omega$
+and allows a less accurate interpolant $B$ near a bifurcation point. For the vector $v(t)=A(t)G(\bar z(t))$ the
+program computes the finite part $v_1(t)$, a polynomial of some degree $d_v\ge1$ in $t$ with ball coefficients, and
+bounds the norm of $B(t)v_1(t)$, a polynomial of degree $d_B+d_v$, at $3(d_B+d_v)$ Chebyshev points with part (b),
+which gives the factor $\sec(\pi/6)$, and $\norm{W_{11}^{-1}v_1}\le\norm{Bv_1}/(1-\omega)$ in \cref{lem:block}. The norm of the tail part $v_2(t)$, the
+numbers $\varepsilon_\cP$ and $\varepsilon_\cR$ of \cref{lem:tail} and $\norm{g}_Y$ are bounded through the Chebyshev coefficients, since
+$\sup_t\norm{\sum_kf_kT_k(t)}\le\sum_k\norm{f_k}$ for $\abs{T_k}\le1$. Products of such expansions use
+$T_iT_k=(T_{i+k}+T_{\abs{i-k}})/2$.
+
+\begin{proposition}
+  \label{prop:segment}
+  Suppose that for a segment $N$, $\ell$ and $\ell^{\mathrm o}$ are as in \cref{lem:tail}, that
+  $\abs{s(t)}\le1$ on $[-1,1]$ (for the desingularized system), that these bounds give
+  $\omega<1$ (and $\omega'<1$ if the second form of $e_{21}$, after \cref{eq:be}, is used),
+  $\hat\varepsilon=\max(1,e_{21})\varepsilon<1$ with $\varepsilon$ the supremum over $t$ of the bound of
+  \cref{lem:tail}, and $h=\kappa\gamma\vartheta<1/2$,
+  with $\kappa$ from \cref{lem:block}, $\gamma=4\sup\norm{g}_Y$ and $\vartheta$ the bound of \cref{lem:block} with these
+  numbers, and that $\sup\norm{g(\lambda-2p)-1}_Y<1$. Then for every $t\in[-1,1]$ the system has a unique zero $z(t)$
+  in the open ball of radius $r_+$ about $\bar z(t)$, it satisfies $\norm{z(t)-\bar z(t)}\le r_-$, and
+  $DG_{x(t)}(z(t))$ is invertible. The map $t\mapsto z(t)$ is real-analytic on $[-1,1]$.
+\end{proposition}
+
+\begin{proof}
+  For each $t$ the numbers bound the corresponding quantities of \cref{lem:nk,lem:block,lem:tail,lem:gamma}, which
+  give existence, uniqueness and the bound. By \cref{lem:nk} the operator $A(t)DG_{x(t)}(z(t))$ is invertible. The
+  operator $A(t)$ is a bijection: with $\lambda$ and $p$ (or $w$ for the original system) the components of
+  $\bar z(t)$ and $f=g(\lambda-2p)$, $\norm{f-1}_Y<1$, so that $g^{-1}=(\lambda-2p)\sum_{n\ge0}(1-f)^n$ in $Y$. In
+  the desingularized system $g^{-1}$ is a constant in the Stokes stage and a limit of elements of $\cP_Y$ in the
+  other stages, so that multiplication by $g^{-1}$ inverts the multiplication by $g$ on $\cP_Y$ and on $\cR_Y$ by
+  \cref{eq:classes}. In the original system it is a limit of elements of $\cP_Y\oplus\cR_Y$, the closed span in $Y$ of
+  $\E_6$, $\E_2$, $\E_1$ or $X$ (\cref{tab:stages}), which is closed under products, and it inverts the
+  multiplication by $g$ there. Hence $DG_{x(t)}(z(t))=A(t)^{-1}A(t)DG_{x(t)}(z(t))$ is invertible.
+  So the analytic implicit function theorem \citep[Chapter~4]{buffoni2003} applies to $(z,t)\mapsto G_{x(t)}(z)$, which is a polynomial in $z$ and $t$, at
+  every $(z(t),t)$. It gives a real-analytic curve of zeros through $z(t)$, which by the uniqueness coincides with
+  $z$ near $t$.
+\end{proof}
+
+\section{The Chain}
+\label{sec:chain}
+
+\subsection{Junctions}
+\label{sec:junctions}
+
+The segments are joined by the following observation. Let a segment satisfy the hypotheses of
+\cref{prop:segment}, and let $y$ be a zero of its system for a parameter $t_*$ in a set $T\subset[-1,1]$, with
+$\norm{y-\bar y}\le r_y$ for a known $\bar y$. If
+\begin{equation}
+  \sup_{t\in T}\norm{\bar z(t)-\bar y}+r_y<r_+,
+  \label{eq:junction}
+\end{equation}
+then $y=z(t_*)$. For the original system and $y=(w,\lambda,\beta)$ the parameter is $a=\ell^{\mathrm o}(w)$, so,
+with $\ell^{\mathrm o}(y)$ and $\ell^{\mathrm o}(\bar y)$ denoting the values on the function components,
+$t_*\in T=\{t:\abs{x(t)-\ell^{\mathrm o}(\bar y)}\le\norm{\ell^{\mathrm o}}_*r_y\}$, where
+$\norm{\ell^{\mathrm o}}_*$ is the largest value of $\abs{\ell^{\mathrm o}(f)}/\norm{f}_X$ over the basis functions
+$f$, the norm of the functional, and we require $T\subset[-1,1]$. The junctions
+are of four kinds.
+\begin{enumerate}[label=(\roman*)]
+  \item Consecutive segments of the same system with the same functional, with the end parameter of the first equal
+        to the initial parameter of the second. Here $y=z(1)$ of the first segment, $r_y=r_-$ and $T=\{-1\}$.
+  \item The desingularized segment of a stage followed by the first original segment. By \cref{lem:desing}(a),
+        $y=(p+sr,\lambda,s\beta)$ with $s=s(1)$ is a zero of the original system, with $r_y=\max(1,\abs{s})r_-$.
+        In the bifurcation stages $\ell^{\mathrm o}(y)=s\varrho$ exactly, the first original segment starts at
+        $a=\varrho$, and $T=\{-1\}$. In the Stokes stage the
+        functional changes from $a_6$ to the truncated height $\ell^{\mathrm o}$, and $T$ is an interval.
+  \item The first segment of a stage, at $s=0$, and the original system of the previous stage. By
+        \cref{lem:desing}(b), $F(p,\lambda)=0$ for its zero, and $p$ lies in $\cP$, which is the class
+        $\cP\oplus\cR$ of the previous stage. So $y=(p,\lambda)$ is a zero of the original system of the previous
+        stage, with $r_y=r_-$. In the last stage $(\sigs)_\cP=0$, so that $\beta$ does not enter.
+  \item The last segment and the solution $w_1$ of \cref{thm:waves}, which is a zero of the original system of the
+        last stage with $\lambda=\lambda_1$ and $\beta=0$, known within $r_y=r_1$, while $\lambda$ is exact.
+\end{enumerate}
+The program evaluates $\bar z$ on the ball $T$ in ball arithmetic and checks \cref{eq:junction}. In kind (iv)
+the half-width of $T$ is $\norm{\ell^{\mathrm o}}_*r_1$ divided by the half-length of the parameter interval, and
+$\bar z$ changes fast with $t$ on the last segment. The center $\bar w_1$ has more modes than $\bar z(t)$ of the
+last segment, and the norm of its modes above $2400$ is added to the left side of \cref{eq:junction}, to which it
+contributes about a quarter. The left side is about $\junctionratio$ times $r_1$. This is why $w_1$ is proved
+with $\MSix$ modes: with a radius a hundred times larger, as an earlier proof of $w_1$ with $2400$ modes gave, whose result file is
+not kept, \cref{eq:junction} would fail.
+
+\subsection{Proofs of the Theorems}
+\label{sec:proofs}
+
+\begin{proof}[Proof of \cref{thm:waves}]
+  The solutions are zeros of the original system \cref{eq:orig} with $\lambda$ fixed, that is, of
+  $(w,\beta)\mapsto(F(w,\lambda_j)+\beta\sigs,b_6(w))$ on $X\times\R$. This is the case of a single point of
+  \cref{prop:segment} without the parameter, and the program \file{nsw/verify_point.py} verifies its hypotheses
+  with $N=M=\MSix$ for $w_1$ and $N=M=\MTwenty$ for $w_2$. Uniqueness in the ball holds for this system, that is, among the solutions with
+  $b_6=0$. The coefficient $a_6$ of the zero differs from that of $\bar w_j$ by at most $r_j/6$ and does not vanish,
+  so $\beta=0$ by \cref{eq:identity}. The same program bounds $\lambda_j-2\bar w_j$ and
+  $1+\abs{D}\bar w_j$ from below on a grid of $2^{17}$ points, and between the points by $\pi/2^{17}$ times the norm
+  in $Y$ of their derivatives, which are finite sums for the trigonometric polynomial $\bar w_j$. It checks that these
+  lower bounds exceed $2r_j$ and $r_j$, which bound $2(w_j-\bar w_j)$ and $\abs{D}(w_j-\bar w_j)$ in the maximum
+  norm, and it proves the bounds on the coefficients stated after the theorem. It also shows that the coefficient of $e^{iu}$ in $\bar w_j$
+  has modulus greater than $r_j/2$. The coefficient in $w_j$ differs from it by at most $r_j/2$, so that it does not
+  vanish, and the minimal period is $2\pi$ by \cref{lem:waves}(c), and by \cref{lem:waves}(b) the surface has no vertical axis of symmetry.
+\end{proof}
+
+\begin{proof}[Proof of \cref{thm:chain}]
+  The $\nseg$ segments of \cref{tab:segments} in \cref{sec:computation} satisfy the hypotheses of
+  \cref{prop:segment}. The program
+  \file{nsw/verify_chain.py} checks \cref{eq:junction} at all junctions (\cref{tab:junctions}) and that the
+  proof of each segment has established the properties used below. Each segment gives
+  a real-analytic curve of zeros. On the segments of the last stage the program also bounds $a_6(w)$ away from
+  zero for all $t$, by the enclosures of the Chebyshev polynomials and $r_-/6$, so that $\beta=0$ there, by
+  \cref{lem:desing}(b) and (c) in the desingularized segment and by \cref{eq:identity} in the others,
+  and every point of the curve solves \cref{eq:babenko}. In each stage the zero of the desingularized system gives the solutions
+  $(p(s)+sr(s),\lambda(s))$ by \cref{lem:desing}. By the junctions of kinds (i) and (ii) the curves of consecutive
+  segments meet; where $T$ is an interval, the curve continues in the next segment from the parameter $t_*$ of the
+  junction. By kind (iii) the curve of a stage meets the curve of the previous stage at its point $s=0$,
+  which is the point $P_3$, $P_{3,6}$ or $P_{6b}$. Following each stage from its start to the parameter $t_*$ of the
+  next bifurcation point and then the next stage gives a continuous curve, which we parametrize by $[0,4]$ with the
+  four stages on the four intervals of length one, affinely in the parameter of each segment. Kind (iv) shows that it ends at $w_1$.
+
+  The Stokes stage starts at $s=0$, where $w=sr=0$. There $r\in\E_6$ lies in the kernel of $L_0=\lambda\abs{D}-1$,
+  so that $(6j\lambda-1)a_{6j}(r)=0$ for all $j$, and $a_6(r)=\ell(r)=1$ gives $\lambda=1/6$. The membership in the classes follows from the construction. For the minimal periods
+  the program finds on every segment, uniformly in $t$, indices $k\le12$ for which the coefficient of
+  $\cos(ku)$ or $\sin(ku)$ in $w$ (in the original systems) or in $p$ or $r$ (in the desingularized ones) is bounded
+  away from zero, by enclosures of the Chebyshev polynomials on subintervals and the radius $r_-$. Their greatest
+  common divisor is $6$ on the Stokes stage, $2$ in the $P_3$ stage and $1$ in the last two stages, which together
+  with the class gives the minimal period by \cref{lem:waves}(c). In the desingularized segments the coefficients
+  of $r$ enter $w=p+sr$ multiplied by $s$, and $p$ and $r$ have no basis function in common, so these coefficients
+  of $w$ do not vanish for $s\neq0$. The inequalities of \cref{eq:regular} are proved on 32 subintervals of each
+  segment for the centers $\bar\lambda-2\bar w$ and $1+\abs{D}\bar w$, with $\bar w=\bar p+s\bar r$ in the
+  desingularized segments: at the midpoint of each subinterval on a grid of $2^{17}$ points in $u$, with the norm of
+  the $u$-derivative between the grid points, and on the rest of each subinterval by the Markov bound
+  $\sup\abs{T_k'}\le k^2$ applied to their Chebyshev coefficients. The program checks that the lower bounds exceed
+  $2r_-$ and $r_-$, which bound the differences to $\lambda-2w$ and $1+\abs{D}w$ in the maximum norm, since
+  $\norm{w-\bar w}_X+\abs{\lambda-\bar\lambda}\le r_-$ for $\abs{s}\le1$. The asymmetry in the last stage is proved as in \cref{thm:waves}, uniformly in $t$, with the
+  exception of the centers $u_0=0$ and $u_0=\pi$ in the desingularized segment, where $w$ is even at $s=0$. For
+  these two centers evenness of $w=p+sr$ with $s\neq0$ would require $r=0$, which contradicts $\ell(r)=\varrho$.
+\end{proof}
+
+\begin{proof}[Proof of \cref{thm:bifurcations}]
+  Let $z_*=(p_*,r_*,\lambda_*,0)$ be the zero of the desingularized system at $s=0$ of the stage. By
+  \cref{lem:desing}(b) $r_*$ lies in the kernel of $L_{p_*}$ on $\cR$, and $r_*\neq0$. The derivative
+  $J=DG^{\mathrm d}_0(z_*)$ is invertible by \cref{prop:segment}. If $k\in\cR$ satisfies $L_{p_*}k=0$ and $\ell(k)=0$
+  (and $b_6(k)=0$ in the last stage), then $J(0,k,0,0)=0$, so $k=0$. Hence the kernel on $\cR$ (on $\cR$ with
+  $b_6=0$ in the last stage) is spanned by $r_*$. More precisely, $J(0,k,0,0)=(0,L_{p_*}k,\ell(k),b_6(k))$ gives
+  \begin{equation}
+    \norm{k}_X\le\norm{J^{-1}}\norm{L_{p_*}k}_Y \quad\text{if } \ell(k)=0
+    \label{eq:coercive}
+  \end{equation}
+  (and $b_6(k)=0$). In the last stage the derivative $p_*'\in\Od$ lies in the kernel as well, because
+  $F(p_*(\cdot+\varphi),\lambda_*)=0$ for all $\varphi$ and $\varphi\mapsto p_*(\cdot+\varphi)$ is
+  differentiable into $X$, as we show next, and $b_6(p_*')=-6a_6(p_*)\neq0$, so that
+  every $k$ in the kernel is a multiple of $p_*'$ plus a multiple of $r_*$. Here $p_*'\in X$, because regular
+  solutions $w\in X$ satisfy $w'\in X$. Indeed, \cref{eq:babenko} reads $(\lambda-2w)\abs{D}w=w+\mathcal{N}(w)$ with
+  $\mathcal{N}(w)=\abs{D}(w^2)/2-w\abs{D}w$, whose coefficient of $e^{imu}$ is
+  $\sum_{j+l=m}\gamma_{jl}\hat w_j\hat w_l$ with $\gamma_{jl}=(\abs{j+l}-\abs{j}-\abs{l})/2$. The factor
+  $\gamma_{jl}$ vanishes if $jl\ge0$ and is $-\min(\abs{j},\abs{l})$ otherwise, and then
+  $\abs{j+l}\min(\abs{j},\abs{l})\le\abs{j}\abs{l}$, so that $\mathcal{N}(w)\in X$. The space $X$ consists of the $f\in Y$
+  with $f'\in Y$, so $X$ is an algebra, and for $q=\lambda-2w>0$ the lemma of \citet[Lemma~IIe]{wiener1932} gives $1/q\in Y$
+  and then $(1/q)'=-q'/q^2\in Y$, so that $1/q\in X$. Hence $\abs{D}w\in X$, that is, $w'\in X$. On finite depth $K_H=\abs{D}+R_H$, where
+  $R_H$ is the multiplier with the symbol $\varsigma_k=\sigma_k-k=2k\mu^k/(1-\mu^k)$, which maps $Y$ into $X$, and
+  $\mathcal{N}$ changes by $R_H(w^2)/2-wR_Hw\in X$; since $\sigma_k\ge k$, again $w'\in X$. As
+  $\abs{e^{ik\varphi}-1-ik\varphi}\le\abs{k\varphi}\min(2,\abs{k\varphi})$, the map
+  $\varphi\mapsto p_*(\cdot+\varphi)$ is then differentiable into $X$ with the derivative $p_*'$. By the
+  implicit function theorem there are $\delta>0$ and a real-analytic curve
+  $s\mapsto z(s)=(p(s),r(s),\lambda(s),\beta(s))$ for $\abs{s}<\delta$ of zeros of $G^{\mathrm d}_s$, which are the
+  only zeros near $z_*$, and $\beta(s)=0$ by \cref{lem:desing}, after decreasing $\delta$ if necessary so that
+  $a_6(p(s))\neq0$ in the last stage. For $s\in[0,\delta)$ it is the curve of \cref{thm:chain}, again after
+  decreasing $\delta$ if necessary.
+
+  Now let $(w,\lambda)$ be a solution near $(p_*,\lambda_*)$ in $\cP\oplus\cR$ (with $b_6(w)=0$ in the last stage),
+  $w=p+k$ with $p\in\cP$ and $k\in\cR$. If $k=0$, then $(p,\lambda)$ is a zero of the original system of the
+  previous stage near the junction point of kind (iii), which lies in that segment at a parameter $t_*\in(-1,1)$.
+  By the uniqueness in that segment it is the zero $z(t)$ at the parameter $t$ with $x(t)=\ell^{\mathrm o}(p)$, near
+  $t_*$: its distance to $\bar z(t)$ is below $r_+$ for $(p,\lambda)$ close to $(p_*,\lambda_*)$, because the
+  inequality \cref{eq:junction} of the junction is strict. These zeros form the real-analytic curve $\theta\mapsto(\tilde p(\theta),\tilde\lambda(\theta))=z(t_*+\theta)$,
+  which for $\theta\le0$ is the curve of \cref{thm:chain}. Let $k\neq0$ and $\xi=\ell(k)/\varrho$. The $\cR$-part of $F(p+k,\lambda)=0$ is
+  $L_pk+Q(k)_\cR/2=0$, hence
+  \[
+    \norm{L_{p_*}(k-\xi r_*)}_Y=\norm{L_{p_*}k}_Y\le\norm{(L_{p_*}-L_p)k}_Y+2\norm{k}_X^2
+    \le C(\norm{p-p_*}_X+\abs{\lambda-\lambda_*}+\norm{k}_X)\norm{k}_X
+  \]
+  (on finite depth with the factor $\coth H$ in the second term),
+  and \cref{eq:coercive} applied to $k-\xi r_*$ gives $\norm{k-\xi r_*}_X\le\epsilon\norm{k}_X$ with
+  $\epsilon$ small near the bifurcation point. Then $\xi\neq0$, since otherwise $\norm{k}_X\le\epsilon\norm{k}_X$,
+  and $r=k/\xi$ satisfies $\norm{r-r_*}_X\le\epsilon\norm{r}_X$, so $r$ is close to $r_*$. By \cref{eq:split}
+  $(p,r,\lambda)$ is a zero of $G^{\mathrm d}_\xi$ near $z_*$ with $\abs{\xi}\le\norm{\ell}\norm{k}_X/\varrho$
+  small, hence it lies on the curve $z(s)$, and $w=p(\xi)+\xi r(\xi)$.
+\end{proof}
+
+\begin{proof}[Proof of \cref{prop:sub}]
+  The segments of the Stokes stage join as in the proof of \cref{thm:chain} and give the curve, which ends with the
+  last of them, at the truncated height $0.1355$, and on which \cref{eq:regular} holds. The truncation omits only
+  modes above $N=M$, where the center has none, so their coefficients sum to at most $r_-/(N+1)$ by the definition
+  of $\norm{\cdot}_X$, and the height there differs from $0.1355$ by at most $2r_-/(N+1)<10^{-12}$. So the
+  steepness at the end is $0.1355/(\pi/3)=0.12939\ldots$ up to $10^{-12}$, above $\stokesendsteep$. The
+  enclosures of the steepness at $S_6$, $P_3$ and $S_2$ include a bound of the same kind. For each of
+  $S_6$ and $S_2$ the program \file{nsw/verify_sub.py} prepares one desingularized segment with $s\in[0,1]$,
+  $\varrho=10^{-5}$ and $\ell$ as in \cref{sec:formulation}, from a kernel vector $v$ in the cosines with
+  $k\equiv\pm1\pmod6$ at $S_6$ and in $\Od_3$ at $S_2$. The program \file{nsw/verify_seg.py} proves the two segments, with
+  $r_-\le\subrSsix$ and $r_+\ge\subruSsix$ in $\subminSsix$ minutes at $S_6$ and $r_-\le\subrStwo$ and
+  $r_+\ge\subruStwo$ in $\subminStwo$ minutes at $S_2$. Then \file{nsw/verify_sub.py} checks the junction of kind
+  (iii) with the last segment of the Stokes stage, which places the zero at $s=0$ at the parameter $t_*$ of
+  \cref{tab:sub}, and it encloses the speed and the steepness there; the order of the three points follows from
+  the values of $t_*$. The proof of \cref{thm:bifurcations} applies without change, except for its statements on
+  the curve of \cref{thm:chain}, and since $t_*$ lies inside
+  the segment, the zeros with $k=0$ near the point form the curve of Stokes waves on both sides of it. At $S_6$ the
+  operator $L_{p_*}$ maps each of the spans of the $\cos(ku)$ with $k\equiv\pm1$, with $k\equiv\pm2$ and with
+  $k\equiv3\pmod6$ into itself, so that the parts of $r_*$ in these spans lie in its kernel on $\cR$. This kernel
+  is spanned by $r_*$, and $\ell$ vanishes outside the first span, while $\ell(r_*)=\varrho\neq0$, so $r_*$ lies
+  in the first span. The program finds the modes $6$ and $12$ of $p$ and the modes $1$, $5$, $7$, $11$ of $r$ at
+  $S_6$ and $3$, $9$ of $r$ at $S_2$ bounded away from zero for all $t$, which gives the minimal periods for $s>0$
+  as in the proof of \cref{thm:chain}, and by continuity for $s<0$ with $\abs{s}$ small. By continuity the
+  inequalities of \cref{eq:regular}, which hold at $p_*$, hold on both new branches for small $\abs{s}$ as well, so
+  that these solutions describe waves. For (c), a function in $\E_6\oplus\Od_3$
+  is even about $\pi/6$ and has the period $2\pi/3$, so it is even about $\pi/2$ as well. Since $p(s)$ has the
+  period $\pi/3$ and $\sin(3k(u+\pi/3))=-\sin(3ku)$ for odd $k$, we have $w(\pi/6)-w(\pi/2)=2s\,r(s)(\pi/6)$. The
+  program encloses $r_*(\pi/6)$ in an interval that does not contain zero, and $r(s)\to r_*$ in $X$, whose norm
+  bounds the maximum norm.
+\end{proof}
+
+The proof of \cref{prop:stokes} compares the curve of \cref{prop:sub}, which is continuous in $X$, with the primary
+branch, which is continuous in $W^{1,2}(\T)$. The two topologies agree on convergent sequences of regular
+solutions. Let $\langle k\rangle=\max(\abs{k},1)$, and for a real $a\ge0$ let $W^{a,2}(\T)$ be the space of the
+functions on $\T$ with the finite norm $\norm{f}_{(a)}=\bigl(\sum_k\langle k\rangle^{2a}\abs{\hat f_k}^2\bigr)^{1/2}$,
+so that $W^{0,2}(\T)=L^2(\T)$. For $w\in W^{1,2}(\T)$ the terms of \cref{eq:babenko} lie in $L^2(\T)$.
+
+\begin{lemma}
+  \label{lem:compact}
+  Let $(w_n,\lambda_n)\in W^{1,2}(\T)\times\R$, $n\ge1$, be solutions of \cref{eq:babenko} that converge in
+  $W^{1,2}(\T)\times\R$ to $(w_0,\lambda_0)$ with $\lambda_0-2w_0>0$ on $\T$. Then $w_0\in X$, $w_n\in X$ for
+  large $n$, and $w_n\to w_0$ in $X$.
+\end{lemma}
+
+\begin{proof}
+  As in the proof of \cref{thm:bifurcations}, \cref{eq:babenko} reads $(\lambda-2w)\abs{D}w=w+\mathcal{N}(w)$, where
+  the coefficient of $e^{iku}$ in $\mathcal{N}(w)$ is $\sum_{j+l=k}\gamma_{jl}\hat w_j\hat w_l$, with $\gamma_{jl}=0$
+  if $jl\ge0$ and $\gamma_{jl}=-\min(\abs{j},\abs{l})$ otherwise. In a nonzero term with $\abs{j}\le\abs{l}$ we
+  have $1\le\abs{j}$ and $\abs{k}=\abs{l}-\abs{j}<\abs{l}$. So for $0\le a\le b$, since
+  $\langle k\rangle^a\le\langle l\rangle^a\le\langle j\rangle^{a-b}\langle l\rangle^b$ in these terms,
+  \[
+    \langle k\rangle^a\abs{\widehat{\mathcal{N}(w)}_k}
+    \le2\sum_{j+l=k}\langle j\rangle^{1+a-b}\abs{\hat w_j}\,\langle l\rangle^b\abs{\hat w_l} .
+  \]
+  The inequality of Young for the convolution of a summable sequence with a square-summable one and the inequality
+  of Cauchy and Schwarz give
+  \begin{equation}
+    \norm{\mathcal{N}(w)}_{(a)}\le2\sum_j\langle j\rangle^{1+a-b}\abs{\hat w_j}\,\norm{w}_{(b)}
+    \le C_{a,b}\norm{w}_{(b)}^2 \qquad\text{if } 0\le a\le b \text{ and } a<2b-\tfrac32 ,
+    \label{eq:smoothing}
+  \end{equation}
+  where $C_{a,b}=2\bigl(\sum_j\langle j\rangle^{2(1+a-2b)}\bigr)^{1/2}$ is finite. The $w_n$ converge uniformly,
+  because
+  $\sum_k\abs{\hat f_k}\le\bigl(\sum_k\langle k\rangle^{-2}\bigr)^{1/2}\norm{f}_{(1)}$. The limit $(w_0,\lambda_0)$
+  is a solution of \cref{eq:babenko}, since $F$ is continuous from $W^{1,2}(\T)\times\R$ to $L^2(\T)$. So for $n=0$ and for large
+  $n$ the functions $q_n=\lambda_n-2w_n$ are bounded below by a positive constant, and the $1/q_n$ are bounded in
+  $W^{1,2}(\T)$, since $(1/q_n)'=-q_n'/q_n^2$. Multiplication by a function in $W^{1,2}(\T)$ is bounded on $L^2(\T)$
+  and on $W^{1,2}(\T)$, with a norm bounded by a multiple of the norm of the function, and hence, by interpolation,
+  on $W^{a,2}(\T)$ for $0\le a\le1$. By \cref{eq:smoothing} with $b=1$ and $a=2/5$ the functions
+  $\abs{D}w_n=(w_n+\mathcal{N}(w_n))/q_n$ are bounded in $W^{2/5,2}(\T)$, so the $w_n$ are bounded in
+  $W^{7/5,2}(\T)$. By \cref{eq:smoothing} with $b=7/5$ and $a=1$ the functions $\abs{D}w_n$ are then bounded in
+  $W^{1,2}(\T)$, and the $w_n$ in $W^{2,2}(\T)$. Finally, for $f\in W^{2,2}(\T)$,
+  \[
+    \norm{f}_X\le2\sum_k\langle k\rangle\abs{\hat f_k}
+    \le2\Bigl(\sum_k\langle k\rangle^{-3/2}\Bigr)^{1/2}\norm{f}_{(7/4)}
+    \le2\Bigl(\sum_k\langle k\rangle^{-3/2}\Bigr)^{1/2}\norm{f}_{(1)}^{1/4}\norm{f}_{(2)}^{3/4} ,
+  \]
+  where the first inequality holds because $\abs{a_k}+\abs{b_k}\le2\abs{\hat f_k}+2\abs{\hat f_{-k}}$ and the last
+  is the inequality of H\"older. Applied to $f=w_n-w_0$, which is bounded in $W^{2,2}(\T)$ and tends to zero in
+  $W^{1,2}(\T)$, this gives the claim.
+\end{proof}
+
+\begin{proof}[Proof of \cref{prop:stokes}]
+  \emph{Rescaling.} If $w\in W^{1,2}(\T)$ has the period $\pi/3$ and $W(u)=6w((u+\pi)/6)$, then $W$ has the period
+  $2\pi$, $\abs{D}W(u)=(\abs{D}w)((u+\pi)/6)$ and $\abs{D}(W^2)(u)=6\abs{D}(w^2)((u+\pi)/6)$, so that
+  $F(W,6\lambda)(u)=6F(w,\lambda)((u+\pi)/6)$. If $w$ is also even, then it is even about $\pi/6$, and $W$ is even.
+  So $(w,\lambda)\mapsto(1/(6\lambda),W)$ is a homeomorphism from the pairs with $\lambda>0$ and $w$ even of period
+  $\pi/3$ in $W^{1,2}(\T)$ onto $(0,\infty)\times W^{1,2}_{\mathrm e}$. Let $\Theta(\theta)$ for $\theta>0$ be the
+  preimage of $\mathfrak{h}(\theta)$ under it, and $\Theta(0)=(0,1/6)$. By (i) and (ii), $\Theta$ is continuous
+  from $[0,\infty)$ to $W^{1,2}(\T)\times\R$, and for $\theta>0$ the pair $(w,\lambda)=\Theta(\theta)$ is a
+  solution of \cref{eq:babenko} with $w\neq0$ even of period $\pi/3$, $\lambda>0$ and $\lambda-2w>0$, and $w$ is
+  nondecreasing on $[0,\pi/6]$. By \cref{lem:compact}, $\Theta$ takes its values in $\E_6\times\R$ and is
+  continuous from $[0,\infty)$ to $X\times\R$. Every $\theta_0>0$ has a neighborhood on which $\Theta$ is injective. Indeed, by (iii), and because the
+  derivative depends continuously on the point and the invertible operators form an open set, $\theta_0$ has a
+  neighborhood in which the derivative is invertible at every $\theta\neq\theta_0$. If $\mathfrak{h}$ took the same
+  value at two different parameters of this neighborhood, then the derivative, which depends only on the value,
+  would be invertible at both or at neither. The first contradicts the injectivity in (iii), and the second is
+  impossible, because at most one of the two is $\theta_0$.
+
+  \emph{The curve.} Let $\tau\mapsto\Gamma(\tau)$, $\tau\in[0,1]$, be the curve of \cref{prop:sub}, continuous from
+  $[0,1]$ to $\E_6\times\R$ with the norm of $X\times\R$, in a parametrization that follows the segments of the
+  Stokes stage one after the other as in the proof of \cref{thm:chain}; on an initial interval $[0,\tau_1]$ it is
+  $\Gamma(\tau)=(s\,r(s),\lambda(s))$ with $s=\tau s_1/\tau_1$, where $(r(s),\lambda(s))$ is the zero of the
+  desingularized segment and $s$ runs from $0$ to its end $s_1=-0.01$. Every point of the curve satisfies
+  \cref{eq:regular}, and $\Gamma(\tau)\neq(0,1/6)$ for $\tau>0$, since a Fourier coefficient of $w$ does not vanish
+  there (proof of \cref{thm:chain}). We show that $\Gamma(\tau)$ lies in the image of $\Theta$ for every $\tau$.
+  Then every point of the curve with $w\neq0$ is $\Theta(\theta)$ with some $\theta>0$, which is the first claim,
+  and $w$ is nondecreasing on $[0,\pi/6]$ and, being even about $\pi/6$, nonincreasing on $[\pi/6,\pi/3]$. Since $w$
+  is real-analytic (\cref{sec:results-babenko}) and not constant, its derivative has isolated zeros, and the
+  monotonicity is strict.
+
+  \emph{Charts.} Let $\tau_0>0$. We claim that there are a neighborhood $V$ of $\Gamma(\tau_0)$ in $\E_6\times\R$, a
+  bounded linear functional $m$ on $\E_6$, an open interval $I$ and a continuous map $Z\colon I\to\E_6\times\R$
+  such that every solution $(w,\lambda)\in V$ of \cref{eq:babenko} satisfies $m(w)\in I$ and
+  $(w,\lambda)=Z(m(w))$. The point $\Gamma(\tau_0)$ is given by the zero of a segment of the Stokes stage at a
+  parameter $t_0$, at which the derivative of the system is invertible by \cref{prop:segment}. If the segment is
+  one of the original system, let $m=\ell^{\mathrm o}$ and $a_{\tau_0}=m(w)$ at $\Gamma(\tau_0)$. By the implicit function
+  theorem there are a neighborhood $V_1$ of $\Gamma(\tau_0)$ and $\epsilon>0$ such that for $\abs{a-a_{\tau_0}}<\epsilon$
+  the system $G^{\mathrm o}_a$ has exactly one zero $Z(a)$ in $V_1$, which depends continuously on $a$, and we take
+  for $V$ the points of $V_1$ with $\abs{m(w)-a_{\tau_0}}<\epsilon$. If the segment is the desingularized one, then
+  $\Gamma(\tau_0)=(s_0r_0,\lambda_0)$ with $s_0\neq0$ and a zero $(r_0,\lambda_0)$ of $G^{\mathrm d}_{s_0}$. There
+  are a neighborhood $V_1$ of $(r_0,\lambda_0)$ and $\epsilon\in(0,\abs{s_0})$ such that for $\abs{s-s_0}<\epsilon$
+  the system $G^{\mathrm d}_s$ has exactly one zero $(r(s),\lambda(s))$ in $V_1$, and we take $m=a_6$,
+  $Z(s)=(s\,r(s),\lambda(s))$ and for $V$ the pairs $(w,\lambda)$ with $\abs{a_6(w)-s_0}<\epsilon$ and
+  $(w/a_6(w),\lambda)\in V_1$. Indeed, in this stage $F(sr,\lambda)=s\bigl(L_0r+sQ(r)/2\bigr)$ with
+  $L_0=\lambda\abs{D}-1$ by \cref{eq:split}, so that for a solution $(w,\lambda)\in V$ and $s=a_6(w)\neq0$ the pair
+  $(w/s,\lambda)$ is a zero of $G^{\mathrm d}_s$ in $V_1$.
+
+  \emph{Covering near a point.} Let $\theta_0>0$ with $\Theta(\theta_0)=\Gamma(\tau_0)$, $\tau_0>0$, and let
+  $V$, $m$, $I$, $Z$ be as above. Since $\Theta$ is continuous into $X\times\R$, there is an open interval
+  $J\ni\theta_0$ on which $\Theta$ is injective and takes values in $V$. Then $\Theta(\theta)=Z(\alpha(\theta))$
+  on $J$ with the continuous function $\alpha(\theta)=m(w)$ for $(w,\lambda)=\Theta(\theta)$, and $\alpha$ is
+  injective on $J$, hence strictly monotone. So $\alpha(J)$ is an open interval that contains
+  $\alpha(\theta_0)$, and $Z(\alpha(J))$ lies in the image of $\Theta$. For $\tau$ near $\tau_0$ the point
+  $\Gamma(\tau)=(w,\lambda)$ is a solution in $V$, so that $\Gamma(\tau)=Z(m(w))$, and $m(w)$ is close to
+  $\alpha(\theta_0)$ by the continuity of $\Gamma$. Hence $\Gamma(\tau)$ lies in the image of $\Theta$ for all
+  $\tau$ in a neighborhood of $\tau_0$ in $[0,1]$.
+
+  \emph{The start.} For $\theta\to0$ the pair $(w,\lambda)=\Theta(\theta)$ tends to $(0,1/6)$ in $X\times\R$, and
+  $w\neq0$. Let $s_*=a_6(w)$ and $k=w-s_*\cos(6u)$, and let $L_*=\abs{D}/6-1$, which maps $\cos(6ju)$ to
+  $(j-1)\cos(6ju)$. Since $a_6(k)=0$, $6j\le12(j-1)$ for $j\ge2$, and the constant terms of $k$ and of $L_*k$ have
+  the same absolute value, we have $\norm{k}_X\le12\norm{L_*k}_Y$, and
+  since $L_*w=L_*k$ and $F(w,\lambda)=L_*w+(\lambda-1/6)\abs{D}w+D^2F[w,w]/2=0$ with
+  $\norm{D^2F[w,w]}_Y\le4\norm{w}_X^2$ (proof of \cref{lem:gamma}),
+  \[
+    \norm{k}_X\le12\bigl(\abs{\lambda-1/6}+2\norm{w}_X\bigr)\norm{w}_X=\epsilon\norm{w}_X
+  \]
+  with $\epsilon\to0$ as $\theta\to0$. As $\norm{w}_X\le6\abs{s_*}+\norm{k}_X$, this gives
+  $s_*\neq0$ and $\norm{w/s_*-\cos(6u)}_X\le6\epsilon/(1-\epsilon)$. So $(w/s_*,\lambda)$ is a zero
+  of $G^{\mathrm d}_{s_*}$ of the Stokes stage close to its zero $(\cos(6u),1/6)$ at $s=0$, at which the
+  derivative is invertible, and by the implicit function theorem it is the zero $(r(s_*),\lambda(s_*))$
+  of the desingularized segment if $s_*<0$ and $\theta$ is small. Now
+  \[
+    s_*=\frac{12}{\pi}\int_0^{\pi/6}w(u)\cos(6u)\,\dd u=-\frac{2}{\pi}\int_0^{\pi/6}w'(u)\sin(6u)\,\dd u\le0,
+  \]
+  because $w$ is even, has the period $\pi/3$ and is nondecreasing on $[0,\pi/6]$. Hence there is $\theta_1>0$
+  such that $\Theta(\theta)=(s_*r(s_*),\lambda(s_*))$ with $s_*=s_*(\theta)<0$ for
+  $0<\theta\le\theta_1$. The function $s_*$ is continuous and tends to zero as $\theta\to0$, so it takes
+  every value in $[s_*(\theta_1),0)$, and $\Gamma(\tau)$ lies in the image of $\Theta$ for
+  $0\le\tau\le\min(\tau_1,\tau_1\,s_*(\theta_1)/s_1)$.
+
+  \emph{Conclusion.} Let $\tau_*$ be the supremum of the $\tau\in[0,1]$ such that $\Gamma([0,\tau])$ lies in the
+  image of $\Theta$. By the last step $\tau_*>0$. Choose $\tau_n\to\tau_*$ with $\tau_n\le\tau_*$ and
+  $\Gamma(\tau_n)=\Theta(\theta_n)$. On the compact set $\Gamma([0,1])$ the function
+  $\lambda^{1/2}(\lambda-2w(\pi/6))^{-3/2}/2$ is continuous, hence bounded, and at $\Theta(\theta)$ it is the
+  parameter of Nekrasov of $\mathfrak{h}(\theta)$, which tends to infinity with $\theta$ by (ii). So the $\theta_n$
+  are bounded, a subsequence converges to some $\theta_0\ge0$, and $\Theta(\theta_0)=\Gamma(\tau_*)$ by
+  continuity. Since $\Gamma(\tau_*)\neq(0,1/6)=\Theta(0)$, we have $\theta_0>0$. By the covering near a point,
+  $\Gamma(\tau)$ lies in the image of $\Theta$ for all $\tau$ in a neighborhood of $\tau_*$ in $[0,1]$, which
+  contradicts the choice of $\tau_*$ unless $\tau_*=1$, and shows that $\Gamma(1)$ lies in the image as well.
+\end{proof}
+
+\begin{proof}[Proof of \cref{thm:depth}]
+  The curve is covered by the segments of \cref{tab:depth} in the parameter $\mu$, with $\mu(t)=\mu_m+\mu_ht$ for
+  $t\in[-1,1]$, where $\mu_m$ is the midpoint and $\mu_h$ the half-length of the interval of $\mu$. On each of them the argument of \cref{sec:segment} is applied to the system
+  $(w,\beta)\mapsto(F_H(w,\lambda_1)+\beta\sigs,b_6(w))$ with $H=-(\log\mu(t))/2$, by the program
+  \file{nsw/verify_dseg.py}, with the following changes.
+
+  (a) Write $\sigma_k=k+\varsigma_k$ with $\varsigma_k=2k\mu^k/(1-\mu^k)$ as in the proof of \cref{thm:bifurcations}. The
+  numbers $\varsigma_k=2k/(\mu^{-k}-1)$ and $\varsigma_k/k$ decrease in $k\ge1$ for every $\mu\in(0,1)$, since
+  $x/(e^x-1)$ decreases in $x>0$, and $\varsigma_k$ increases in $\mu\in[0,1)$. Let $R_H$ be the multiplier with the
+  symbol $\varsigma_k$. For a trigonometric polynomial $f$ of degree at most $M<j$,
+  \[
+    K_H(fh_j)=jfh_j\pm f'\tilde h_j+R_H(fh_j), \qquad \norm{R_H(fh_j)}_Y\le\varsigma_{j-M}\norm{f}_Y\le\varsigma_1\norm{f}_Y ,
+  \]
+  and $\sigma_j=j+\varsigma_j$ with $\varsigma_j\le j\varsigma_{N+1}/(N+1)$. In the proof of \cref{lem:tail} this adds
+  \[
+    \frac{\varsigma_{N+1}\norm{g(\lambda-p)}_Y+\varsigma_1\norm{g}_Y\norm{p}_Y}{N+1}
+  \]
+  to $\varepsilon_\cP$, and $1+\abs{D}p$ becomes $1+K_Hp$, with
+  $\norm{g(1+K_Hp)}_Y\le\norm{g(1+\abs{D}p)}_Y+\varsigma_1\norm{g}_Y\norm{p}_Y$. The numbers $\varsigma_k$ are taken at the
+  largest value $\mu_1$ of $\mu$ on the segment. Further $\norm{K_Hf}_Y\le\coth(H)\norm{f}_X$ with
+  $\coth H=(1+\mu)/(1-\mu)$, so that \cref{lem:gamma} holds with $\gamma=4\coth(H)\sup\norm{g}_Y$ and $H$ at $\mu_1$. The identity
+  \cref{eq:identity} holds for $F_H$, because $K_H$ is symmetric and commutes with $\partial_u$, so $\beta=0$ as
+  before, since the program bounds $a_6(w)$ away from zero as in the proof of \cref{thm:chain}.
+
+  (b) The finite blocks and the residual are computed with the symbol $k+\tilde\varsigma_k(t)$ in place of $\sigma_k$,
+  where $\tilde\varsigma_k$ is the interpolant of $\varsigma_k(\mu(t))$ of degree $D$ at the $D+1$ Chebyshev points of the
+  first kind for $k\le k_s$, and $\tilde\varsigma_k=0$ for $k>k_s$. Here $k_s$ is an index with
+  $\varsigma_{k_s+1}(\mu_1)\le10^{-17}$, the smallest for which a ball enclosure of $\varsigma_{k_s+1}(\mu_1)$ shows this. Then the blocks are polynomials in $t$ of degree $d_g+d_x+D$, to which the bounds
+  of \cref{sec:uniform} apply. Let $e_\sigma$ bound $\abs{\sigma_k-k-\tilde\varsigma_k(t)}$ for all $k$ and $t$. The multiplier
+  $\Delta$ with this symbol satisfies $\norm{\Delta f}_Y\le e_\sigma\norm{f}_Y$, and, with $\mathcal{M}_f$ the multiplication by $f$,
+  the derivatives of $F_H$ and of the computed operator at $\bar w$ differ by
+  $\lambda\Delta-\mathcal{M}_{\Delta\bar w}-\mathcal{M}_{\bar w}\Delta-\Delta \mathcal{M}_{\bar w}$. Since $\norm{f}_Y\le\norm{f}_X$, the
+  preconditioned linearizations differ by at most $\delta_W=e_\sigma\sup\norm{g}_Y(\lambda+3\sup\norm{\bar w}_Y)$ in the
+  operator norm of $X$, and the preconditioned residuals by at most
+  $\delta_v=e_\sigma\sup\norm{g}_Y{(\lambda\sup\norm{\bar w}_Y+3\sup\norm{\bar w}_Y^2/2)}$. So $\norm{B}\delta_W$ is added to the
+  bounds for $1-BW_{11}$, $1-W_{11}B$, $W_{21}B$ and $BW_{12}$, $\delta_W$ to that for $W_{21}$, $\norm{B}\delta_v$ to
+  that for $Bv_1$ and $\delta_v$ to that for the tail $v_2$ of the residual. To bound $e_\sigma$, let $\rho>1$ with
+  $\mu_\rho=\abs{\mu_m}+\abs{\mu_h}(\rho+\rho^{-1})/2<1$. The map
+  $t\mapsto\mu(t)$ takes the Bernstein ellipse $E_\rho$, the image of the annulus $1\le\abs{z}<\rho$ under
+  $z\mapsto(z+z^{-1})/2$, into the disc $\abs{\mu}\le\mu_\rho$, on which $\abs{\varsigma_k(\mu)}\le\varsigma_k(\mu_\rho)$, since
+  $\varsigma_k(\mu)=2k\sum_{n\ge1}\mu^{kn}$. The Chebyshev
+  coefficients of $f=\varsigma_k\circ\mu$ are $\alpha_j=(\pi i)^{-1}\oint f\bigl((z+z^{-1})/2\bigr)z^{-j-1}\,\dd z$
+  for $j\ge1$, over any circle $\abs{z}=\rho'$ with $1<\rho'<\rho$, so that, letting $\rho'\to\rho$, $\abs{\alpha_j}\le2\varsigma_k(\mu_\rho)\rho^{-j}$. At the
+  $D+1$ Chebyshev points of the first kind $T_{2l(D+1)\pm i}=(-1)^lT_i$ and $T_{(2l+1)(D+1)}=0$, so that every
+  $\alpha_j$ with $j>D$ changes at most one coefficient of the interpolant, by $\pm\alpha_j$, and
+  $\abs{f-\tilde\varsigma_k}\le2\sum_{j>D}\abs{\alpha_j}\le4\varsigma_k(\mu_\rho)\rho^{-D}/(\rho-1)$. For $k>k_s$ we use
+  $\abs{\varsigma_k}\le\varsigma_{k_s+1}(\mu_1)$. The program takes the best of these bounds over a grid of values of $\rho$,
+  and $e_\sigma<\dsegemax$ on all segments.
+
+  (c) The program checks the conditions of \cref{lem:depth}, the asymmetry, the minimal period and $a_6(w)\neq0$ for
+  all $t$ as for the segments of \cref{thm:chain}, with
+  \[
+    1+K_H\bar w\ge1+\abs{D}\bar w-\sum_k\varsigma_k(\mu_1)(\abs{a_k}+\abs{b_k}), \qquad
+    \norm{K_H(w-\bar w)}_\infty\le\coth(H_1)r_-
+  \]
+  and, although \cref{lem:depth} does not need it,
+  \[
+    \nu\ge1-\sum_kk(\abs{a_k}+\abs{b_k})/\sinh(kH_1)-r_-/\sinh(H_1),
+  \]
+  where $H_1$ is the smallest depth of the
+  segment and the coefficients $\abs{a_k}$, $\abs{b_k}$ of $\bar w$ are bounded for all $t$ by the sums of the absolute
+  values of their Chebyshev coefficients.
+
+  (d) At $\mu=0$ the system is that of the proof of \cref{thm:waves} at $\lambda_1$, and the center of the first
+  segment at $t=-1$ lies within the distance $\dsegjoindist$ of $\bar w_1$, so that $w_1$ is the solution of this
+  segment at $t=-1$ by its uniqueness, as at a junction of kind (iv). Consecutive segments have a common end point
+  in $\mu$ and are joined by junctions of kind (i). On each segment the solutions form a continuous curve as in the
+  proof of \cref{thm:chain}. Here the system depends on $t$ through $K_H$, and $\mu\mapsto K_H$ is analytic from the
+  disc $\abs{\mu}<1$ into the bounded operators from $X$ to $Y$, since $R_H=K_H-\abs{D}$ has the symbol
+  $\varsigma_k=2k\sum_{n\ge1}\mu^{kn}$, so that
+  \[
+    R_H=\sum_{m\ge1}\mu^m R^{(m)}
+  \]
+  with multipliers $R^{(m)}$ of norm at most $2$ from $X$ to $Y$. So the implicit function theorem in the proof of \cref{prop:segment} applies as before.
+
+  Finally, $d(\mu)=-(\log\mu)/2-a_0(w(\mu))$ is continuous on $(0,e^{-2}]$, and $\abs{a_0(w)}\le\norm{w}_X$ is
+  bounded on the compact curve, so that $d(\mu)\to\infty$ as $\mu\to0$. The last segment ends at the
+  double-precision number nearest to $e^{-2}$, which is larger than $e^{-2}$, so $e^{-2}=\mu(t_*)$ for a parameter
+  $t_*<1$. The script \file{paper/make_tables.py}, which generates the tables, encloses $t_*$ with $200$ bits, and
+  with $H=1$ and $\abs{a_0(w)-a_0(\bar w(t_*))}\le r_-$ it encloses $d(e^{-2})$. By the intermediate value theorem $d$
+  takes every value $d\ge\dend$. The proofs at single depths in \cref{tab:depthpoints} are the proof of
+  \cref{thm:waves} with the changes (a) and (c) at the fixed depth and with the symbol enclosed in ball arithmetic
+  as in the proof of \cref{thm:hchain}, made by the program
+  \file{nsw/verify_depth.py}, which also encloses $d$ and the constant $c^2=q\bigl((1+K_Hw)^2+w'^2\bigr)$ of \cref{lem:depth}, evaluated at $u=0$.
+  The zero of such a proof is the wave $w(e^{-2H})$ of the curve. For each of the three depths the script
+  \file{paper/make_tables.py} encloses the parameter $t_*$ with $\mu(t_*)=e^{-2H}$ in the segment that contains
+  it, with $200$ bits, and checks \cref{eq:junction} as in kind (iv), with the distance in $X$ between
+  $\bar w(t_*)$ of the segment and the center of the proof, the radius $r_-$ of the proof and the radius $r_+$ of
+  the segment. The largest ratio of the left side to $r_+$ is $\depthjunctionmax$.
+\end{proof}
+
+\begin{proof}[Proof of \cref{thm:hchain}]
+  The $\nhseg$ segments of \cref{tab:hseg} are proved by the program \file{nsw/verify_hseg.py}, which applies the
+  argument of \cref{sec:segment} to the systems of \cref{thm:chain} with $\abs{D}$ replaced by $K_H$, with the
+  changes (a) and (c) of the proof of \cref{thm:depth} at the fixed depth $H$, except that it encloses
+  $1+K_H\bar w$ directly. In (a) the term
+  $D^2F[r,h_j]$ of \cref{lem:tail} changes in the same way as $L_ph_j$: $\abs{D}r$ becomes $K_Hr$ in
+  $\varepsilon_\cR$, and $(\varsigma_{N+1}\norm{gr}_Y+\varsigma_1\norm{g}_Y\norm{r}_Y)/(N+1)$ is added to it. Since $H$ is fixed, the symbol is
+  not interpolated as in (b): the program encloses $\sigma_k$ in ball arithmetic, computes the finite blocks with the
+  midpoints of these enclosures and adds the resulting error to the radii of the entries, and computes the
+  residual, $\varepsilon$ and $\gamma$ in ball arithmetic. The program
+  \file{nsw/verify_hchain.py} checks the $\hnjunctions$ junctions: those of the kinds (i) to (iii) as for
+  \cref{thm:chain}, and at the end the junction with $w_1^{(H)}$. The first segment of \cref{tab:depth} ends at the
+  double-precision number nearest to $e^{-4}$, which is smaller than $e^{-4}$, so the second segment contains
+  $\mu=e^{-2H}=e^{-4}$ at a parameter $t_*$, which the program encloses with $200$ bits. Its zero at $t_*$ is
+  $(w_1^{(H)},\beta)$ with $F_H(w_1^{(H)},\lambda_1)+\beta\sigs=0$ and $b_6(w_1^{(H)})=0$, within $r_-$ of
+  $\bar w(t_*)$, so $(w_1^{(H)},\lambda_1,\beta)$ is a zero of the original system of the last stage at
+  $a=\ell^{\mathrm o}(w_1^{(H)})$. As in kind (iv), \cref{eq:junction} holds with the modes of $\bar w(t_*)$ above
+  $N$ added to the distance, which shows that $w_1^{(H)}$ lies on the curve of the last segment. The largest ratio of the left side of \cref{eq:junction} to $r_+$ over all junctions is
+  $\hjunctionmarginmax$, at this last junction.
+
+  The rest of the proofs of \cref{thm:chain,thm:bifurcations} applies with $F_H$ in place of $F$. At the start of
+  the Stokes stage $r\in\E_6$ lies in the kernel of $\lambda K_H-1$, so that $(\lambda\sigma_{6j}-1)a_{6j}(r)=0$ for
+  all $j$, and $a_6(r)=1$ gives $\lambda=1/\sigma_6$. The conditions of \cref{lem:depth} are checked for all $t$ as
+  in (c), and $\beta=0$ by \cref{eq:identity} for $F_H$. The speeds and the mean depths in \cref{tab:hpoints} are enclosed at $t=-1$ of the desingularized segments,
+  where $w=p$, as in \file{nsw/verify_depth.py}, with $\abs{\lambda-\bar\lambda}\le r_-$ in addition.
+\end{proof}
+
+\begin{proof}[Proof of \cref{thm:bdepth}]
+  The $\nbseg$ segments of \cref{tab:bdepth} are proved by the program \file{nsw/verify_bdepth.py}, which applies the
+  argument of \cref{sec:segment} to the desingularized system $G^{\mathrm d}_0$ of the stage at $s=0$, with
+  $\abs{D}$ replaced by $K_H$ and $H=-(\log\mu(t))/2$ for $\mu(t)=\mu_m+\mu_ht$, with the changes (a) to (c) of
+  the proof of \cref{thm:depth}, and with the analyticity of $\mu\mapsto K_H$ of part (d) of that proof for the
+  implicit function theorem in \cref{prop:segment}. At $s=0$ the derivative of $G^{\mathrm d}_0$ consists of $L_p$ on $\cP$ and on
+  $\cR$, of $D^2F_H[r,\cdot]$ from $\cP$ to $\cR$ and of the columns of $\lambda$ and $\beta$, and it has no block
+  from $\cR$ to $\cP$. In (a) the term $D^2F_H[r,h_j]$ adds $\varepsilon_\cR$ as in the proof of \cref{thm:hchain},
+  with $\varsigma_k$ at $\mu_1$ and $\norm{gK_Hr}_Y\le\norm{g\abs{D}r}_Y+\varsigma_1\norm{g}_Y\norm{r}_Y$, and
+  $\gamma=4\coth(H)\sup\norm{g}_Y$ with $H$ at $\mu_1$. In (b) the derivatives with the true and the interpolated
+  symbol differ by $\lambda\Delta-\mathcal{M}_{\Delta p}-\mathcal{M}_p\Delta-\Delta \mathcal{M}_p$ on $\cP$ and on $\cR$, by
+  $-\mathcal{M}_{\Delta r}-\mathcal{M}_r\Delta-\Delta \mathcal{M}_r$ from $\cP$ to $\cR$ and by $\Delta(p+r)$ in the column of $\lambda$, so that $\delta_W=e_\sigma\sup\norm{g}_Y(\sup\lambda+3\sup\norm{p}_Y+3\sup\norm{r}_Y)$,
+  and the residuals differ by at most
+  $e_\sigma\sup\norm{g}_Y\bigl(\sup\lambda(\sup\norm{p}_Y+\sup\norm{r}_Y)+3\sup\norm{p}_Y^2/2+3\sup\norm{p}_Y\sup\norm{r}_Y\bigr)$.
+  The finite blocks are polynomials of degree $d_g+d_x+D$ in $t$. In (c) the conditions of \cref{lem:depth} are
+  checked for $w=p$, and $a_6(p)$ and the coefficients of $p$ and $r$ with indices $k\le12$ are bounded away from
+  zero as in the proof of \cref{thm:chain}. The greatest common divisor of the indices of the coefficients of $p$ that are bounded away from
+  zero is $m$, and together with those of $r$ it is $m'$, where $\cP\oplus\cR=\E_{m'}$ at $P_3$ and $P_{3,6}$ and
+  $m'=1$ at $P_{6b}$.
+
+  The program \file{nsw/verify_bchain.py} checks \cref{eq:junction} at the junctions of each curve: at $\mu=0$ with
+  the desingularized segment of the stage on deep water at its parameter $t=-1$, where $s=0$, between consecutive
+  segments, and at $H=\Hchain$, whose parameter it encloses with $200$ bits, with the desingularized segment of the
+  stage at this depth at $t=-1$. The desingularized systems on deep water, on the segments in $\mu$ and at
+  $H=\Hchain$ have the same $\ell$ and $\varrho$, which the program checks. The largest ratio of the left side of
+  \cref{eq:junction} to $r_+$ is $\bjunctionmarginmax$. So the zeros of the segments form a continuous curve
+  $\mu\mapsto z(\mu)=(p(\mu),r(\mu),\lambda(\mu),\beta(\mu))$ on $[0,e^{-2}]$ that passes through the points of
+  \cref{thm:chain,thm:hchain}, the derivative $J$ of $G^{\mathrm d}_0$ at $z(\mu)$ is invertible, and $\beta(\mu)=0$
+  by \cref{lem:desing}(b) and \cref{eq:identity} for $F_H$. The last segment ends at the double-precision number
+  nearest to $e^{-2}$, which is larger than $e^{-2}$. The mean depth is continuous in $\mu$ and tends
+  to infinity as $\mu\to0$, and at $H=1$ the program encloses it and the speeds in \cref{tab:bpoints} as in the
+  proof of \cref{thm:depth}, which gives the bound $\bdend$.
+
+  For (b), the proof of \cref{thm:bifurcations} carries over with $F_H$, where at $P_{6b}$ we have $a_6(w)\neq0$
+  near $p(\mu)$ by continuity, so that $\beta=0$ on the new branch by \cref{lem:desing}(c). Only the solutions in
+  $\cP$ need another argument, because that proof took them from the segment of the previous stage. For these, note that the components of $G^{\mathrm d}_0$ in $\cP$
+  depend only on $p$ and $\lambda$, because $\sigs\in\cR$ in the last stage. So the invertibility of $J$ implies that
+  $\Xi(k,\alpha)=L_pk+\alpha K_Hp$ maps $\cP\times\R$ onto $\cP_Y$. With $q=\lambda-2p$,
+  \[
+    L_p = \mathcal{M}_qK_H-1-\mathcal{M}_{K_Hp}-[K_H,\mathcal{M}_p] .
+  \]
+  The commutator has the entries $(\sigma_k-\sigma_l)\hat p_{k-l}$ in the basis $e^{iku}$, with $\sigma_{-k}=\sigma_k$
+  and $\sigma_0=0$, and
+  $\abs{\sigma_k-\sigma_l}=\abs{\sigma_{\abs k}-\sigma_{\abs l}}\le\coth(H)\bigl\lvert\abs k-\abs l\bigr\rvert\le\coth(H)\abs{k-l}$,
+  since $\sigma_k\le k\coth H$ for $k\ge0$ and the derivative of $x\coth(xH)$ lies in $(0,\coth H]$ for $x\ge1$. So $1+\mathcal{M}_{K_Hp}$ and $[K_H,\mathcal{M}_p]$ are bounded on $Y$, and they are compact from $X$ to $Y$, because the
+  embedding of $X$ into $Y$ is compact. $K_H$ maps $X$ onto the functions in $Y$ with mean zero, with the constants as
+  its kernel, and $\mathcal{M}_q$ is invertible on $Y$ with the inverse $\mathcal{M}_{1/q}$, where $1/q\in X$ as in the proof of
+  \cref{thm:bifurcations}. Since $q$ and $1/q$ lie in $\E_m$ and the class is closed under products, $K_H$ and
+  $\mathcal{M}_qK_H$ map $\cP$ into $\cP_Y$, and $\mathcal{M}_q$, $\mathcal{M}_{1/q}$, $\mathcal{M}_{K_Hp}$ and $[K_H,\mathcal{M}_p]$ map $\cP_Y$ into itself. Hence $L_p$ restricted to $\cP$ is a Fredholm operator of index zero
+  from $\cP$ to $\cP_Y$, $\Xi$ has index one, and since it is onto, its kernel is one-dimensional. By the implicit
+  function theorem the solutions of $F_H(p,\lambda)=0$ in $\cP\times\R$ near $(p(\mu),\lambda(\mu))$ form a
+  real-analytic curve $\theta\mapsto(\tilde p(\theta),\tilde\lambda(\theta))$.
+
+  For (c), fix $\mu$ and let $s\mapsto(p_\mu(s),r_\mu(s),\lambda_\mu(s))$ be the new branch at this $\mu$, so that
+  $p_\mu(0)=p(\mu)$. The conditions of \cref{lem:depth} hold for $p_\mu(s)+sr_\mu(s)$ with $s$ small, because they
+  hold at $s=0$ and the branch is continuous in $X$. The coefficients of $p_\mu(s)$ and $r_\mu(s)$ with the indices
+  found above do not vanish for small $\abs{s}$, and those of $r_\mu(s)$ enter $w=p_\mu(s)+sr_\mu(s)$ multiplied by
+  $s$, so the minimal period follows from \cref{lem:waves}(c) and \cref{lem:depth}(b) as in the proof of \cref{thm:chain}. At $P_{6b}$ let
+  $w_n=p_\mu(s_n)+s_nr_\mu(s_n)$ be even about $u_n\in[0,2\pi)$ for a sequence $s_n\to0$ with $s_n\neq0$. Even about
+  $u_n$ means that $a_k(w_n)\sin(ku_n)=b_k(w_n)\cos(ku_n)$ for all $k$, where $a_k(w_n)=a_k(p_\mu(s_n))$ and
+  $b_k(w_n)=s_nb_k(r_\mu(s_n))$. For $k=6$, $b_6(w_n)=0$ and $a_6(w_n)\neq0$ give $\sin(6u_n)=0$, so the $u_n$ lie in
+  the finite set of multiples of $\pi/6$, and each value $u$ that they take infinitely often is a center of
+  $p(\mu)$, the limit of the $w_n$. Since $p(\mu)$ is even about $0$ as well, $2u$ is a period of $p(\mu)$, and since its minimal period is $2\pi$, $u\in\{0,\pi\}$. Hence $u_n\in\{0,\pi\}$ for large $n$, so that
+  $b_k(r_\mu(s_n))=0$ for all $k$ and $r_\mu(s_n)=0$, which contradicts $\ell(r_\mu(s_n))=\varrho$. So
+  $w=p_\mu(s)+sr_\mu(s)$ is not even about any point for $0<\abs{s}<\delta$ and $\delta$ small enough.
+\end{proof}
+
+\section{Computation}
+\label{sec:computation}
+
+\subsection{Data}
+
+The data of a segment are produced by a program that needs no error control. It solves the system by Newton's
+method with $N$ Fourier modes in double precision at the $d_x+1$ Chebyshev points of the parameter interval and
+takes the interpolating polynomial as $\bar z(t)$. It then evaluates $1/(\lambda-2p)$ at the $d_g+1$ Chebyshev
+points on a grid of at least $16N$ points, keeps the modes up to $M_g$ in the class of $g(t)$ and interpolates in
+$t$. The
+segments of each stage are chosen such that the interpolation error, measured against Newton solutions at seven
+equally spaced parameters, is at most $1.3\cdot10^{-10}$ in the norm of the unknowns. Near each bifurcation point
+the inverse of the derivative of the original system grows like the inverse of the distance to the point. The original segments of the last two
+stages therefore have end points that roughly double from $a=10^{-5}$, so that the singularity stays at a similar
+relative distance from each interval. All segments use $M=N=2400$ and $M_g=1200$, the bifurcation stages use
+$\varrho=10^{-5}$, and the degrees are $d_x\in\{6,8,10\}$, $d_g\in\{3,4\}$ and $d_B\in\{6,8,10\}$. The functional $\ell$ of a bifurcation stage and the data at its point are
+those of a separate floating-point computation of the kernel. The ends of the parameter intervals and the heights
+that we give in decimal form, such as $0.1355$ and $-0.01$, stand for the nearest double-precision numbers, which
+are the numbers that the programs use; they differ from the decimals by less than $10^{-16}$, and every inequality
+that we derive from them holds with a margin far larger than this.
+
+The data of \cref{thm:depth} are obtained from those of $w_1$ by Newton's method at $\lambda=\lambda_1$ at the
+Chebyshev points of each segment in $\mu$, which are reached by continuation through the depths
+$H=12,8,6,5,4,3.5,\dots$ in steps that are small enough to stay on the nonsymmetric branch. The interpolation
+errors of the centers are below $\dseginterp$. The first segment, with $H\ge2$, uses $M=N=2400$ and $M_g=1200$, and
+the other two use $M=N=3000$ and $M_g=1500$, because the coefficients of the waves decay more slowly as the depth
+decreases. In trial runs with $2400$ modes, of which no logs are kept, the proof at the single depth $H=1$ failed
+with $h>2$, because the residual of the truncation was too large, and at $H=1.5$ it gave $h\approx0.2$ already at
+this single depth, while a segment combines the inverse bound of its deep end with the residual of its shallow end. The proofs at single depths use $2400$ modes for $H=2$ and $H=4$ and $3000$ for $H=1$.
+
+The data of \cref{thm:hchain} are computed as those of \cref{thm:chain}, with $K_H$ in place of $\abs{D}$ in the
+floating-point programs. The data at the bifurcation point of each stage are those on deep water, continued by
+Newton's method for the desingularized system at $s=0$ through the depths $H=8,6,4,3$ to $\Hchain$. The segments are
+those of \cref{thm:chain}, except that the last original segment of the last stage is replaced by two, on
+$[4,8]\cdot10^{-5}$ and $[8,12]\cdot10^{-5}$, because at this depth the branch P-6a reaches $\lambda_1$ near
+$a=\hendell$.
+
+The data of \cref{thm:bdepth} are obtained from those at the bifurcation points on deep water by Newton's method
+for the desingularized system at $s=0$ at the Chebyshev points of each segment in $\mu$. For the segments with
+$H\le2$ these are reached by continuation through the depths $H=12,10,8,7,6,5$ and then in steps of at most
+$0.5$. The interpolation errors
+of the centers are below $\bseginterp$. All segments use $M=N=2400$ and $M_g=1200$, the degrees $d_x=D=8$ and $d_B=6$ for
+$H\ge1.5$ and $d_x=D=10$ and $d_B=8$ below.
+
+The Stokes waves and the kernel vectors at the points of \cref{prop:sub} are computed at speeds located by
+\file{experiments/subharmonic_points.py}, from the eigenvector of $\abs{D}^{-1}L_p$ for the eigenvalue nearest zero
+on the cosines with $k\equiv\pm1\pmod6$ and on $\Od_3$, and refined by Newton's method for the desingularized system
+at $s=0$. Their segments use the degrees $d_x=d_B=6$ and $d_g=3$ of the first segment of the stage $P_3$.
+
+\subsection{Verification}
+
+All quantities that involve only polynomials in $t$ with trigonometric coefficients, namely $v_1$, the norm of
+$v_2$, $\varepsilon_\cP$, $\varepsilon_\cR$ and $\norm{g}_Y$, are computed in ball arithmetic with the library Arb
+\citep{johansson2017} through python-flint, with $128$ bits. The matrices of the finite blocks are stored as pairs
+of double-precision matrices, a midpoint and an entrywise radius. Their entries are given by the product formulas
+for cosines and sines, restricted to the modes of the classes, which is what makes the stages with small classes
+cheap. Products of such pairs are evaluated by a matrix product written for this purpose (\file{nsw/kernel.c}), and
+the radii are enlarged by the a priori bounds for floating-point inner products of
+\citet[\S3.1 and \S3.5]{higham2002}, which hold for every order of evaluation in binary64 arithmetic with rounding to
+nearest and without overflow, together with an absolute term of $10^{-300}$ that covers underflow. The optimized
+libraries behind NumPy compute only the inverses $B_m$, which need no error control: no matrix product and no
+inner product of such a library enters a bound. The sums over the degree in the evaluation of Chebyshev
+expansions are formed by loops of single rounded operations. The sums of nonnegative entries in the weighted
+norms of columns are computed by the summation of NumPy, which adds the terms in an order of its own, and they
+are enlarged by a factor that covers the rounding errors of the additions in every order. All other operations on
+midpoints and radii are single operations rounded to nearest, and the radii are enlarged by
+explicit factors with the unit roundoff $\mathbf{u}=2^{-53}$. The programs check when they start and when they
+write a result that the arithmetic rounds to nearest and does not flush small numbers to zero. A result that is not a finite number stops the
+program.
+
+\Cref{tab:segments} lists the constants of all segments. The bound $b$ for the inverse of the finite block is below $10^3$
+on the Stokes waves and between $10^4$ and $10^6$ on the branches of the bifurcation stages, where the
+linearization has small eigenvalues. Among the segments of \cref{thm:chain}, the largest value $\hmax$ of $h$
+occurs on the last one, which contains the wave $w_1$, all radii $r_-$ are at most $\rminmax$, and all radii of
+uniqueness $r_+$ are at least $\rplusmin$. \Cref{tab:junctions} lists the junctions. The segments of \cref{thm:hchain} (\cref{tab:hseg}) have
+constants close to those of the corresponding segments on deep water, with $h\le\hseghmax$, all radii $r_-$ at
+most $\hsegrmax$ and all radii of uniqueness $r_+$ at least $\hsegrplusmin$, and so do those of \cref{thm:bdepth}
+(\cref{tab:bdepth}), with $h\le\bseghmax$, $r_-\le\bsegrmax$ and $r_+\ge\bsegrplusmin$. The two segments of
+\cref{prop:sub} have $b\le\subbmax$ and $h\le\subhmax$.
+
+\Cref{tab:roles} lists the statements that the programs verify and where each result is recorded. Every other step
+of the proofs of \cref{sec:proofs} is by hand.
+
+\begin{table}[tp]
+  \centering
+  \caption{The statements that the programs verify. The programs are the files \file{nsw/verify_*.py} with the
+    names given, and the last column gives the entries of their result files that record the outcome. The
+    statements of the first four rows are verified for all $t$ of a segment, or at the single parameter of a
+    proof at one speed or depth. The names of the entries differ between the programs, and the desingularized
+    segments record the coefficients of $p$ and of $r$ and the asymmetry for $s\neq0$ in entries of their own.
+    The segment programs take the degree in $t$ from the component $p$ of the data, and the junction programs
+    check that the other components have the same degree. The program \texttt{sub} also stops unless the
+    functional $\ell$ of $S_6$ vanishes outside the cosines with $k\equiv\pm1$ modulo $6$, which the proof of
+    \cref{prop:sub} uses.}
+  \label{tab:roles}
+  \small
+  \begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.36\linewidth}>{\raggedright\arraybackslash}p{0.22\linewidth}>{\raggedright\arraybackslash}p{0.35\linewidth}@{}}
+    \toprule
+    Statement & Programs & Entries \\
+    \midrule
+    The hypotheses of \cref{prop:segment}, with the radii $r_-$ and $r_+$ & \texttt{seg}, \texttt{point},
+    \texttt{dseg}, \texttt{depth}, \texttt{hseg}, \texttt{bdepth} & \texttt{proved}, \texttt{r},
+    \texttt{r\_unique} \\
+    \Cref{eq:regular} and, on finite depth, $\nu>0$ & the same & \texttt{regular}, \texttt{graph},
+    \texttt{bottom} \\
+    Coefficients with $k\le12$ bounded away from zero (minimal period), $a_6\neq0$ (so $\beta=0$) & the same &
+    \texttt{nonzero\_modes\_le\_12}, \texttt{nonzero\_modes\_of\_p\_le\_12},
+    \texttt{nonzero\_modes\_of\_r\_le\_12}, \texttt{period\_2pi}, \texttt{a6\_lower}, \texttt{beta\_zero} \\
+    No center of symmetry & \texttt{seg}, \texttt{point}, \texttt{dseg}, \texttt{depth}, \texttt{hseg} &
+    \texttt{nonsymmetric}, \texttt{nonsymmetric\_for\_s\_nonzero}, \texttt{asymmetry\_margin} \\
+    \Cref{eq:junction} at the junctions; the classes, the degrees in $t$ and the order of the segments &
+    \texttt{chain}, \texttt{hchain}, \texttt{bchain}, \texttt{dseg}, \texttt{sub},
+    \file{paper/make_tables.py} & \texttt{ok}, \texttt{junctions} (\texttt{points} for \texttt{sub}) \\
+    The order of $S_6$, $P_3$ and $S_2$ on the curve and $r_*(\pi/6)\neq0$ at $S_2$ & \texttt{sub} &
+    \texttt{order\_s6\_p3\_s2}, \texttt{r\_crest\_nonzero} \\
+    The bound $e_\sigma$ of the interpolated symbol & \texttt{dseg}, \texttt{bdepth} & \texttt{e} \\
+    The enclosures of the speeds, steepnesses and mean depths & \texttt{depth}, \texttt{dseg},
+    \texttt{hchain}, \texttt{bchain}, \texttt{sub}, \file{paper/make_tables.py} & \texttt{points},
+    \texttt{c\_lower}, \texttt{c\_upper}, \texttt{depth\_lower}, \texttt{depth\_upper},
+    \texttt{depth\_end\_lower}, \texttt{depth\_end\_upper} \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\begin{table}[tp]
+  \centering
+  \caption{The segments of \cref{thm:chain} and the two points of \cref{thm:waves}. The columns give the stage, the system
+    (d desingularized, o original, point for the two proofs at a single speed), the interval of the parameter
+    ($s$ or $a$) from its start to its end along the curve, the degrees $d_x$, $d_B$, the
+    bounds $b$ of \cref{eq:be}, $\varepsilon$ of \cref{lem:tail} and $h$, $r_-$ and $r_+$ of \cref{lem:nk}, and the
+    time in minutes. An end of an interval that is not exact with six digits is marked by $\approx$ and rounded to
+    four digits. Values are rounded up, except $r_+$, which is rounded down. All proofs were run with
+    $\kthreads$ threads for the matrix products, at the lowest priority on a machine that ran other computations,
+    so the times are upper bounds for an idle machine.}
+  \label{tab:segments}
+  \input{generated/table_segments}
+\end{table}
+
+\begin{table}[tp]
+  \centering
+  \caption{The junctions of \cref{sec:junctions}. The columns give the kind, the source, the target segment, the
+    parameter interval $T$ in that segment as midpoint and half-width, the distance in \cref{eq:junction}, the radius $r_y$ and the radius of
+    uniqueness $r_+$ of the target. Segments are named by their files in \file{data/seg}, numbered within each
+    stage in the order of \cref{tab:segments}. For kind (iii) the source is the zero at $s=0$ of the first segment of
+    the stage of the named point, and for kind (iv) it is the proof of $w_1$ in \file{data/proof}.}
+  \label{tab:junctions}
+  \input{generated/table_junctions}
+\end{table}
+
+\subsection{Checks}
+
+Two floating-point checks that are independent of the programs of the proof support the implementation, without
+being part of the proof (\file{tests/test_seg.py}). They were run on all $\ntested$ segments at the four parameters
+$t=-1,-0.43,0.27,1$. The first evaluates the columns of $W(t)-1$ that belong to seven indices $j$ from $N+1$ to
+$N+M+M_g+300$, those of them that lie in the classes of the segment (two on the Stokes segments), with fast Fourier
+transforms and compares their norms with the bound $j\varepsilon$ of
+\cref{lem:tail}; the checks of the points and on finite depth below use six of these indices, without $N+3$. The largest ratio is
+$\tailratiomax$. The second solves the system of the segment with $3600$ instead of $2400$ modes by Newton's method
+and measures the distance of the solution to $\bar z(t)$, which must be below $r_-$. The largest ratio of this
+distance to $r_-$ is $\distratiomax$. On the first segment, whose radius $r_-$ is of order $10^{-13}$, the rounding
+errors of the solution with $3600$ modes are of the same order in the norm of $X$, and the check uses $300$ modes,
+which resolve this solution of small amplitude. For the two points of \cref{thm:waves} (\file{tests/test_tail.py}),
+whose proofs use $\MSix$ and $\MTwenty$ modes, the second check uses $3600$ and $4800$ modes. The largest ratio
+of the first check is $\pointtailratiomax$. For $w_2$ the distance is $\distratioTwenty$ of $r_-$. For $w_1$,
+whose radius $r_-$ is of order $10^{-11}$, the rounding errors of double precision are not small against $r_-$, and
+the check only confirms that the computed distance is below $r_-$. It is $\distratioSix$ of $r_-$, while the
+distance itself, which the second proof described at the end of this subsection encloses, is $\spratio$ of $r_-$;
+the difference is about $\distgapSix$ in the norm of $X$. The ratios of the second check carry rounding errors of
+this kind and are meaningful only where $r_-$ is well above them.
+
+The same two checks were run for the segments of \cref{thm:depth} at the same four parameters
+(\file{tests/test_dseg.py}), with the exact symbols $\sigma_k$ in place of $k$ and not their interpolants. The
+largest ratios are $\dsegtailratiomax$ for the columns of the tail and $\dsegdistratiomax$ for the distance of the
+solution with $3600$ modes. A third check tests \cref{eq:depth} against the physical problem. On the solutions with
+$3600$ modes the number $q\bigl((1+K_Hw)^2+w'^2\bigr)$, which is the constant $c^2$ of \cref{lem:depth}, varies on a
+grid by at most $\dsegspreadmax$ relative to its mean. For the proofs at single depths (\file{tests/test_depth.py})
+the ratios are $\depthtailratiomax$ and $\depthdistratiomax$, the spread is at most $\depthspreadmax$, and the
+square root of the mean lies in the enclosure of $c$ in \cref{tab:depthpoints}. For the segments of
+\cref{thm:hchain} (\file{tests/test_hseg.py}) the ratios are $\hsegtailratiomax$ and $\hsegdistratiomax$, with $300$
+modes on the first segment as on deep water, and the spread of $c^2$ is at most $\hsegspreadmax$. For the
+segments of \cref{thm:bdepth} (\file{tests/test_bdepth.py}) they are $\bsegtailratiomax$ and $\bsegdistratiomax$,
+and the spread of $c^2$ on the wave $p$ is at most $\bsegspreadmax$. For the two segments of \cref{prop:sub} they
+are $\subtailratiomax$ and $\subdistratiomax$.
+
+A stronger check was made for $w_1$. The statement of \cref{thm:waves} for $j=1$ was proved a second time by
+separate programs (\file{second_proof}). They were written from this paper, that is, from the statement and the
+description of the method, and from the coefficients of $\bar w_1$ alone, without access to the programs of the
+proof. This sentence describes how they were produced and cannot be checked from the files; what can be checked is
+that they share no code with the programs of the proof. The comparison of the two sets of results was made
+afterwards. They differ from the proof of \cref{sec:segment} in particular in the following points.
+Every quantity that enters an inequality is computed with the ball arithmetic of Arb \citep{johansson2017}, the
+products of matrices included. The finite block has $\spN$ instead of $\MSix$ modes, so that the bound for the
+tail has one more term, for the modes of $\bar w_1$ above the block. The Schur complement of the finite block is
+inverted under the condition $\varepsilon+\norm{W_{21}}\norm{W_{11}^{-1}W_{12}}<1$ in place of the condition
+$\max(1,e_{21})\varepsilon<1$ of \cref{lem:block}. The second derivative is bounded with the constant $3$ in
+place of the $4$ of \cref{lem:gamma}. And the
+argument of \cref{lem:nk} is applied a second time about a refined approximation with $\spMs$ modes, with the
+derivative kept at $\bar w_1$. These programs prove that the system of the proof of \cref{thm:waves} has a zero
+$(w_1,0)$ with
+\[
+  \spdistlo\le\norm{w_1-\bar w_1}_X\le\spdisthi ,
+\]
+which is the only zero at a distance less than $\spru$ from $(\bar w_1,0)$, so that it is the $w_1$ of
+\cref{thm:waves}; that $\lambda_1-2w_1\ge\spq$ and $1+\abs{D}w_1\ge\spp$; that the imaginary parts of
+$\hat w_ke^{iku_0}$ at the twelve candidates $u_0$ are at least $\spasym$ in absolute value for $k=4$ or $k=5$;
+and that $a_1(w_1)\neq0$. The distance is $\spratio$ of the radius $r_-$ that the proof of \cref{thm:waves}
+computes. This second proof covers \cref{thm:waves} for $w_1$ only. It does not cover $w_2$, the chain, the
+bifurcation points or finite depth, and it takes \cref{lem:waves} as given.
+
+\section{Discussion}
+\label{sec:discussion}
+
+The theorems settle the existence of two-dimensional periodic irrotational gravity waves without a vertical axis
+of symmetry, on deep water and on finite depth, and prove a chain of bifurcations with the structure that
+\citet{zufiria1987} computed, through its first nonsymmetric part. Several questions remain.
+
+The nonsymmetric branch continues beyond $w_1$. \Citet{zufiria1987} computed it with $256$ and $512$ modes and found
+that the energy and the speed decrease rapidly along it. In our computations three of the six crests grow along it, and the branch appears to end at a
+wave with stagnation points at these crests, in the same way as the Stokes waves end at the wave of greatest height
+(\file{experiments/follow_p6a.py} and its log in \file{data/num}).
+Our proofs reach $w_2$ at a single speed, and we do not prove that $w_2$ lies on this branch; a continuation from
+$w_1$ to $w_2$ would need the finite blocks with
+$3600$ modes along the whole branch, where the coefficients of the waves decay more slowly. Near the end of the
+branch a change of the conformal variable that resolves the singularities near the crests would be needed, as
+\citet{lushnikov2017} introduced for the Stokes waves near the highest one and generalized to several
+singularities per period (their Section~VII).
+
+The theorems describe one chain. \Citet{zufiria1987} found the chain starting at the Stokes waves with six crests
+per period and stated, after a comparison with area-preserving maps, that six crests per period is the smallest number for
+which the symmetry can break. This has not been proved, and it is not known whether nonsymmetric waves bifurcate
+from branches with fewer crests per period. The results of \citet{buffoni2000b} exclude only the breaking of the
+symmetry without a change of the period on the primary branch, and those of \citet{okamoto2001} and
+\citet{svensson2025}, as described in \cref{sec:related}, concern waves with a single crest per period and waves of
+small amplitude with surface tension.
+The sequence of bifurcations that leads to the asymmetry happens within a relative change of the speed of about
+$10^{-4}$. It starts on the Stokes waves at a steepness of about $0.1288$, below that of the highest wave, which is about $0.1411$
+\citep{dyachenko2016}, next to the bifurcations $S_6$ and $S_2$ of \cref{prop:sub}. The Stokes branch has
+further bifurcations to waves of multiple periods at larger heights \citep{dyachenkosemenova2023}, as
+\citet[p.~35]{zufiria1987} anticipated from the eigenvalues of his computation; the next nine period doublings, up to the steepness $0.14106$, are proved in
+\citet[Thm.~6 and Cor.~2]{hernanz2026stokes}.
+
+We prove nothing about the stability of these waves in time. The bifurcations of the chain are bifurcations of
+steady waves, and whether the nonsymmetric waves are stable to perturbations of the same or of a longer period is
+open.
+
+In floating point no chain that leads to nonsymmetric waves starts at $S_6$ or $S_2$, as far as the computations
+resolve the branches from them. We followed these branches and counted the negative eigenvalues of
+$\abs{D}^{-1}L_w$, with $\abs{D}$ replaced by $1$ on the constants, on the even and on the odd functions of period
+$2\pi$. These eigenvalues are real, because $L_w$ is symmetric with respect to $\langle\cdot,\cdot\rangle$ and the
+modified $\abs{D}$ is positive, and where one crosses zero at a symmetry-breaking bifurcation the count on the odd functions changes; the
+counts would miss only two crossings in opposite directions between two computed steps, or an eigenvalue that
+touches zero without crossing it. On the odd functions $w'$ is in the kernel of $L_w$ for every even wave $w$; the
+counts are of the eigenvalues below $-10^{-12}$, and the computed eigenvalue that belongs to $w'$ is below
+$10^{-15}$ in absolute value. At $S_6$ the kernel of $L_w$ on all functions of period $2\pi$ contains, besides
+$r_*$ and $w'$, a second odd function, because the translation by $\pi/3$ leaves the Stokes wave unchanged and maps $r_*$ to a
+function that is not even. The translations by the multiples of $\pi/3$ and the reflection $u\mapsto-u$ act on $r_*$
+and this second function as the symmetries of a regular hexagon, which have two kinds of axes, and accordingly one expects two
+branches of even waves from $S_6$ that are not translates of each other: the waves of \cref{prop:sub}, which are even
+about a trough of the Stokes wave, and waves that are even about one of its crests. We do not prove that the second
+branch exists; we computed it in the same way, from the Stokes wave translated by $\pi/6$. Along neither of the two
+branches does a count change. On the branch from $S_2$ the counts are taken on the even and on the odd functions of
+period $2\pi/3$ and on the cosines $\cos(ku)$ with $k\not\equiv0\pmod3$, whose eigenvalues are also those of the sines with the same $k$,
+by the translation by $2\pi/3$. Along this branch the counts change once, at a point $Q$ where waves of period $2\pi$ bifurcate. Since the translation by $2\pi/3$ is a
+symmetry of the waves of this branch, the kernel at $Q$ is spanned by $w'$, an even and an odd function, so the count
+changes on both, and the two branches from $Q$ consist of even waves, as this symmetry of order three predicts. Along
+these two branches the counts change only where the speed has a maximum, on the even functions. We stopped where
+$\lambda-2w$ vanished at a crest in the truncated computation, near the highest waves of these branches. The speeds
+and eigenvalues computed with $1200$ and $2400$ modes agree to $10^{-6}$ in the speed and $1\%$ in the eigenvalues
+while $\min(\lambda-2w)\ge0.014$,
+about $0.6$ times its value at $S_6$ and $S_2$. Beyond that only the counts agree, except that on one branch the
+change at the maximum of the speed comes one computed step earlier with $2400$ modes. In that range eigenvalues on
+the odd functions of the two branches from $Q$ decrease toward zero, and the computations do not
+resolve them (\file{experiments/s6_branch.py}, \file{experiments/s2_branch.py}, \file{experiments/s2_chain.py}
+and their logs in \file{data/num}). Whether chains start at the bifurcations at larger heights is open.
+
+On finite depth the curve of \cref{thm:depth} stops at $H=1$, and below $H=2$ its proof already uses $3000$ modes. In the
+computations the waves at smaller depths have sharper crests, and a proof there needs more modes in the same way as
+the continuation of the nonsymmetric branch on deep water. \Cref{thm:hchain} shows that the chain of bifurcations
+persists at one finite depth of the conformal strip, along which the mean depth is $2$ at the flat surface and
+about $2.0105$ at the three bifurcation points and at $w_1^{(H)}$, which complements the symmetry-breaking bifurcations that \citet{zufiria1987b} found
+in a weakly nonlinear model on finite depth, and \cref{thm:bdepth} shows that its three bifurcation points persist,
+nondegenerate, at all depths $H\ge1$. It does not show that they stay connected by the branches of the chain, which
+would need the segments of the chain as families in two parameters. In floating point the chain persists at least
+down to $H=1$ (\file{experiments/chain_depth.py} and its logs in \file{data/num}), but it becomes more degenerate as
+the depth decreases: on the branch P-3
+the point $P_{3,6}$ moves toward $P_3$. The enclosures of \cref{tab:bpoints} show that from deep water to $H=1$ the speeds $c$ of \cref{lem:depth} of $P_3$, $P_{3,6}$ and
+$P_{6b}$ increase by $\bshiftPthree$, $\bshiftPthreesix$ and $\bshiftPsixb$, that at $H=1$ the points lie in the
+same order as on deep water, and that the difference of the speeds of $P_3$ and $P_{3,6}$ is about a third of that
+on deep water. So a proof of the whole chain at such depths needs shorter segments near the bifurcation points.
+
+In floating point the chain narrows further below $H=1$ but does not collapse where the computation resolves it.
+Let $\omega_1$ be the eigenvalue nearest zero of $K_H^{-1}L_p$ on the cosines with $k\equiv\pm1\pmod6$, at the
+Stokes wave $p$ of $P_3$. If $\omega_1$ vanished at some depth, $P_3$ would have a kernel function of the class of $P_{3,6}$,
+and $P_{3,6}$ would be expected to reach $P_3$. With $2400$ modes $\omega_1$ is $-3.0\cdot10^{-5}$ on deep water, $-1.0\cdot10^{-5}$ at $H=1$ and
+$-2.5\cdot10^{-7}$ at $H=0.5$, and below $H=0.5$ it decays roughly like $e^{-4.8/H}$, to about $-2\cdot10^{-11}$ at
+$H=0.25$, without a change of sign. Followed with $1200$ modes, which agree with $2400$ modes to $0.4\%$ down to $H=0.4$, the
+parts of the waves of $P_{3,6}$ and $P_{6b}$ outside $\E_6$, measured by the sum of the absolute values of their
+Fourier coefficients, shrink somewhat faster than $\omega_1$: to $0.6\%$ of their size on deep water at $H=0.5$,
+where $\omega_1$ is at $0.8\%$, and to $0.055\%$ at $H=0.4$, where it is at $0.084\%$. The eigenvalue nearest zero on
+the sines with $k\equiv3\pmod6$ at $P_3$, the class of the period doubling, is positive, decays together with
+$\omega_1$ and, with $2400$ modes down to $H=0.23$, stays between $3.2\abs{\omega_1}$ and $4.4\abs{\omega_1}$
+(\file{experiments/sigma_depth.py}, \file{experiments/chain_width.py} and their logs in
+\file{data/num}). With $600$ and $1200$ modes $\omega_1$ differs from its value with $2400$ modes by more than
+$\abs{\omega_1}$ below $H\approx0.5$ and $H\approx0.31$, and there it changes sign; with $2400$ modes it changes sign
+below $H\approx0.21$, where $\abs{\omega_1}\approx10^{-12}$, presumably for the same reason. With
+$1200$ modes the point $P_{3,6}$ then crosses $P_3$ at $H=0.3$. What happens to the chain and to the nonsymmetric
+waves at depths that $2400$ modes no longer resolve is open.
+
+The method is not specific to water waves. The desingularization of a symmetry-breaking bifurcation turns it into a
+regular zero of an enlarged system, as in the works on pitchfork and Hopf bifurcations cited in \cref{sec:related},
+to which the Newton--Kantorovich argument on a segment applies. The preconditioners are interpolants of inverses
+computed at Chebyshev points, as in \citet{cadiot2026}.
+The second form of $e_{21}$, after \cref{eq:be}, is what makes segments close to a bifurcation point affordable.
+
+% This heading stays on the page of the discussion.
+\gdef\sectionpage{\gdef\sectionpage{\clearpage}}
+\section*{Use of AI}
+
+This work was carried out by the AI systems Claude Opus 5.5 and Claude Fable 5.2 (Anthropic), which produced the
+mathematical arguments, the programs and the writing under the direction of the author.
+
+\bibliography{references}
+
+\appendix
+
+\section{Proofs of \texorpdfstring{\cref*{lem:waves,lem:depth}}{the lemmas on the waves}}
+% More room between lines whose overlines would otherwise touch the line above.
+\setlength{\lineskiplimit}{2pt}\setlength{\normallineskiplimit}{2pt}\setlength{\lineskip}{3pt}\setlength{\normallineskip}{3pt}
+\label{app:waves}
+
+Let $w\in X$ and $\lambda\in\R$ satisfy \cref{eq:babenko,eq:regular}, and let $\chi=\Phi'$, which is
+bounded and holomorphic in $\C_-$, continuous on $\overline{\C_-}$, with $\chi(u)=1+\abs{D}w(u)+iw'(u)$ on the real
+line and $\chi\to1$ at $-i\infty$. For a complex function $f$ with summable Fourier coefficients and $\hat f_k=0$ for $k>0$ we write
+$f^\flat(\zeta)=\sum_{k\le0}\hat f_ke^{ik\zeta}$, which is bounded and holomorphic in $\C_-$.
+
+\begin{lemma}
+  \label{lem:bernoulli}
+  On the real line $q\abs{\chi}^2=\lambda$. Further $\lambda>0$, and the function $\chi$ has no zeros in
+  $\overline{\C_-}$.
+\end{lemma}
+
+\begin{proof}
+  Let $f_1$ and $f_2$ be the real and the imaginary part of $q\bar\chi=(\lambda-2w)(1+\abs{D}w-iw')$ on the real
+  line. Then $f_1=\lambda+\lambda\abs{D}w-2w-2w\abs{D}w$, and \cref{eq:babenko} gives
+  $2w+2w\abs{D}w=2\lambda\abs{D}w-\abs{D}(w^2)$, so that $f_1=\lambda-\lambda\abs{D}w+\abs{D}(w^2)$. Further
+  $f_2=-(\lambda-2w)w'=(w^2-\lambda w)'$, which lies in $Y$ and has mean zero, and since $\partial_u\Hil=\abs{D}$,
+  $f_1-\lambda=\abs{D}(w^2-\lambda w)=\Hil f_2$. The function $\Hil f_2+if_2$ has no positive frequencies, so
+  $q\bar\chi=\lambda+\Hil f_2+if_2$ is the boundary value of the bounded holomorphic function
+  $\lambda+(\Hil f_2+if_2)^\flat$ in $\C_-$, which tends to $\lambda$ at $-i\infty$. The product of this function and
+  $\chi$ is a bounded holomorphic function $\Psi$ in $\C_-$, continuous up to the real line, $2\pi$-periodic, with
+  the limit $\lambda$ at $-i\infty$ and the boundary values $q\abs{\chi}^2$, which are real. So
+  $\operatorname{Im}\Psi$ is a bounded harmonic function in the half-cylinder that vanishes on its boundary and
+  tends to zero at $-i\infty$, and by the maximum principle it vanishes. Hence $\Psi$ is a real constant, equal to
+  $\lambda$, which gives $q\abs{\chi}^2=\lambda$. Since $q>0$ and $\operatorname{Re}\chi=1+\abs{D}w>0$ on the real
+  line, $\lambda>0$, and $\chi$ has no zeros in $\overline{\C_-}$ since $\Psi=\lambda\neq0$.
+\end{proof}
+
+\begin{proof}[Proof of \cref{lem:waves}]
+  (a) The function $\operatorname{Re}\chi$ is bounded and harmonic in $\C_-$, with the boundary values $1+\abs{D}w$,
+  which are continuous and have a positive minimum $m$, and the limit one at $-i\infty$. By the maximum principle
+  $\operatorname{Re}\chi\ge\min(m,1)>0$ in $\overline{\C_-}$. For $\zeta_1\neq\zeta_2$ in $\overline{\C_-}$,
+  \[
+    \Phi(\zeta_2)-\Phi(\zeta_1)=(\zeta_2-\zeta_1)\int_0^1\chi(\zeta_1+\theta(\zeta_2-\zeta_1))\,\dd\theta,
+  \]
+  and the integral has a positive real part, so $\Phi$ is injective. The abscissa $u+\Hil w(u)$ of $\Phi(u)$ is a
+  $C^1$ increasing bijection of $\R$ onto itself with $u+2\pi\mapsto(u+\Hil w(u))+2\pi$, so $\Phi(\R)$ is the graph
+  of a $2\pi$-periodic $C^1$ function $\eta$. Let $\Omega'$ be the open region below the graph. The set $\Omega$ is
+  open and connected and does not meet the graph, and since $\Phi(\zeta)-\zeta$ is bounded, it contains points far
+  below the graph, so $\Omega\subset\Omega'$. It is also closed in $\Omega'$: if $\Phi(\zeta_n)\to\xi\in\Omega'$, then the sequence $\zeta_n$ is bounded,
+  because $\Phi(\zeta)-\zeta$ is bounded. A subsequence converges to some
+  $\zeta\in\overline{\C_-}$ with $\Phi(\zeta)=\xi$, and $\zeta\notin\R$ since $\xi$ is not on the graph. As
+  $\Omega'$ is connected, $\Omega=\Omega'$. The complex potential $\Pi=c\Phi^{-1}$ is holomorphic on $\Omega$, so the
+  velocity field $\overline{\Pi'}=c/\overline{\chi\circ\Phi^{-1}}$ is divergence free and irrotational, it tends to
+  $c$ at depth, and $\operatorname{Im}\Pi=0$ on the surface, which is therefore a streamline. On the surface the
+  square of the speed is $\lambda/\abs{\chi}^2=q=\lambda-2w$ by \cref{lem:bernoulli}, so $\abs{\Pi'}^2/2+y=\lambda/2$
+  is constant there, which is the condition of Bernoulli for a constant pressure at the surface with gravity one. Since $\chi$ is
+  bounded on $\overline{\C_-}$, the velocity $c/\overline{\chi\circ\Phi^{-1}}$ has no zeros in $\overline\Omega$.
+
+  (b) If $w$ is even about $u_0$, then $\Hil w$ is odd about $u_0$, so the abscissas of $\Phi(u_0+u)$ and
+  $\Phi(u_0-u)$ are symmetric about $x_0=u_0+\Hil w(u_0)$ and their heights agree; the surface is symmetric about the
+  line $x=x_0$. Conversely let the surface be symmetric about $x=x_0$. Then $\Omega$ is invariant under
+  $z\mapsto2x_0-\bar z$, and $\tilde\Phi(\zeta)=2x_0-\overline{\Phi(-\bar\zeta)}$ is a conformal map of $\C_-$ onto
+  $\Omega$ with $\tilde\Phi(\zeta+2\pi)=\tilde\Phi(\zeta)+2\pi$. The map $\Phi^{-1}\circ\tilde\Phi$ is a conformal
+  automorphism of $\C_-$, a real Möbius transformation, that commutes with the translation by $2\pi$. So it fixes
+  $\infty$, the only fixed point of that translation, and is $\zeta\mapsto a\zeta+u_1$ with $a>0$ and a real $u_1$,
+  and $a=1$ because the two maps commute: it is a translation. On the real line $\operatorname{Im}\tilde\Phi(u)=w(-u)$ and
+  $\operatorname{Im}\Phi(u+u_1)=w(u+u_1)$, so $w$ is even about $u_1/2$.
+
+  (c) If $L$ is a period of $\eta$, then $\Omega+L=\Omega$, and in the same way $\Phi(\zeta)+L=\Phi(\zeta+u_1)$ for
+  a real $u_1$. The imaginary parts give $w(u)=w(u+u_1)$ and the real parts $L=u_1$, since $\Hil w$ has the period
+  $u_1$ as well. So $L$ is a period of $w$, and the converse is clear. The periods of the continuous nonconstant function $w$
+  of period $2\pi$ form a group $(2\pi/n')\Z$ for an integer $n'\ge1$, and $w(u+2\pi/n')=w(u)$ means that
+  $e^{2\pi ik/n'}=1$ for every $k$ with a nonzero coefficient, that is, $n'$ divides every such $k$.
+\end{proof}
+
+\begin{proof}[Proof of \cref{lem:depth}]
+  For $-H\le\operatorname{Im}\zeta\le0$ the functions $\sin(k(\zeta+iH))$ and $\cos(k(\zeta+iH))$ are bounded by
+  $\cosh(kH)\le\coth(H)\sinh(kH)$ in absolute value, so for $w\in X$ the series of $\Phi_H$ and of its derivative
+  converge uniformly on $\overline{\mathcal{S}_H}$. Let $\chi=\Phi_H'$. On the real line $\chi=1+K_Hw+iw'$, and on the line
+  $\operatorname{Im}\zeta=-H$ the function $\chi(u-iH)=\nu(u)$ is real. For a real function $f\in Y$ with mean zero
+  let $f^\sharp$ be the function given by the series of $\Phi_H-\zeta-ia_0$ with the coefficients of $f$ in place of
+  those of $w$. It is holomorphic in $\mathcal{S}_H$ and continuous on $\overline{\mathcal{S}_H}$, its imaginary part
+  is $f$ on the real
+  line and zero on the line $\operatorname{Im}\zeta=-H$, and its real part on the real line is $\Hil_Hf$.
+
+  We first show that $q\abs{\chi}^2$ is a positive constant on the real line. With $f_1$ and $f_2$ as in the proof
+  of \cref{lem:bernoulli} and $K_H$ in place of $\abs{D}$, \cref{eq:depth} gives
+  $f_1-\lambda=K_H(w^2-\lambda w)=\Hil_Hf_2$, so that $q\bar\chi=\lambda+f_2^\sharp$ on the real line. The function
+  $\Psi=(\lambda+f_2^\sharp)\chi$ is holomorphic in $\mathcal{S}_H$, continuous and $2\pi$-periodic on
+  $\overline{\mathcal{S}_H}$, and real on both boundary lines, since $\lambda+f_2^\sharp$ and $\chi$ are real on the
+  lower one. By the maximum principle on the closed cylinder $\overline{\mathcal{S}_H}/2\pi\Z$ its imaginary part
+  vanishes, so $\Psi$ is a real constant $c^2$, and $q\abs{\chi}^2=c^2$ on
+  the real line. Here $c^2>0$, since $q>0$ and $\operatorname{Re}\chi$ has mean one on the real line, and $\chi$ has
+  no zeros on $\overline{\mathcal{S}_H}$. In particular the real function $\nu$, which has mean one, has no zeros, so
+  $\nu>0$.
+
+  (a) The function $\operatorname{Re}\chi$ is harmonic in $\mathcal{S}_H$ with the boundary values $1+K_Hw>0$ and
+  $\nu>0$, so it is positive on $\overline{\mathcal{S}_H}$, and $\Phi_H$ is injective on the convex set
+  $\overline{\mathcal{S}_H}$ as in the proof of
+  \cref{lem:waves}. It maps the real line onto the graph of a $2\pi$-periodic $C^1$ function $\eta$ and the line
+  $\operatorname{Im}\zeta=-H$ onto the line $y=a_0-H$, which do not meet. The connected set $\Omega$ meets neither
+  of them, and it contains points just below the graph and just above the line: uniformly in $u$,
+  $\Phi_H(u-i\epsilon)=\Phi_H(u)-i\epsilon\chi(u)+o(\epsilon)$, where $-i\chi(u)$ has the scalar product
+  $-\abs{\chi(u)}^2<0$ with the upward normal $-w'(u)+i(1+K_Hw(u))$ of the graph, and
+  $\operatorname{Im}\Phi_H(u-iH+i\epsilon)=a_0-H+\epsilon\nu(u)+o(\epsilon)$. Since $\Omega$ is connected and the
+  graph and the line do not meet, the graph lies
+  above the line, and $\Omega$ lies in the region $\Omega'$ between them. As in the proof of \cref{lem:waves}, now
+  with $\operatorname{Im}\zeta_n\in[-H,0]$, the set $\Omega$ is closed in $\Omega'$, so $\Omega=\Omega'$. The complex
+  potential $\Pi=c\Phi_H^{-1}$ is holomorphic on $\Omega$, so the velocity field
+  $\overline{\Pi'}=c/\overline{\chi\circ\Phi_H^{-1}}$ is divergence free and irrotational, and it has no zeros in
+  $\overline\Omega$, since $\chi$ is bounded on $\overline{\mathcal{S}_H}$. Its stream function
+  $\operatorname{Im}\Pi$ is $0$ on the surface and $-cH$ on the bottom. On the bottom the velocity is horizontal and
+  equal to $c/\nu(u)$ at the point $\Phi_H(u-iH)$, whose abscissa has the derivative $\nu(u)$, so its mean over a
+  period in $x$ is $c$. On the surface the square of the speed is $c^2/\abs{\chi}^2=q=\lambda-2w$, so that
+  $\abs{\Pi'}^2/2+y=\lambda/2$ is constant there. Finally the mean of $\eta$ over a period in $x$ is the mean of
+  $w(1+K_Hw)$, which is $a_0+\langle w,K_Hw\rangle$, and the mean of
+  \cref{eq:depth} is $-a_0-\langle w,K_Hw\rangle=0$, since $K_H$ maps into the functions of mean zero. So the mean level of
+  the surface is $y=0$, and the mean depth is $H-a_0$.
+
+  (b) The proofs of parts (b) and (c) of \cref{lem:waves} apply, with $\Omega$ now invariant under the reflections
+  and translations because the bottom is a horizontal line, once we know that a conformal automorphism $\varphi$ of
+  $\mathcal{S}_H$ that commutes with the translation by $2\pi$ is a translation by a real number. The map
+  $\zeta\mapsto e^{\pi\zeta/H}$ takes $\mathcal{S}_H$ onto the lower half-plane, translations by real numbers to
+  dilations by positive numbers, and the ends of the strip to $0$ and $\infty$. So $\varphi$ becomes a real Möbius
+  transformation $\hat\varphi$ of the lower half-plane that commutes with the dilation by $\delta=e^{2\pi^2/H}\neq1$.
+  It maps the fixed points $0$ and $\infty$ of the dilation to fixed points, and it does not exchange them, since
+  the transformations that do are $z\mapsto-\alpha/z$ with $\alpha>0$, which satisfy
+  $\hat\varphi(\delta z)=\delta^{-1}\hat\varphi(z)$ instead. So
+  $\hat\varphi(z)=\alpha z$ with $\alpha>0$, and $\varphi$ is a translation.
+\end{proof}
+
+\setlength{\lineskiplimit}{0pt}\setlength{\normallineskiplimit}{0pt}\setlength{\lineskip}{1pt}\setlength{\normallineskip}{1pt}
+\section{Reproduction}
+\label{app:reproduce}
+
+The programs, the data and the result files of all proofs and junctions are in the repository
+\begin{center}
+  \depositaddress
+\end{center}
+and this text describes its commit \depositcommit; the file names in this text are relative to the root of that
+repository. The commits after it add the source and the PDF of this text, may edit the file \file{README.md}, and
+change no program and no file of data or results.
+
+The programs are written in Python with NumPy and python-flint, plus one C file for the matrix product. They were
+run with Python $\pyversion$, NumPy $\npversion$, python-flint $\pyflintversion$ (FLINT $\flintversion$), SciPy
+1.18.1 and mpmath 1.4.1, the versions of
+\file{requirements.txt}. The file \file{nsw/kernel.c} is compiled on first use with the options
+\texttt{-O3 -std=c99 -fno-fast-math -ffp-contract=on}, which needs a C compiler; we used Apple clang $\ccversion$.
+Several checks of the proofs are assertions, and the programs refuse to run with the option \texttt{-O} of Python,
+which would skip them. The data of
+the segments are in \file{data/seg} and those of the two points of \cref{thm:waves} in \file{data/proof}, which
+also holds the floating-point data at the three bifurcation points, from which the segments are prepared, and the
+results of an earlier program that the proofs do not use. Every
+result file of a proof records the SHA-256 checksum of its input data, the checksums of \file{nsw/kernel.c} and of
+every program file of \file{nsw} that the proving process has loaded, the compiler with its version and options,
+and the versions of Python, NumPy and FLINT. The checksums of the programs are taken when the proof starts and
+again when it writes its result, and the proof fails if they differ. The result files of the junctions record the
+checksums of the data and result files that the junction programs read and, in the same way, of every program file
+that they load; the junction programs require the properties of the proofs that they join and compare the
+checksums recorded there with the present programs. All $\nproofs$ proofs of the paper, the $\nsegproofs$ segments, the three proofs at single depths and the two
+points, were run again from the final programs after the last change to them, with the same compiler, options and
+versions, and the numbers and tables of the paper are those of these runs. The data of $w_1$ are recomputed from a floating-point
+continuation by
+\begin{flushleft}
+  \quad\texttt{python -m nsw.verify\_point prepare data/num/p6a\_N2400\_samples.npz 6 3000 1500 \textbackslash}\\
+  \quad\texttt{\phantom{python -m nsw.verify\_point prepare }data/proof/p6a\_i6.npz}
+\end{flushleft}
+whose arguments are the file of the continuation, the index of the sample in it, the numbers $M$ and $M_g$ of modes
+and the output file. Those of $w_2$ are recomputed by the same command with the arguments
+\file{data/num/p6a_N3600_samples.npz}, $20$, $3600$, $1800$ and \file{data/proof/p6a_i20.npz}. The wave $w_1$ is
+proved by
+\begin{flushleft}
+  \quad\texttt{python -m nsw.prove\_point data/proof/p6a\_i6.npz 3000 data/proof/p6a\_i6.json}
+\end{flushleft}
+which runs the proof of \file{nsw/verify_point.py}, and $w_2$ by the same
+command with $3600$ modes. A segment is proved by
+\begin{flushleft}
+  \quad\texttt{python -m nsw.verify\_seg prove data/seg/p6b\_03.npz 2400 data/seg/p6b\_03.json}
+\end{flushleft}
+and the junctions by
+\begin{flushleft}
+  \quad\texttt{python -m nsw.verify\_chain data/seg/chain.json}
+\end{flushleft}
+The data are recomputed by
+the commands in \file{data/seg/README.md}, whose output is in the files \file{data/seg/*_prepare.log}. The data
+and results of \cref{thm:depth} are in \file{data/dseg}. The last segment is proved by
+\begin{flushleft}
+  \quad\texttt{python -m nsw.verify\_dseg prove data/dseg/d2.npz 3000 data/dseg/d2.json}
+\end{flushleft}
+and the junctions by
+\begin{flushleft}
+  \quad\texttt{python -m nsw.verify\_dseg join data/dseg/chain.json \textbackslash}\\
+  \quad\texttt{\phantom{python }data/proof/p6a\_i6.npz data/proof/p6a\_i6.json \textbackslash}\\
+  \quad\texttt{\phantom{python }data/dseg/d0.npz data/dseg/d0.json data/dseg/d1.npz data/dseg/d1.json \textbackslash}\\
+  \quad\texttt{\phantom{python }data/dseg/d2.npz data/dseg/d2.json}
+\end{flushleft}
+The data are recomputed by
+the commands in \file{data/dseg/*_prepare.log}, and those of the proofs at single depths, in \file{data/depth}, by
+the commands in \file{data/depth/*_prepare.log}. The proof at the depth $H=1$ is run by
+\begin{flushleft}
+  \quad\texttt{python -m nsw.verify\_depth prove data/depth/h1.npz 3000 data/depth/h1.json}
+\end{flushleft}
+and those at $H=2$ and $H=4$ by the same command with \file{h2}, \file{h4} and $2400$ modes.
+The data and results of \cref{thm:hchain} are in \file{data/hseg},
+whose file \file{README.md} gives the commands that recompute the data. A segment is proved by
+\begin{flushleft}
+  \quad\texttt{python -m nsw.verify\_hseg prove data/hseg/p6b\_04.npz 2400 data/hseg/p6b\_04.json}
+\end{flushleft}
+and the junctions by
+\begin{flushleft}
+  \quad\texttt{python -m nsw.verify\_hchain data/hseg data/dseg/d1 data/hseg/chain.json}
+\end{flushleft}
+The data and results of \cref{thm:bdepth} are in \file{data/bdepth}, with the commands that recompute the data in
+the files \file{data/bdepth/*_prepare.log}. A segment is proved by
+\begin{flushleft}
+  \quad\texttt{python -m nsw.verify\_bdepth prove data/bdepth/p6b\_d2.npz 2400 \textbackslash}\\
+  \quad\texttt{\phantom{python -m nsw.verify\_bdepth prove }data/bdepth/p6b\_d2.json}
+\end{flushleft}
+and the junctions of a stage by
+\begin{flushleft}
+  \quad\texttt{python -m nsw.verify\_bchain p6b data/bdepth/p6b\_chain.json}
+\end{flushleft}
+The data and results of \cref{prop:sub} are in \file{data/sub}, with the commands that recompute the data in the
+files \file{data/sub/*_prepare.log}. Their segments are proved by \file{nsw/verify_seg.py} as above, and the
+junctions by
+\begin{flushleft}
+  \quad\texttt{python -m nsw.verify\_sub join data/sub data/sub/chain.json}
+\end{flushleft}
+Every junction program is run after the proofs whose results it reads: \file{nsw/verify_hchain.py} reads a
+segment of \cref{thm:depth}, \file{nsw/verify_bchain.py} reads the first segment of its stage in \file{data/seg} and
+in \file{data/hseg}, and \file{nsw/verify_sub.py} reads \file{data/seg/chain.json}, so that it is run only after
+\file{nsw/verify_chain.py}. The script \file{paper/make_tables.py} is run last, by
+\texttt{python paper/make\_tables.py}. It writes the numbers and tables of the paper to \file{paper/generated}, and
+it is also part of the
+proof of \cref{thm:depth}: it encloses the parameter of $\mu=e^{-2}$ and the mean depth there in ball arithmetic,
+and it checks the junctions of the proofs at single depths with the segments.
+For all the results it checks that every result file it reads records a successful proof with the properties used
+in \cref{sec:proofs}, that the recorded checksums match the data and the result files, and that the recorded
+checksums of the programs are those of the current programs. It also checks that the enclosures of $S_2$ contain
+the values of \citet{hernanz2026stokes} quoted in \cref{sec:results-sub}.
+
+The second proof of \cref{thm:waves} for $w_1$ (\cref{sec:computation}) is in \file{second_proof}. It shares no
+code with \file{nsw}: neither imports anything of the other, and it reads the coefficients of $\bar w_1$ from its
+own copy, which \file{paper/make_tables.py} compares with \file{data/proof}. Its argument is written out in
+\file{second_proof/PROOF.md}, and \file{second_proof/README.md} gives the commands; it takes about ten minutes
+and less than 2 GB of memory. Its programs test every inequality of the argument by an explicit check that stops
+the program when it fails, and they refuse to run with the option \texttt{-O}. Each of their result files records
+that the run reached its end and the SHA-256 checksums of the four programs, of the two files of the coefficients
+of $\bar w_1$, of the preconditioner and of the matrix $B$ of the bound for the inverse; the results of the second
+step also record the checksums of the file of bounds and of the refined approximation that they read. The matrix
+$B$ is not kept in the repository, so its checksum ties the result files to one another and not to a stored file.
+\file{paper/make_tables.py} requires these records and compares the checksums with the present programs and
+files.
+
+The computations used a laptop with an Apple M4 processor and 16 GB of memory. A segment proof uses up to
+$\maxrss$ GB of resident memory, with a peak memory footprint of up to $\maxfootprint$ GB as reported by the
+system. The times are in \cref{tab:segments,tab:depth,tab:hseg,tab:bdepth} and, for \cref{prop:sub}, in its
+proof; they are those of the runs just described, with $\kthreads$ threads for the matrix products at the lowest
+priority on a machine that ran other computations.
+
+\end{document}
