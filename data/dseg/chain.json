@@ -1,0 +1,57 @@
+{
+ "ok": true,
+ "junctions": [
+  {
+   "source": "data/proof/p6a_i6.npz",
+   "target": "data/dseg/d0.npz",
+   "mu": 0.0,
+   "dist": 2.114956858907413e-09,
+   "r_source": 1.984045095856576e-11,
+   "r_unique": 3.0850107322819165e-08,
+   "ok": true
+  },
+  {
+   "source": "data/dseg/d0.npz",
+   "target": "data/dseg/d1.npz",
+   "mu": 0.01831563888873418,
+   "dist": 3.622429643587485e-09,
+   "r_source": 5.06416690723168e-09,
+   "r_unique": 4.610184934141702e-08,
+   "ok": true
+  },
+  {
+   "source": "data/dseg/d1.npz",
+   "target": "data/dseg/d2.npz",
+   "mu": 0.049787068367863944,
+   "dist": 2.224750191736432e-11,
+   "r_source": 1.237071812176471e-10,
+   "r_unique": 4.9018253478588895e-08,
+   "ok": true
+  }
+ ],
+ "inputs": {
+  "data/proof/p6a_i6.npz": "6ae8dbd5674077db4ccae07ee8e132951960e8d02d7dab7b1e0c7176652de8be",
+  "data/proof/p6a_i6.json": "ae5b490daaaec51452b20dd5387526d28d4bf93dd2c199cd573296af84460a72",
+  "data/dseg/d0.npz": "34775218f396911a4377d7d4d9c6f369e6d94af7aecce5be7c0788102386ffdf",
+  "data/dseg/d0.json": "5388cc2a57bf5ab34aaf787291a54e4e1bdd0b66a5d5ccd09b6764f1c5821201",
+  "data/dseg/d1.npz": "9e48ed04cc216bae6801fb2301e3e966a36b5b3b5f01e6663160cb99ae16aa58",
+  "data/dseg/d1.json": "26799dd45d6408fc0db21160d2eedcd78c972d0c091ca193bb5cee4cf56a3365",
+  "data/dseg/d2.npz": "a84aeea08ca9799bad0501dfc54eb4cfda95d9c6e9ebb36cce4e7286876df713",
+  "data/dseg/d2.json": "85dbb212b5172f143e030a3684f587c9eec3baa3a9c6e8eec2a43f1207f1fada"
+ },
+ "code_sha256": {
+  "__init__.py": "167cc69ca975b411238ab3ac6e57c3f112f37d2e54740e615cb22425ec9e8975",
+  "cheb.py": "28e3b06efee9ce479f71882a30bbe361ad662421aef93e6dd308f237b89e5d5e",
+  "depth.py": "6f45ea2a352ec801b1a43b9c857ff6530a05b440ce29aa31f97870c2b5383e7f",
+  "kernel.c": "8dc2369075c0ea7fe71426771191d1251528bd3cc9cb10e9dfdba33ec7244a68",
+  "kernel.py": "2c55f177ff41d484c39bfa513467db2aa7981521c23b3beded6062f8a5711b95",
+  "mr.py": "e856310f68d583d06638b791850c195d691bb139add20a9b8191795d48a5803f",
+  "nk.py": "af404db7bf1bf9847792c2da8b72e636c1c535c76edbfb4d1fe3d6a2c1f9c5e0",
+  "numerics.py": "a2cb339468a262d971579b7583c3f27694d659c5eaf7d16f26b88f460d5d1475",
+  "opblocks.py": "81fde8ed362f4babb2b8ffbb833bba8547f89b9639f3a2e072496bb6c90f9965",
+  "trig.py": "663dabccff4dedc2d90abcfa4a6deacf6f8106d0be2384326cad1f3994bd3345",
+  "verify_dseg.py": "2e219e97f185b6a8bffbf9c24a30b473c970cb7d492527eacd25f234ccaf5687",
+  "verify_point.py": "3722f343ba530e465c91cb6105090a16ac3d5d4f5525961cd480500cfce8e077",
+  "verify_seg.py": "b784ec4e159ada0a7f048c825c6b3d721f0c967b1057aee1a72845629e9b795b"
+ }
+}

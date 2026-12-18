@@ -1,0 +1,11 @@
+start point of p6b at h = 8.0: residual 7.7e-17, lam np.float64(0.1958318541413202)
+start point of p6b at h = 6.0: residual 1.8e-16, lam np.float64(0.19583185528585173)
+start point of p6b at h = 4.0: residual 6.3e-17, lam np.float64(0.19583191797020288)
+start point of p6b at h = 3.0: residual 7.2e-17, lam np.float64(0.19583233532000469)
+start point of p6b at h = 2.0: residual 1.6e-16, lam np.float64(0.19583593421978795)
+p6b: N=2400 Mg=1200 start residual 1.6e-16  c = 0.442533540220
+  segment 0 desing [0, 1] dx=8 dg=3: Newton residual 1.6e-16, interpolation error 6.08e-12, c from 0.4425335402 to 0.4425334144  -> data/hseg/p6b_00.npz [51s]
+  segment 1 orig [1e-05, 2e-05] dx=8 dg=3: Newton residual 1.4e-16, interpolation error 2.19e-12, c from 0.4425334106 to 0.4425330570  -> data/hseg/p6b_01.npz [92s]
+  segment 2 orig [2e-05, 4e-05] dx=8 dg=3: Newton residual 1.6e-16, interpolation error 6.01e-11, c from 0.4425330465 to 0.4425318013  -> data/hseg/p6b_02.npz [131s]
+  segment 3 orig [4e-05, 8e-05] dx=10 dg=4: Newton residual 2.5e-16, interpolation error 6.03e-12, c from 0.4425317732 to 0.4425275040  -> data/hseg/p6b_03.npz [182s]
+  segment 4 orig [8e-05, 0.00012] dx=10 dg=4: Newton residual 2.2e-16, interpolation error 7.31e-13, c from 0.4425274487 to 0.4425209892  -> data/hseg/p6b_04.npz [228s]

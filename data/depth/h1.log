@@ -1,0 +1,12 @@
+[     0s] input data/depth/h1.npz sha256 927e1360dc1ce94a  h=1.0 M=3000 Mg=1500 N=3000 K=7500 lam=0.19582586464193408
+[     0s] coth(h) <= 1.313035  tau_1 <= 3.130e-01  tau_(N+1) <= 4.941e-324  max radius of sigma 1.4e-15
+[     0s] ||F_h(wbar)||_Y <= 6.259e-11  ||v_T|| <= 2.525e-09  eps_g <= 5.914e-05  ||P2|| <= 260.20  ||P3|| <= 101.05  eps <= 0.1214  ||g|| <= 74.02
+[    62s] T11 assembled
+[    90s] ||B|| <= 2.6643e+04  z = ||I - B T11|| <= 7.419e-07
+[   201s] ||T21|| <= 5.882e-02  ||T21 B|| <= 0.0596  ||T21 B v_F|| <= 1.826e-11
+[   264s] ||B T12|| <= 0.0264
+[   264s] kappa <= 2.6643e+04  eta <= 3.8354e-09  gamma <= 388.75  h <= 0.0397  r <= 3.9148e-09
+[   264s] a_6 = -4.9423e-02 (beta = 0: True); min over the 12 centers of the asymmetry margin 1.534e-04 (non-symmetric: True)
+[   264s] |c_1(wbar)| >= 7.2589e-05 (minimal period 2 pi: True)
+[   265s] min(lam - 2 wbar) >= 1.8709e-02, min(1 + K_h wbar) >= 8.0865e-01, bottom >= 0.9979  (regular: True, graph: True, bottom: True)
+[   265s] depth of the fluid in [1.0104900986, 1.0104901064], speed c in [0.442521908964, 0.442521926346]

@@ -1,0 +1,30 @@
+python -m nsw.verify_dseg prepare data/proof/p6a_i6.npz 0.049787068367863944 0.1353352832366127 3000 1500 10 3 8 10 data/dseg/d2.npz
+h = 12: residual 1.8e-16
+h = 8: residual 1.7e-16
+h = 6: residual 1.7e-16
+h = 5: residual 1.6e-16
+h = 4: residual 1.4e-16
+h = 3.5: residual 1.4e-16
+h = 3: residual 1.4e-16
+h = 2.5: residual 1.4e-16
+h = 2: residual 1.2e-16
+h = 1.75: residual 1.1e-16
+t = -0.9898 mu = 5.022245e-02 h = 1.4956: residual 1.7e-16, beta 4.3e-18, a_0 -1.05050556e-02
+t = -0.9096 mu = 5.365248e-02 h = 1.4626: residual 1.8e-16, beta 2.0e-18, a_0 -1.05046544e-02
+t = -0.7557 mu = 6.023466e-02 h = 1.4048: residual 1.4e-16, beta 2.1e-18, a_0 -1.05038393e-02
+t = -0.5406 mu = 6.943575e-02 h = 1.3337: residual 1.5e-16, beta 2.9e-18, a_0 -1.05025975e-02
+t = -0.2817 mu = 8.051032e-02 h = 1.2597: residual 1.8e-16, beta 2.6e-18, a_0 -1.05009398e-02
+t = +0.0000 mu = 9.256118e-02 h = 1.1899: residual 2.5e-16, beta 2.3e-18, a_0 -1.04989288e-02
+t = +0.2817 mu = 1.046120e-01 h = 1.1287: residual 2.9e-16, beta 3.2e-18, a_0 -1.04967007e-02
+t = +0.5406 mu = 1.156866e-01 h = 1.0784: residual 1.5e-16, beta 4.1e-18, a_0 -1.04944663e-02
+t = +0.7557 mu = 1.248877e-01 h = 1.0402: residual 2.7e-16, beta 2.9e-18, a_0 -1.04924819e-02
+t = +0.9096 mu = 1.314699e-01 h = 1.0145: residual 1.6e-16, beta 3.5e-18, a_0 -1.04909972e-02
+t = +0.9898 mu = 1.348999e-01 h = 1.0016: residual 1.4e-16, beta 3.4e-18, a_0 -1.04902040e-02
+  test t = -1.000: ||wbar(t) - w||_X = 2.35e-11
+  test t = -0.667: ||wbar(t) - w||_X = 2.14e-11
+  test t = -0.333: ||wbar(t) - w||_X = 1.26e-11
+  test t = +0.000: ||wbar(t) - w||_X = 8.86e-13
+  test t = +0.333: ||wbar(t) - w||_X = 1.23e-11
+  test t = +0.667: ||wbar(t) - w||_X = 2.25e-11
+  test t = +1.000: ||wbar(t) - w||_X = 2.28e-11
+prepared data/dseg/d2.npz: mu in [0.049787068367863944, 0.1353352832366127] (h from 1.5000 to 1.0000) M=3000 Mg=1500 dx=10 dg=3 dB=8 D=10; interpolation error 2.35e-11 [82s]

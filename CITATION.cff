@@ -1,0 +1,16 @@
+cff-version: 1.2.0
+message: "If you use this code or these results, please cite the paper."
+title: "Periodic Gravity Waves Without a Vertical Axis of Symmetry"
+authors:
+  - family-names: Hernanz
+    given-names: Marcos
+repository-code: "https://github.com/marcoshernanz/nonsymmetric-stokes-waves"
+license: MIT
+preferred-citation:
+  type: unpublished
+  title: "Periodic Gravity Waves Without a Vertical Axis of Symmetry"
+  authors:
+    - family-names: Hernanz
+      given-names: Marcos
+  year: 2026
+  notes: "Preprint"

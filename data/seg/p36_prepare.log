@@ -1,0 +1,6 @@
+p36: N=2400 Mg=1200 start residual 1.0e-16  c = 0.442509911180
+  segment 0 desing [0, 1] dx=6 dg=3: Newton residual 2.1e-16, interpolation error 3.50e-13, c from 0.4425099112 to 0.4425100948  -> data/seg/p36_00.npz [28s]
+  segment 1 orig [1e-05, 2e-05] dx=8 dg=3: Newton residual 2.0e-16, interpolation error 1.79e-12, c from 0.4425101023 to 0.4425106537  -> data/seg/p36_01.npz [46s]
+  segment 2 orig [2e-05, 4e-05] dx=8 dg=3: Newton residual 1.4e-16, interpolation error 1.14e-12, c from 0.4425106706 to 0.4425128073  -> data/seg/p36_02.npz [60s]
+  segment 3 orig [4e-05, 8e-05] dx=8 dg=3: Newton residual 1.6e-16, interpolation error 7.59e-13, c from 0.4425128718 to 0.4425205391  -> data/seg/p36_03.npz [74s]
+  segment 4 orig [8e-05, 0.000115] dx=8 dg=3: Newton residual 1.7e-16, interpolation error 5.52e-13, c from 0.4425206758 to 0.4425299096  -> data/seg/p36_04.npz [88s]

@@ -1,0 +1,18 @@
+python -m nsw.verify_bdepth prepare p36 0.0 0.01831563888873418 2400 1200 8 3 6 8 data/bdepth/p36_d0.npz
+t = -0.9848 mu = 1.391279e-04: residual 1.1e-16, lam 0.195815059049054
+t = -0.8660 mu = 1.226915e-03: residual 7.8e-17, lam 0.195815355232293
+t = -0.6428 mu = 3.271287e-03: residual 9.2e-17, lam 0.195815924095886
+t = -0.3420 mu = 6.025661e-03: residual 5.5e-17, lam 0.195816715806940
+t = +0.0000 mu = 9.157819e-03: residual 1.1e-16, lam 0.195817651503039
+t = +0.3420 mu = 1.228998e-02: residual 7.0e-17, lam 0.195818625051744
+t = +0.6428 mu = 1.504435e-02: residual 7.8e-17, lam 0.195819512637008
+t = +0.8660 mu = 1.708872e-02: residual 1.3e-16, lam 0.195820190573509
+t = +0.9848 mu = 1.817651e-02: residual 1.8e-16, lam 0.195820557976972
+  test t = -1.000: ||zbar(t) - z|| = 2.58e-13
+  test t = -0.667: ||zbar(t) - z|| = 2.24e-13
+  test t = -0.333: ||zbar(t) - z|| = 1.53e-13
+  test t = +0.000: ||zbar(t) - z|| = 3.37e-13
+  test t = +0.333: ||zbar(t) - z|| = 1.96e-13
+  test t = +0.667: ||zbar(t) - z|| = 1.86e-13
+  test t = +1.000: ||zbar(t) - z|| = 3.64e-13
+prepared data/bdepth/p36_d0.npz: p36 mu in [0.0, 0.01831563888873418] N=2400 Mg=1200 dx=8 dg=3 dB=6 D=8; interpolation error 3.64e-13 [37s]

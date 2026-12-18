@@ -1,0 +1,10 @@
+a. wbar_1: max over 16384 grid points of |(lam-2w)((1+|D|w)^2+w'^2) - lam| <= 1.139e-12  (lam = 0.195826)
+a. w* (refined): max over 16384 grid points of |(lam-2w)((1+|D|w)^2+w'^2) - lam| <= 3.871e-18  (lam = 0.195826)
+b. <F(w),w'> = 0.00e+00 (terms of size ~ 136145981.6),  <sin6u,w'> + 3a_6 = 0.00e+00
+b. <F(w),w'> = 0.00e+00 (terms of size ~ 181814114.0),  <sin6u,w'> + 3a_6 = 0.00e+00
+b. <F(w),w'> = 0.00e+00 (terms of size ~ 118612202.8),  <sin6u,w'> + 3a_6 = 0.00e+00
+c. basis functions of degree <= 12: max ||D2F[h,h']||_Y/(||h||_X ||h'||_X) = 3.000000  (bound 3)
+c. 200 random pairs: max ratio = 1.539924  (bound 3)
+d. N = 1500: ||W11 (B y) - y||_1 / ||y||_1 = 6.158e-13   (||B y||_1/||y||_1 = 4.078e+02)
+d. N = 1500: ||W11 (B y) - y||_1 / ||y||_1 = 6.275e-13   (||B y||_1/||y||_1 = 2.195e+02)
+nice -n 19 $PY checks2.py 1500 2000  0.93s user 0.07s system 96% cpu 1.042 total

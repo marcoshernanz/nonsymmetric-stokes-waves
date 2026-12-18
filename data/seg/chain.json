@@ -1,0 +1,323 @@
+{
+ "chain": [
+  [
+   "stokes",
+   [
+    "stokes_00",
+    "stokes_01",
+    "stokes_02",
+    "stokes_03",
+    "stokes_04",
+    "stokes_05",
+    "stokes_06"
+   ]
+  ],
+  [
+   "p3",
+   [
+    "p3_00",
+    "p3_01",
+    "p3_02"
+   ]
+  ],
+  [
+   "p36",
+   [
+    "p36_00",
+    "p36_01",
+    "p36_02",
+    "p36_03",
+    "p36_04"
+   ]
+  ],
+  [
+   "p6b",
+   [
+    "p6b_00",
+    "p6b_01",
+    "p6b_02",
+    "p6b_03"
+   ]
+  ]
+ ],
+ "end": "data/proof/p6a_i6",
+ "junctions": [
+  {
+   "label": "stokes_00 -> stokes_01",
+   "target": "stokes_01",
+   "t_lo": -0.9999998000021059,
+   "t_hi": -0.9999997999979316,
+   "dist": 3.545639845455419e-13,
+   "rho": 9.346577083573208e-14,
+   "r_unique": 0.007873567177940698,
+   "ok": true
+  },
+  {
+   "label": "stokes_01 -> stokes_02",
+   "target": "stokes_02",
+   "t_lo": -1.0,
+   "t_hi": -1.0,
+   "dist": 2.394240619663955e-12,
+   "rho": 2.160394779580314e-13,
+   "r_unique": 0.0034964451772462974,
+   "ok": true
+  },
+  {
+   "label": "stokes_02 -> stokes_03",
+   "target": "stokes_03",
+   "t_lo": -1.0,
+   "t_hi": -1.0,
+   "dist": 2.3495932317887907e-11,
+   "rho": 3.855649163492147e-12,
+   "r_unique": 0.0013307914309822167,
+   "ok": true
+  },
+  {
+   "label": "stokes_03 -> stokes_04",
+   "target": "stokes_04",
+   "t_lo": -1.0,
+   "t_hi": -1.0,
+   "dist": 1.0092397613206665e-10,
+   "rho": 4.1405572854809517e-11,
+   "r_unique": 0.00046536450893552655,
+   "ok": true
+  },
+  {
+   "label": "stokes_04 -> stokes_05",
+   "target": "stokes_05",
+   "t_lo": -1.0,
+   "t_hi": -1.0,
+   "dist": 1.306161890455566e-10,
+   "rho": 1.479462343410679e-10,
+   "r_unique": 0.00021247796496759642,
+   "ok": true
+  },
+  {
+   "label": "stokes_05 -> stokes_06",
+   "target": "stokes_06",
+   "t_lo": -1.0,
+   "t_hi": -1.0,
+   "dist": 1.098071590704278e-11,
+   "rho": 6.9603607071897804e-12,
+   "r_unique": 9.501919751210813e-05,
+   "ok": true
+  },
+  {
+   "label": "bifurcation point of p3",
+   "target": "stokes_06",
+   "t_lo": 0.7802742819934579,
+   "t_hi": 0.7802743216203137,
+   "dist": 5.131712531552316e-09,
+   "rho": 1.6346032943170013e-10,
+   "r_unique": 9.501919751210813e-05,
+   "ok": true
+  },
+  {
+   "label": "p3_00 -> p3_01",
+   "target": "p3_01",
+   "t_lo": -1.0,
+   "t_hi": -1.0,
+   "dist": 3.3207326787281665e-13,
+   "rho": 1.6346032943170013e-10,
+   "r_unique": 1.6726341477258614e-07,
+   "ok": true
+  },
+  {
+   "label": "p3_01 -> p3_02",
+   "target": "p3_02",
+   "t_lo": -1.0,
+   "t_hi": -1.0,
+   "dist": 3.914731635299945e-13,
+   "rho": 2.1699960214284015e-10,
+   "r_unique": 6.315583271058698e-07,
+   "ok": true
+  },
+  {
+   "label": "bifurcation point of p36",
+   "target": "p3_02",
+   "t_lo": 0.8219650840302015,
+   "t_hi": 0.8219687243058346,
+   "dist": 1.9879100863069495e-08,
+   "rho": 3.1651289335412983e-10,
+   "r_unique": 6.315583271058698e-07,
+   "ok": true
+  },
+  {
+   "label": "p36_00 -> p36_01",
+   "target": "p36_01",
+   "t_lo": -1.0,
+   "t_hi": -1.0,
+   "dist": 1.245892718481905e-12,
+   "rho": 3.1651289335412983e-10,
+   "r_unique": 2.4922614432714252e-08,
+   "ok": true
+  },
+  {
+   "label": "p36_01 -> p36_02",
+   "target": "p36_02",
+   "t_lo": -1.0,
+   "t_hi": -1.0,
+   "dist": 1.34335498259371e-12,
+   "rho": 3.500733288018887e-10,
+   "r_unique": 4.953969269063741e-08,
+   "ok": true
+  },
+  {
+   "label": "p36_02 -> p36_03",
+   "target": "p36_03",
+   "t_lo": -1.0,
+   "t_hi": -1.0,
+   "dist": 6.377178758549675e-13,
+   "rho": 4.1522874280610677e-10,
+   "r_unique": 9.749349446825632e-08,
+   "ok": true
+  },
+  {
+   "label": "p36_03 -> p36_04",
+   "target": "p36_04",
+   "t_lo": -1.0,
+   "t_hi": -1.0,
+   "dist": 9.008920806944527e-13,
+   "rho": 5.18812946595953e-10,
+   "r_unique": 1.941686254809673e-07,
+   "ok": true
+  },
+  {
+   "label": "bifurcation point of p6b",
+   "target": "p36_04",
+   "t_lo": 0.7912052636328012,
+   "t_hi": 0.7912087151413274,
+   "dist": 2.6464412328883468e-08,
+   "rho": 5.689144195277374e-10,
+   "r_unique": 1.941686254809673e-07,
+   "ok": true
+  },
+  {
+   "label": "p6b_00 -> p6b_01",
+   "target": "p6b_01",
+   "t_lo": -1.0,
+   "t_hi": -1.0,
+   "dist": 5.7914304562336835e-12,
+   "rho": 5.689144195277374e-10,
+   "r_unique": 8.577994369965281e-08,
+   "ok": true
+  },
+  {
+   "label": "p6b_01 -> p6b_02",
+   "target": "p6b_02",
+   "t_lo": -1.0,
+   "t_hi": -1.0,
+   "dist": 3.485858462110976e-11,
+   "rho": 6.865256841186763e-10,
+   "r_unique": 1.0580324360036072e-07,
+   "ok": true
+  },
+  {
+   "label": "p6b_02 -> p6b_03",
+   "target": "p6b_03",
+   "t_lo": -1.0,
+   "t_hi": -1.0,
+   "dist": 4.036573729417041e-11,
+   "rho": 1.0907806564526695e-09,
+   "r_unique": 1.41610839662652e-07,
+   "ok": true
+  },
+  {
+   "label": "data/proof/p6a_i6",
+   "target": "p6b_03",
+   "t_lo": 0.9215309533423168,
+   "t_hi": 0.9215310429230901,
+   "dist": 6.13360661482119e-09,
+   "rho": 1.984045095856576e-11,
+   "r_unique": 1.41610839662652e-07,
+   "ok": true
+  }
+ ],
+ "ok": true,
+ "log": [
+  "stokes: stokes_00 (desing [0, -0.01] r <= 9.35e-14, r_u >= 9.00e-03), stokes_01 (orig [0.0201098, 0.05] r <= 2.16e-13, r_u >= 7.87e-03), stokes_02 (orig [0.05, 0.08] r <= 3.86e-12, r_u >= 3.50e-03), stokes_03 (orig [0.08, 0.105] r <= 4.14e-11, r_u >= 1.33e-03), stokes_04 (orig [0.105, 0.122] r <= 1.48e-10, r_u >= 4.65e-04), stokes_05 (orig [0.122, 0.13] r <= 6.96e-12, r_u >= 2.12e-04), stokes_06 (orig [0.13, 0.1355] r <= 5.33e-10, r_u >= 9.50e-05)",
+  "p3: p3_00 (desing [0, 1] r <= 1.63e-10, r_u >= 2.01e-07), p3_01 (orig [1e-05, 3.5e-05] r <= 2.17e-10, r_u >= 1.67e-07), p3_02 (orig [3.5e-05, 6.5e-05] r <= 2.78e-10, r_u >= 6.32e-07)",
+  "p36: p36_00 (desing [0, 1] r <= 3.17e-10, r_u >= 2.88e-08), p36_01 (orig [1e-05, 2e-05] r <= 3.50e-10, r_u >= 2.49e-08), p36_02 (orig [2e-05, 4e-05] r <= 4.15e-10, r_u >= 4.95e-08), p36_03 (orig [4e-05, 8e-05] r <= 5.19e-10, r_u >= 9.75e-08), p36_04 (orig [8e-05, 0.000115] r <= 5.25e-10, r_u >= 1.94e-07)",
+  "p6b: p6b_00 (desing [0, 1] r <= 5.69e-10, r_u >= 9.42e-08), p6b_01 (orig [1e-05, 2e-05] r <= 6.87e-10, r_u >= 8.58e-08), p6b_02 (orig [2e-05, 4e-05] r <= 1.09e-09, r_u >= 1.06e-07), p6b_03 (orig [4e-05, 8.6e-05] r <= 2.90e-09, r_u >= 1.42e-07)",
+  "stokes_00 -> stokes_01: t* in [-0.999999800002, -0.999999799998] of stokes_01: ||zbar - xbar|| <= 3.546e-13, rho = 9.347e-14, r_u = 7.874e-03  OK",
+  "stokes_01 -> stokes_02: t* in [-1.000000000000, -1.000000000000] of stokes_02: ||zbar - xbar|| <= 2.394e-12, rho = 2.160e-13, r_u = 3.496e-03  OK",
+  "stokes_02 -> stokes_03: t* in [-1.000000000000, -1.000000000000] of stokes_03: ||zbar - xbar|| <= 2.350e-11, rho = 3.856e-12, r_u = 1.331e-03  OK",
+  "stokes_03 -> stokes_04: t* in [-1.000000000000, -1.000000000000] of stokes_04: ||zbar - xbar|| <= 1.009e-10, rho = 4.141e-11, r_u = 4.654e-04  OK",
+  "stokes_04 -> stokes_05: t* in [-1.000000000000, -1.000000000000] of stokes_05: ||zbar - xbar|| <= 1.306e-10, rho = 1.479e-10, r_u = 2.125e-04  OK",
+  "stokes_05 -> stokes_06: t* in [-1.000000000000, -1.000000000000] of stokes_06: ||zbar - xbar|| <= 1.098e-11, rho = 6.960e-12, r_u = 9.502e-05  OK",
+  "bifurcation point of p3: t* in [0.780274281993, 0.780274321620] of stokes_06: ||zbar - xbar|| <= 5.132e-09, rho = 1.635e-10, r_u = 9.502e-05  OK",
+  "p3_00 -> p3_01: t* in [-1.000000000000, -1.000000000000] of p3_01: ||zbar - xbar|| <= 3.321e-13, rho = 1.635e-10, r_u = 1.673e-07  OK",
+  "p3_01 -> p3_02: t* in [-1.000000000000, -1.000000000000] of p3_02: ||zbar - xbar|| <= 3.915e-13, rho = 2.170e-10, r_u = 6.316e-07  OK",
+  "bifurcation point of p36: t* in [0.821965084030, 0.821968724306] of p3_02: ||zbar - xbar|| <= 1.988e-08, rho = 3.165e-10, r_u = 6.316e-07  OK",
+  "p36_00 -> p36_01: t* in [-1.000000000000, -1.000000000000] of p36_01: ||zbar - xbar|| <= 1.246e-12, rho = 3.165e-10, r_u = 2.492e-08  OK",
+  "p36_01 -> p36_02: t* in [-1.000000000000, -1.000000000000] of p36_02: ||zbar - xbar|| <= 1.343e-12, rho = 3.501e-10, r_u = 4.954e-08  OK",
+  "p36_02 -> p36_03: t* in [-1.000000000000, -1.000000000000] of p36_03: ||zbar - xbar|| <= 6.377e-13, rho = 4.152e-10, r_u = 9.749e-08  OK",
+  "p36_03 -> p36_04: t* in [-1.000000000000, -1.000000000000] of p36_04: ||zbar - xbar|| <= 9.009e-13, rho = 5.188e-10, r_u = 1.942e-07  OK",
+  "bifurcation point of p6b: t* in [0.791205263633, 0.791208715141] of p36_04: ||zbar - xbar|| <= 2.646e-08, rho = 5.689e-10, r_u = 1.942e-07  OK",
+  "p6b_00 -> p6b_01: t* in [-1.000000000000, -1.000000000000] of p6b_01: ||zbar - xbar|| <= 5.791e-12, rho = 5.689e-10, r_u = 8.578e-08  OK",
+  "p6b_01 -> p6b_02: t* in [-1.000000000000, -1.000000000000] of p6b_02: ||zbar - xbar|| <= 3.486e-11, rho = 6.865e-10, r_u = 1.058e-07  OK",
+  "p6b_02 -> p6b_03: t* in [-1.000000000000, -1.000000000000] of p6b_03: ||zbar - xbar|| <= 4.037e-11, rho = 1.091e-09, r_u = 1.416e-07  OK",
+  "data/proof/p6a_i6: t* in [0.921530953342, 0.921531042923] of p6b_03: ||zbar - xbar|| <= 6.134e-09, rho = 1.984e-11, r_u = 1.416e-07  OK",
+  "all junctions: OK"
+ ],
+ "code_sha256": {
+  "__init__.py": "167cc69ca975b411238ab3ac6e57c3f112f37d2e54740e615cb22425ec9e8975",
+  "cheb.py": "28e3b06efee9ce479f71882a30bbe361ad662421aef93e6dd308f237b89e5d5e",
+  "desing.py": "f3d95aece0283ed0d13c2281ed3dfb20c7ea7ad4a8061343f30b307d00c69a86",
+  "kernel.c": "8dc2369075c0ea7fe71426771191d1251528bd3cc9cb10e9dfdba33ec7244a68",
+  "kernel.py": "2c55f177ff41d484c39bfa513467db2aa7981521c23b3beded6062f8a5711b95",
+  "mr.py": "e856310f68d583d06638b791850c195d691bb139add20a9b8191795d48a5803f",
+  "nk.py": "af404db7bf1bf9847792c2da8b72e636c1c535c76edbfb4d1fe3d6a2c1f9c5e0",
+  "numerics.py": "a2cb339468a262d971579b7583c3f27694d659c5eaf7d16f26b88f460d5d1475",
+  "opblocks.py": "81fde8ed362f4babb2b8ffbb833bba8547f89b9639f3a2e072496bb6c90f9965",
+  "segment.py": "861f34d62f68d97c22442c4b55efe16f587319f375b5ab6e1d19be06e785ea4d",
+  "trig.py": "663dabccff4dedc2d90abcfa4a6deacf6f8106d0be2384326cad1f3994bd3345",
+  "verify_chain.py": "a7e01415b249fcf1fef226dcddb8d47441468b8f8cb9b439f4677ec754462996",
+  "verify_point.py": "3722f343ba530e465c91cb6105090a16ac3d5d4f5525961cd480500cfce8e077",
+  "verify_seg.py": "b784ec4e159ada0a7f048c825c6b3d721f0c967b1057aee1a72845629e9b795b"
+ },
+ "inputs": {
+  "stokes_00": "23ea832bb304cbdfc61256a4fbff0e8841d415d7f2aeb41082a74fb1976b8de6",
+  "stokes_01": "831aaeb0882cb6365e5658822ed989f5d7ed50f6c1e6844d865ca38a69d62a51",
+  "stokes_02": "90090801a39603717158c158a0eb83310ee40fe61c6aabc1f916e4d8fa0d5302",
+  "stokes_03": "aaf3810cc2ef632092aba269cc76afab5e9719322af32708457272b3760cb6b6",
+  "stokes_04": "8f7f5ede1677bb3e30b81fb99ae18c39ed398ce010f4d462816a0d3f25caa423",
+  "stokes_05": "4c106d7e0be0cde5bc1d31600081820f3d125ae4524adb62c842445ee7008339",
+  "stokes_06": "39fc35511c54a32741da4f9aa244bc4bca6f7e38f80fa905545bd8b1c49c2102",
+  "p3_00": "88905ba4a63979a664243a38243cefdb4b866f46765e52a07c5438b899ea79b7",
+  "p3_01": "1a2219783c0b7d91172db6a53b685439bb8cb6d891827ce730d5fcd079c29133",
+  "p3_02": "f964cc1c741bd840470f2ef369740d98b085ac4088df2d4590c221dcbf7cc0d9",
+  "p36_00": "d3bdd143a1553a4625dff54b9c52a1090b4e95de8cf354d9d853cb348c4fa4c5",
+  "p36_01": "e1b9cb62f054636ba23015702def8f896dc7215425e54484d8411938fd3efbff",
+  "p36_02": "ee45493310b938bd881c2ef3461a8e1896e3d82e44d46c6d14cfd562d613ce79",
+  "p36_03": "152c8caf7a09c3059269e446cb966267703d3ca36acf07711febcdb5c8d0b14b",
+  "p36_04": "d363f4d8e1694d7e647000182c5043098629242b0ef39884ef4c00fd81baf74b",
+  "p6b_00": "cbdbfca4bc04aace19c69ed6d746b37394130be92bec5354ac136071e4b8c53b",
+  "p6b_01": "aecd006bd51d586dbbfcfca3ef45091843ecdb44e91c884ae24f9ccc2e643de9",
+  "p6b_02": "cf21718c0a82e3034881f77c67d41d775e5bc437360c192da95890828ecfa990",
+  "p6b_03": "980825a4de961cc1dd0ca50de4c7070f275a36177d9b5760f45a8a281ae37f50"
+ },
+ "results": {
+  "data/seg/stokes_00.json": "9520182c17493a7411ef77bd4415e53e7e857728e67e3df62eca543d6d396f09",
+  "data/seg/stokes_01.json": "cc87d68c1a5b9a62ee5101e4a8b51e0fe352caa22261abd5d048342a63a57495",
+  "data/seg/stokes_02.json": "e8820a3f25b7f04a42fb2d9412632e7decf7ca7a6872f0631a1d6953e6163eca",
+  "data/seg/stokes_03.json": "9267779d722d98677a682da81052292c1b9bf93b411013712673881984273c00",
+  "data/seg/stokes_04.json": "475b7bb7d04bd5a1598b8b008c91036bba54bd415e77b2928978b598388c9545",
+  "data/seg/stokes_05.json": "f8996701421171c3b7bc3be935a64f674f15469f6e54ebc1adf717a5a4e743c4",
+  "data/seg/stokes_06.json": "354f574054013a3bd2b776c2d0f8c8e120b65594e5e0cde01863116008de9e75",
+  "data/seg/p3_00.json": "8b1e507f26fdedec1197bfab17399fc855930bf132c0252d3e7c76b781f16bf1",
+  "data/seg/p3_01.json": "f63b7b68f18bef729ec75bae939b50bad3cfe216a237701e1f36c97512f72ec7",
+  "data/seg/p3_02.json": "5db368c979e573ff26457aba4ddc275edcc01f1f7aa40ef5113ca2868b299bac",
+  "data/seg/p36_00.json": "ade1313b869e20a2a7e5d53d284e78216503d16adbfd39730b1e6ff80e564727",
+  "data/seg/p36_01.json": "6361d056c0529c1ad2ce8fef30b0f760b4bf99f40fe820af8efa8a547317c47f",
+  "data/seg/p36_02.json": "6d53bb12b5c83d5999606b22e8b0c3187cd57380aacf0d1ccead02b947be64fc",
+  "data/seg/p36_03.json": "f6ceae330d9f838c9e3e67ea7ff43546b66143f6e9bd466822eb185297203735",
+  "data/seg/p36_04.json": "6d7c770d4bb7188943b167c39e47759bb1d2b6e3cc40cf497f0dfc079b3824d8",
+  "data/seg/p6b_00.json": "707e6d92aa5c0acff5da2e13f72dcad9f5aa93ea7ca7d87b5bf9d7c0e11de3c2",
+  "data/seg/p6b_01.json": "5cb3ee27d692eb3c0ddd17651646bcd706f18b840e7df66d48eb6a20d274368f",
+  "data/seg/p6b_02.json": "ceb211d1121e5449580e50071432f921815cac216dcc4fbbe53b36af72306118",
+  "data/seg/p6b_03.json": "efdb676099a75ac0b2b327b461a7276d3cf1638920006026a8661e234f1d298c",
+  "data/proof/p6a_i6.npz": "6ae8dbd5674077db4ccae07ee8e132951960e8d02d7dab7b1e0c7176652de8be",
+  "data/proof/p6a_i6.json": "ae5b490daaaec51452b20dd5387526d28d4bf93dd2c199cd573296af84460a72"
+ }
+}

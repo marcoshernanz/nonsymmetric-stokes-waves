@@ -1,0 +1,31 @@
+[    0.1s] N = 1000 Mg = 1500 M = 3000 n = 2002 prec = 128
+[    0.1s] ||gq-1||_Y <= 3.549065610042727e-06  ||g(1+|D|w)||_Y <= 160.39863383036854  ||g w'||_Y <= 60.186472681252866  ||g||_Y <= 51.388133460419006  rho_{N+1} <= 2.183217080437669e-05
+[    0.1s] eps <= 0.22036941162917492
+[    0.1s] loaded B_N1000_Mg1500.npy
+[    0.2s] B -> arb_mat, row 0
+[    0.8s] B -> arb_mat, row 1000
+[    1.5s] B -> arb_mat, row 2000
+[    2.8s] ||B|| <= 232484.77953421476
+[    8.4s] W11 columns j in [0,100): omega_chunk <= 7.087e-08, n21_chunk <= 0.0797
+[   14.3s] W11 columns j in [100,200): omega_chunk <= 2.509e-10, n21_chunk <= 0.0010
+[   20.2s] W11 columns j in [200,300): omega_chunk <= 1.113e-10, n21_chunk <= 0.0014
+[   25.9s] W11 columns j in [300,400): omega_chunk <= 3.134e-11, n21_chunk <= 0.0024
+[   31.3s] W11 columns j in [400,500): omega_chunk <= 8.988e-11, n21_chunk <= 0.0043
+[   37.8s] W11 columns j in [500,600): omega_chunk <= 1.074e-10, n21_chunk <= 0.0080
+[   45.1s] W11 columns j in [600,700): omega_chunk <= 1.066e-10, n21_chunk <= 0.0148
+[   51.6s] W11 columns j in [700,800): omega_chunk <= 6.647e-11, n21_chunk <= 0.0281
+[   57.4s] W11 columns j in [800,900): omega_chunk <= 1.096e-10, n21_chunk <= 0.0542
+[   62.9s] W11 columns j in [900,1000): omega_chunk <= 2.783e-10, n21_chunk <= 0.1065
+[   63.2s] W11 columns j in [1000,1001): omega_chunk <= 1.375e-10, n21_chunk <= 0.1062
+[   63.2s] omega = ||I - B W11|| <= 7.08720013748437e-08   n21 = ||W21|| <= 0.10647677968912579
+[   67.5s] W12 columns j in [1001,1101): ||B W12 chunk|| <= 8.9483e-02
+[   87.7s] W12 columns j in [1501,1601): ||B W12 chunk|| <= 3.0297e-02
+[  111.1s] W12 columns j in [2001,2101): ||B W12 chunk|| <= 3.6389e-05
+[  134.1s] W12 columns j in [2501,2601): ||B W12 chunk|| <= 1.6411e-06
+[  156.0s] W12 columns j in [3001,3101): ||B W12 chunk|| <= 8.6712e-09
+[  175.5s] W12 columns j in [3501,3601): ||B W12 chunk|| <= 7.2580e-11
+[  193.4s] W12 columns j in [4001,4101): ||B W12 chunk|| <= 6.1573e-13
+[  209.7s] W12 columns j in [4501,4601): ||B W12 chunk|| <= 3.7578e-15
+[  226.8s] W12 columns j in [5001,5101): ||B W12 chunk|| <= 1.8211e-17
+[  241.2s] e12B = ||B W12|| <= 0.08948304061289307
+[  241.2s] written linear_N1000_Mg1500.json

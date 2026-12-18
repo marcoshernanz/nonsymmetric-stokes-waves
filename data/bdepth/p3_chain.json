@@ -1,0 +1,125 @@
+{
+ "ok": true,
+ "stage": "p3",
+ "junctions": [
+  {
+   "kind": "deep water",
+   "source": "data/bdepth/p3_d0.npz",
+   "target": "data/seg/p3_00.npz",
+   "t": [
+    -1.0,
+    -1.0
+   ],
+   "dist": 4.94161564624781e-14,
+   "r_source": 1.6531588331075458e-10,
+   "r_unique": 2.0123942528224125e-07,
+   "ok": true
+  },
+  {
+   "kind": "next",
+   "source": "data/bdepth/p3_d0.npz",
+   "target": "data/bdepth/p3_d1.npz",
+   "t": [
+    1.0,
+    1.0
+   ],
+   "dist": 9.859642550888006e-14,
+   "r_source": 1.6531588331075458e-10,
+   "r_unique": 1.965517151659115e-07,
+   "ok": true
+  },
+  {
+   "kind": "next",
+   "source": "data/bdepth/p3_d1.npz",
+   "target": "data/bdepth/p3_d2.npz",
+   "t": [
+    1.0,
+    1.0
+   ],
+   "dist": 6.56586302244538e-14,
+   "r_source": 1.7271136557371207e-10,
+   "r_unique": 1.6263012601775262e-07,
+   "ok": true
+  },
+  {
+   "kind": "fixed depth",
+   "source": "data/bdepth/p3_d1.npz",
+   "target": "data/hseg/p3_00.npz",
+   "t": [
+    -1.0,
+    -0.9999999999999999
+   ],
+   "dist": 7.892890867886751e-14,
+   "r_source": 1.7271136557371207e-10,
+   "r_unique": 1.9404631924788407e-07,
+   "ok": true
+  }
+ ],
+ "points": [
+  {
+   "depth": 1.0,
+   "segment": "data/bdepth/p3_d2.npz",
+   "t": [
+    0.9999999999999997,
+    0.9999999999999998
+   ],
+   "lam": [
+    0.19590430318487254,
+    0.1959043036787239
+   ],
+   "sqrt_lam": [
+    0.4426107806920983,
+    0.4426107812499913
+   ],
+   "c": [
+    0.4426105403237135,
+    0.4426105417920232
+   ],
+   "mean_depth": [
+    1.010525600892296,
+    1.0105256013861474
+   ]
+  }
+ ],
+ "inputs": {
+  "data/bdepth/p3_d0.npz": "427a16b1603ebfa7e8b5360ffd8283d714dc05e349c779cf1496d022509ded8c",
+  "data/bdepth/p3_d1.npz": "227cf61165dd7da73af4051204b84d2b84724916214ce68a4e059a7b5889eef2",
+  "data/bdepth/p3_d2.npz": "6fccfd0b63c709d51b3a80ca6c04521414514ea4fd0d7eb25648fcb725aef9f4",
+  "data/bdepth/p3_d0.json": "aa1401e04d8786a69543c602c18a9ce442c550dd87758902f1da06591270cf7b",
+  "data/bdepth/p3_d1.json": "eb49930a425df129b19a4f9786f9386f7bb141ed4f8f5e051d2db3efdd7e4e4f",
+  "data/bdepth/p3_d2.json": "d3896a7e4fe8601a7ff661d6df9eb72f1f916d8c67df94875d5e4b31ab97a1f5",
+  "data/seg/p3_00.npz": "88905ba4a63979a664243a38243cefdb4b866f46765e52a07c5438b899ea79b7",
+  "data/seg/p3_00.json": "8b1e507f26fdedec1197bfab17399fc855930bf132c0252d3e7c76b781f16bf1",
+  "data/hseg/p3_00.npz": "76cf17e879b77a6e7f3ab3b6a5de59df732db0537935ded55da11395bfa13af4",
+  "data/hseg/p3_00.json": "89bf1004b61e82181b9b97bc6426fb1d0ffcb9a7433a91e66d500f6425e17509"
+ },
+ "code_sha256": {
+  "__init__.py": "167cc69ca975b411238ab3ac6e57c3f112f37d2e54740e615cb22425ec9e8975",
+  "cheb.py": "28e3b06efee9ce479f71882a30bbe361ad662421aef93e6dd308f237b89e5d5e",
+  "depth.py": "6f45ea2a352ec801b1a43b9c857ff6530a05b440ce29aa31f97870c2b5383e7f",
+  "desing.py": "f3d95aece0283ed0d13c2281ed3dfb20c7ea7ad4a8061343f30b307d00c69a86",
+  "kernel.c": "8dc2369075c0ea7fe71426771191d1251528bd3cc9cb10e9dfdba33ec7244a68",
+  "kernel.py": "2c55f177ff41d484c39bfa513467db2aa7981521c23b3beded6062f8a5711b95",
+  "mr.py": "e856310f68d583d06638b791850c195d691bb139add20a9b8191795d48a5803f",
+  "nk.py": "af404db7bf1bf9847792c2da8b72e636c1c535c76edbfb4d1fe3d6a2c1f9c5e0",
+  "numerics.py": "a2cb339468a262d971579b7583c3f27694d659c5eaf7d16f26b88f460d5d1475",
+  "opblocks.py": "81fde8ed362f4babb2b8ffbb833bba8547f89b9639f3a2e072496bb6c90f9965",
+  "segment.py": "861f34d62f68d97c22442c4b55efe16f587319f375b5ab6e1d19be06e785ea4d",
+  "trig.py": "663dabccff4dedc2d90abcfa4a6deacf6f8106d0be2384326cad1f3994bd3345",
+  "verify_bchain.py": "84354948ed81a4e2eb2d2a98c0fe2e89564291ea41782de48c50ca46031ffb47",
+  "verify_chain.py": "a7e01415b249fcf1fef226dcddb8d47441468b8f8cb9b439f4677ec754462996",
+  "verify_dseg.py": "2e219e97f185b6a8bffbf9c24a30b473c970cb7d492527eacd25f234ccaf5687",
+  "verify_point.py": "3722f343ba530e465c91cb6105090a16ac3d5d4f5525961cd480500cfce8e077",
+  "verify_seg.py": "b784ec4e159ada0a7f048c825c6b3d721f0c967b1057aee1a72845629e9b795b"
+ },
+ "log": [
+  "data/bdepth/p3_d0.npz: mu in [0.0, 0.01831563888873418], r <= 1.653e-10, r_+ >= 2.094e-07",
+  "data/bdepth/p3_d1.npz: mu in [0.01831563888873418, 0.049787068367863944], r <= 1.727e-10, r_+ >= 1.966e-07",
+  "data/bdepth/p3_d2.npz: mu in [0.049787068367863944, 0.1353352832366127], r <= 2.469e-10, r_+ >= 1.626e-07",
+  "deep water: data/bdepth/p3_d0.npz at t in [-1, -1] -> data/seg/p3_00.npz: distance 4.942e-14 + r 1.653e-10 < r_+ 2.012e-07: True",
+  "next: data/bdepth/p3_d0.npz at t in [1, 1] -> data/bdepth/p3_d1.npz: distance 9.860e-14 + r 1.653e-10 < r_+ 1.966e-07: True",
+  "next: data/bdepth/p3_d1.npz at t in [1, 1] -> data/bdepth/p3_d2.npz: distance 6.566e-14 + r 1.727e-10 < r_+ 1.626e-07: True",
+  "fixed depth: data/bdepth/p3_d1.npz at t in [-1, -0.99999999999999989] -> data/hseg/p3_00.npz: distance 7.893e-14 + r 1.727e-10 < r_+ 1.940e-07: True",
+  "at h = 1: lam^(1/2) in [0.4426107806921, 0.4426107812500], c in [0.4426105403237, 0.4426105417920], mean depth in [1.0105256009, 1.0105256014]"
+ ]
+}

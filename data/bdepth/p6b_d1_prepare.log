@@ -1,0 +1,31 @@
+python -m nsw.verify_bdepth prepare p6b 0.01831563888873418 0.049787068367863944 2400 1200 8 3 6 8 data/bdepth/p6b_d1.npz
+h = 12: residual 7.5e-17, lam 0.195831854119975
+h = 10: residual 7.2e-17, lam 0.195831854120359
+h = 8: residual 7.0e-17, lam 0.195831854141320
+h = 7: residual 7.0e-17, lam 0.195831854277745
+h = 6: residual 1.3e-16, lam 0.195831855285852
+h = 5: residual 9.1e-17, lam 0.195831862737897
+h = 4.5: residual 1.1e-16, lam 0.195831877562930
+h = 4: residual 7.9e-17, lam 0.195831917970203
+h = 3.5: residual 5.7e-17, lam 0.195832028612126
+h = 3: residual 1.4e-16, lam 0.195832335320004
+h = 2.75: residual 6.3e-17, lam 0.195832659166801
+h = 2.5: residual 7.0e-17, lam 0.195833213322270
+h = 2.25: residual 7.7e-17, lam 0.195834182506375
+t = -0.9848 mu = 1.855470e-02: residual 9.3e-17, lam 0.195835995664252
+t = -0.8660 mu = 2.042382e-02: residual 1.3e-16, lam 0.195836483564273
+t = -0.6428 mu = 2.393663e-02: residual 1.1e-16, lam 0.195837436770720
+t = -0.3420 mu = 2.866942e-02: residual 8.5e-17, lam 0.195838797113220
+t = +0.0000 mu = 3.405135e-02: residual 9.4e-17, lam 0.195840452701126
+t = +0.3420 mu = 3.943329e-02: residual 8.0e-17, lam 0.195842227201415
+t = +0.6428 mu = 4.416608e-02: residual 9.8e-17, lam 0.195843888815275
+t = +0.8660 mu = 4.767888e-02: residual 1.1e-16, lam 0.195845184917017
+t = +0.9848 mu = 4.954801e-02: residual 1.5e-16, lam 0.195845896798092
+  test t = -1.000: ||zbar(t) - z|| = 1.02e-12
+  test t = -0.667: ||zbar(t) - z|| = 9.10e-13
+  test t = -0.333: ||zbar(t) - z|| = 5.83e-13
+  test t = +0.000: ||zbar(t) - z|| = 3.49e-13
+  test t = +0.333: ||zbar(t) - z|| = 1.41e-12
+  test t = +0.667: ||zbar(t) - z|| = 5.93e-13
+  test t = +1.000: ||zbar(t) - z|| = 3.66e-13
+prepared data/bdepth/p6b_d1.npz: p6b mu in [0.01831563888873418, 0.049787068367863944] N=2400 Mg=1200 dx=8 dg=3 dB=6 D=8; interpolation error 1.41e-12 [128s]

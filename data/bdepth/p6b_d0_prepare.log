@@ -1,0 +1,18 @@
+python -m nsw.verify_bdepth prepare p6b 0.0 0.01831563888873418 2400 1200 8 3 6 8 data/bdepth/p6b_d0.npz
+t = -0.9848 mu = 1.391279e-04: residual 6.7e-17, lam 0.195831880552597
+t = -0.8660 mu = 1.226915e-03: residual 1.1e-16, lam 0.195832089578875
+t = -0.6428 mu = 3.271287e-03: residual 6.7e-17, lam 0.195832493779416
+t = -0.3420 mu = 6.025661e-03: residual 7.9e-17, lam 0.195833061955024
+t = +0.0000 mu = 9.157819e-03: residual 9.9e-17, lam 0.195833741279166
+t = +0.3420 mu = 1.228998e-02: residual 1.5e-16, lam 0.195834456349856
+t = +0.6428 mu = 1.504435e-02: residual 8.7e-17, lam 0.195835115066286
+t = +0.8660 mu = 1.708872e-02: residual 7.8e-17, lam 0.195835622273684
+t = +0.9848 mu = 1.817651e-02: residual 1.2e-16, lam 0.195835898560198
+  test t = -1.000: ||zbar(t) - z|| = 6.98e-13
+  test t = -0.667: ||zbar(t) - z|| = 1.41e-12
+  test t = -0.333: ||zbar(t) - z|| = 3.11e-13
+  test t = +0.000: ||zbar(t) - z|| = 6.88e-13
+  test t = +0.333: ||zbar(t) - z|| = 8.11e-13
+  test t = +0.667: ||zbar(t) - z|| = 5.51e-13
+  test t = +1.000: ||zbar(t) - z|| = 7.11e-13
+prepared data/bdepth/p6b_d0.npz: p6b mu in [0.0, 0.01831563888873418] N=2400 Mg=1200 dx=8 dg=3 dB=6 D=8; interpolation error 1.41e-12 [37s]

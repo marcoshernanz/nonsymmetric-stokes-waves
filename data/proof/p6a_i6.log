@@ -1,0 +1,10 @@
+[     0s] input data/proof/p6a_i6.npz sha256 6ae8dbd5674077db  M=3000 Mg=1500 N=3000 K=7500 lam=0.19582586464193408
+[     0s] ||F(wbar)||_Y <= 3.412e-13  ||v_T|| <= 1.089e-11  eps_g <= 3.549e-06  ||P2|| <= 160.40  ||P3|| <= 60.19  eps <= 0.0735  ||g|| <= 51.39
+[    34s] T11 assembled
+[    56s] ||B|| <= 2.3267e+05  z = ||I - B T11|| <= 6.128e-06
+[   131s] ||T21|| <= 3.540e-02  ||T21 B|| <= 0.0358  ||T21 B v_F|| <= 5.964e-14
+[   184s] ||B T12|| <= 0.0159
+[   184s] kappa <= 2.3268e+05  eta <= 1.9831e-11  gamma <= 205.55  h <= 0.0009  r <= 1.9840e-11
+[   184s] a_6 = -4.9490e-02 (beta = 0: True); min over the 12 centers of the asymmetry margin 3.808e-05 (non-symmetric: True)
+[   184s] |c_1(wbar)| >= 2.3328e-05 (minimal period 2 pi: True)
+[   186s] min(lam - 2 wbar) >= 2.1972e-02, min(1 + |D| wbar) >= 8.1236e-01  (regular: True, x' > 0: True)

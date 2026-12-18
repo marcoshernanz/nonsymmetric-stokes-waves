@@ -1,0 +1,6 @@
+python experiments/subharmonic_points.py 2400
+N = 2400: P3 at c = 0.4425555445
+sextupling, cos k = 1, 5 mod 6: c = 0.4424201283, c - c(P3) = -1.3542e-04, H/L = 0.128541
+tripling, cos k = 2, 4 mod 6: c = 0.4425555445, c - c(P3) = +0.0000e+00, H/L = 0.128816
+doubling, sin k = 3 mod 6: c = 0.4425983541, c - c(P3) = +4.2810e-05, H/L = 0.128903
+doubling, cos k = 3 mod 6: no zero, the eigenvalue goes from +9.36e-03 to +7.60e-03

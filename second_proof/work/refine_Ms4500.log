@@ -1,0 +1,23 @@
+it  0  |update| = 1.861e-11   |residual beyond Ms| = 3.053e-17   beta = -6.728e-25   (0s)
+it  1  |update| = 6.250e-13   |residual beyond Ms| = 4.053e-17   beta = -4.845e-26   (0s)
+it  2  |update| = 2.693e-14   |residual beyond Ms| = 4.203e-17   beta = -2.727e-27   (1s)
+it  3  |update| = 1.153e-15   |residual beyond Ms| = 4.219e-17   beta = -1.650e-28   (1s)
+it  4  |update| = 4.919e-17   |residual beyond Ms| = 4.220e-17   beta = -1.015e-29   (1s)
+it  5  |update| = 2.098e-18   |residual beyond Ms| = 4.221e-17   beta = -6.344e-31   (1s)
+it  6  |update| = 8.996e-20   |residual beyond Ms| = 4.221e-17   beta = -4.002e-32   (1s)
+it  7  |update| = 3.902e-21   |residual beyond Ms| = 4.221e-17   beta = -2.541e-33   (2s)
+it  8  |update| = 1.728e-22   |residual beyond Ms| = 4.221e-17   beta = -1.622e-34   (2s)
+it  9  |update| = 7.897e-24   |residual beyond Ms| = 4.221e-17   beta = -1.038e-35   (2s)
+it 10  |update| = 3.770e-25   |residual beyond Ms| = 4.221e-17   beta = -6.664e-37   (2s)
+it 11  |update| = 1.896e-26   |residual beyond Ms| = 4.221e-17   beta = -4.286e-38   (3s)
+it 12  |update| = 1.009e-27   |residual beyond Ms| = 4.221e-17   beta = -2.771e-39   (3s)
+it 13  |update| = 5.680e-29   |residual beyond Ms| = 4.221e-17   beta = -1.905e-40   (3s)
+it 14  |update| = 3.349e-30   |residual beyond Ms| = 4.221e-17   beta = -2.421e-41   (3s)
+it 15  |update| = 2.044e-31   |residual beyond Ms| = 4.221e-17   beta = -1.349e-41   (3s)
+it 16  |update| = 1.278e-32   |residual beyond Ms| = 4.221e-17   beta = -1.280e-41   (4s)
+it 17  |update| = 8.123e-34   |residual beyond Ms| = 4.221e-17   beta = -1.275e-41   (4s)
+it 18  |update| = 5.214e-35   |residual beyond Ms| = 4.221e-17   beta = -1.275e-41   (4s)
+b_6 of the iterate: 1.201e-58 (set to zero), beta: -1.275e-41 (set to zero)
+||d||_X ~ 1.926316e-11 ; part on modes <= 3000: 7.883741e-12 ; part on modes > 3000: 1.137942e-11
+written d_refined_Ms4500.txt
+nice -n 19 $PY refine.py 1500 2000 4500  4.31s user 0.07s system 98% cpu 4.421 total

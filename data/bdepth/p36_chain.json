@@ -1,0 +1,125 @@
+{
+ "ok": true,
+ "stage": "p36",
+ "junctions": [
+  {
+   "kind": "deep water",
+   "source": "data/bdepth/p36_d0.npz",
+   "target": "data/seg/p36_00.npz",
+   "t": [
+    -1.0,
+    -1.0
+   ],
+   "dist": 4.2471198614338007e-13,
+   "r_source": 3.2038510775006186e-10,
+   "r_unique": 2.8797813533526384e-08,
+   "ok": true
+  },
+  {
+   "kind": "next",
+   "source": "data/bdepth/p36_d0.npz",
+   "target": "data/bdepth/p36_d1.npz",
+   "t": [
+    1.0,
+    1.0
+   ],
+   "dist": 2.9932374230275035e-13,
+   "r_source": 3.2038510775006186e-10,
+   "r_unique": 2.8474951663116868e-08,
+   "ok": true
+  },
+  {
+   "kind": "next",
+   "source": "data/bdepth/p36_d1.npz",
+   "target": "data/bdepth/p36_d2.npz",
+   "t": [
+    1.0,
+    1.0
+   ],
+   "dist": 7.771306550850069e-13,
+   "r_source": 3.2085236247764225e-10,
+   "r_unique": 2.3806569924809783e-08,
+   "ok": true
+  },
+  {
+   "kind": "fixed depth",
+   "source": "data/bdepth/p36_d1.npz",
+   "target": "data/hseg/p36_00.npz",
+   "t": [
+    -1.0,
+    -0.9999999999999999
+   ],
+   "dist": 4.256249327429607e-13,
+   "r_source": 3.2085236247764225e-10,
+   "r_unique": 2.8157981806974778e-08,
+   "ok": true
+  }
+ ],
+ "points": [
+  {
+   "depth": 1.0,
+   "segment": "data/bdepth/p36_d2.npz",
+   "t": [
+    0.9999999999999997,
+    0.9999999999999998
+   ],
+   "lam": [
+    0.19589166480640796,
+    0.1958916658697049
+   ],
+   "sqrt_lam": [
+    0.4425965033824825,
+    0.44259650458370436
+   ],
+   "c": [
+    0.4425962625020822,
+    0.44259626566349103
+   ],
+   "mean_depth": [
+    1.0105233381573715,
+    1.0105233392206685
+   ]
+  }
+ ],
+ "inputs": {
+  "data/bdepth/p36_d0.npz": "286a5be28edcccbb197879b597dc0c08d941e2ff04760f856090fbecd0e90cf3",
+  "data/bdepth/p36_d1.npz": "b5485edb6cf22a0275037279b2ae1e83306ed2fe071f4fe0d58daf9f97cea6a4",
+  "data/bdepth/p36_d2.npz": "ba23bc0cea72a3fd99890f393b4fafd45bd37f4b543ba175f781455eb456e8d3",
+  "data/bdepth/p36_d0.json": "209ed5930d3bc11f92c5880a28feb5bf92cd8eeb8aeef03e040632b8fb85c04a",
+  "data/bdepth/p36_d1.json": "71f9fc08f961b4ec28cc3b73fd5151988262e2b988d3469ebe6068e9a919599a",
+  "data/bdepth/p36_d2.json": "9f46ec24d9942f87c051721b8978b7b1cde9570912eb6d4f8911ef47105babc6",
+  "data/seg/p36_00.npz": "d3bdd143a1553a4625dff54b9c52a1090b4e95de8cf354d9d853cb348c4fa4c5",
+  "data/seg/p36_00.json": "ade1313b869e20a2a7e5d53d284e78216503d16adbfd39730b1e6ff80e564727",
+  "data/hseg/p36_00.npz": "315589607e505fe5117222ab91d62af6df33617aa065763428069f64ae37e207",
+  "data/hseg/p36_00.json": "17109586237b7fda0c20bc0aa538d10ef2e56ce6403d51a02347e130af93641e"
+ },
+ "code_sha256": {
+  "__init__.py": "167cc69ca975b411238ab3ac6e57c3f112f37d2e54740e615cb22425ec9e8975",
+  "cheb.py": "28e3b06efee9ce479f71882a30bbe361ad662421aef93e6dd308f237b89e5d5e",
+  "depth.py": "6f45ea2a352ec801b1a43b9c857ff6530a05b440ce29aa31f97870c2b5383e7f",
+  "desing.py": "f3d95aece0283ed0d13c2281ed3dfb20c7ea7ad4a8061343f30b307d00c69a86",
+  "kernel.c": "8dc2369075c0ea7fe71426771191d1251528bd3cc9cb10e9dfdba33ec7244a68",
+  "kernel.py": "2c55f177ff41d484c39bfa513467db2aa7981521c23b3beded6062f8a5711b95",
+  "mr.py": "e856310f68d583d06638b791850c195d691bb139add20a9b8191795d48a5803f",
+  "nk.py": "af404db7bf1bf9847792c2da8b72e636c1c535c76edbfb4d1fe3d6a2c1f9c5e0",
+  "numerics.py": "a2cb339468a262d971579b7583c3f27694d659c5eaf7d16f26b88f460d5d1475",
+  "opblocks.py": "81fde8ed362f4babb2b8ffbb833bba8547f89b9639f3a2e072496bb6c90f9965",
+  "segment.py": "861f34d62f68d97c22442c4b55efe16f587319f375b5ab6e1d19be06e785ea4d",
+  "trig.py": "663dabccff4dedc2d90abcfa4a6deacf6f8106d0be2384326cad1f3994bd3345",
+  "verify_bchain.py": "84354948ed81a4e2eb2d2a98c0fe2e89564291ea41782de48c50ca46031ffb47",
+  "verify_chain.py": "a7e01415b249fcf1fef226dcddb8d47441468b8f8cb9b439f4677ec754462996",
+  "verify_dseg.py": "2e219e97f185b6a8bffbf9c24a30b473c970cb7d492527eacd25f234ccaf5687",
+  "verify_point.py": "3722f343ba530e465c91cb6105090a16ac3d5d4f5525961cd480500cfce8e077",
+  "verify_seg.py": "b784ec4e159ada0a7f048c825c6b3d721f0c967b1057aee1a72845629e9b795b"
+ },
+ "log": [
+  "data/bdepth/p36_d0.npz: mu in [0.0, 0.01831563888873418], r <= 3.204e-10, r_+ >= 2.996e-08",
+  "data/bdepth/p36_d1.npz: mu in [0.01831563888873418, 0.049787068367863944], r <= 3.209e-10, r_+ >= 2.847e-08",
+  "data/bdepth/p36_d2.npz: mu in [0.049787068367863944, 0.1353352832366127], r <= 5.316e-10, r_+ >= 2.381e-08",
+  "deep water: data/bdepth/p36_d0.npz at t in [-1, -1] -> data/seg/p36_00.npz: distance 4.247e-13 + r 3.204e-10 < r_+ 2.880e-08: True",
+  "next: data/bdepth/p36_d0.npz at t in [1, 1] -> data/bdepth/p36_d1.npz: distance 2.993e-13 + r 3.204e-10 < r_+ 2.847e-08: True",
+  "next: data/bdepth/p36_d1.npz at t in [1, 1] -> data/bdepth/p36_d2.npz: distance 7.771e-13 + r 3.209e-10 < r_+ 2.381e-08: True",
+  "fixed depth: data/bdepth/p36_d1.npz at t in [-1, -0.99999999999999989] -> data/hseg/p36_00.npz: distance 4.256e-13 + r 3.209e-10 < r_+ 2.816e-08: True",
+  "at h = 1: lam^(1/2) in [0.4425965033825, 0.4425965045837], c in [0.4425962625021, 0.4425962656635], mean depth in [1.0105233382, 1.0105233392]"
+ ]
+}

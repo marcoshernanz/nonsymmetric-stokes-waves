@@ -1,0 +1,5 @@
+p3: N=2400 Mg=1200 start residual 4.0e-17  c = 0.442555544535
+  segment 0 desing [0, 1] dx=6 dg=3: Newton residual 7.0e-17, interpolation error 6.18e-14, c from 0.4425554542 to 0.4425484136  -> data/seg/p3_00.npz [22s]
+  segment 1 orig [1e-05, 3.5e-05] dx=8 dg=3: Newton residual 1.9e-16, interpolation error 4.81e-13, c from 0.4425481853 to 0.4425302416  -> data/seg/p3_01.npz [35s]
+  segment 2 orig [3.5e-05, 6.5e-05] dx=8 dg=3: Newton residual 1.4e-16, interpolation error 2.40e-13, c from 0.4425299351 to 0.4425080926  -> data/seg/p3_02.npz [46s]
+python -m nsw.segment p3 2400 1200 data/seg   44.84s user 0.57s system 97% cpu 46.398 total

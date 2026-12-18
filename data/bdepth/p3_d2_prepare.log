@@ -1,0 +1,38 @@
+python -m nsw.verify_bdepth prepare p3 0.049787068367863944 0.1353352832366127 2400 1200 10 3 8 10 data/bdepth/p3_d2.npz
+h = 12: residual 4.0e-17, lam 0.195855409998960
+h = 10: residual 4.3e-17, lam 0.195855409998960
+h = 8: residual 4.7e-17, lam 0.195855409998960
+h = 7: residual 3.9e-17, lam 0.195855409998961
+h = 6: residual 5.8e-17, lam 0.195855409999050
+h = 5: residual 4.1e-17, lam 0.195855410003885
+h = 4.5: residual 4.0e-17, lam 0.195855410035355
+h = 4: residual 4.2e-17, lam 0.195855410267889
+h = 3.5: residual 7.1e-17, lam 0.195855411986110
+h = 3: residual 4.0e-17, lam 0.195855424682863
+h = 2.75: residual 2.6e-17, lam 0.195855449917938
+h = 2.5: residual 4.3e-17, lam 0.195855518539463
+h = 2.25: residual 5.0e-17, lam 0.195855705259972
+h = 2: residual 6.0e-17, lam 0.195856214199167
+h = 1.9: residual 3.7e-17, lam 0.195856611566443
+h = 1.8: residual 1.0e-16, lam 0.195857206595390
+h = 1.7: residual 4.2e-17, lam 0.195858099158955
+h = 1.6: residual 8.9e-17, lam 0.195859441343486
+t = -0.9898 mu = 5.022245e-02: residual 4.1e-17, lam 0.195861575194085
+t = -0.9096 mu = 5.365248e-02: residual 3.4e-17, lam 0.195862467065073
+t = -0.7557 mu = 6.023466e-02: residual 4.9e-17, lam 0.195864359270366
+t = -0.5406 mu = 6.943575e-02: residual 6.0e-17, lam 0.195867412808299
+t = -0.2817 mu = 8.051032e-02: residual 4.6e-17, lam 0.195871741553592
+t = +0.0000 mu = 9.256118e-02: residual 3.9e-17, lam 0.195877292741611
+t = +0.2817 mu = 1.046120e-01: residual 5.1e-17, lam 0.195883746142925
+t = +0.5406 mu = 1.156866e-01: residual 3.6e-17, lam 0.195890482969020
+t = +0.7557 mu = 1.248877e-01: residual 5.4e-17, lam 0.195896663363474
+t = +0.9096 mu = 1.314699e-01: residual 3.0e-17, lam 0.195901401567133
+t = +0.9898 mu = 1.348999e-01: residual 4.7e-17, lam 0.195903972263188
+  test t = -1.000: ||zbar(t) - z|| = 8.32e-14
+  test t = -0.667: ||zbar(t) - z|| = 6.05e-14
+  test t = -0.333: ||zbar(t) - z|| = 3.65e-14
+  test t = +0.000: ||zbar(t) - z|| = 3.15e-14
+  test t = +0.333: ||zbar(t) - z|| = 4.13e-14
+  test t = +0.667: ||zbar(t) - z|| = 6.00e-14
+  test t = +1.000: ||zbar(t) - z|| = 5.79e-14
+prepared data/bdepth/p3_d2.npz: p3 mu in [0.049787068367863944, 0.1353352832366127] N=2400 Mg=1200 dx=10 dg=3 dB=8 D=10; interpolation error 8.32e-14 [67s]

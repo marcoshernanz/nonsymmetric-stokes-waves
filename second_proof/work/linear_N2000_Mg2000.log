@@ -1,0 +1,44 @@
+[    0.1s] N = 2000 Mg = 2000 M = 3000 n = 4002 prec = 128
+[    0.1s] ||gq-1||_Y <= 5.5456683207909617e-08  ||g(1+|D|w)||_Y <= 160.39884831128234  ||g w'||_Y <= 60.18647393257702  ||g||_Y <= 51.38820570350778  rho_{N+1} <= 2.577338024233887e-09
+[    0.1s] eps <= 0.1102375978736268
+[    0.2s] loaded B_N2000_Mg2000.npy
+[    0.5s] B -> arb_mat, row 0
+[    1.9s] B -> arb_mat, row 1000
+[    3.4s] B -> arb_mat, row 2000
+[    4.7s] B -> arb_mat, row 3000
+[    6.1s] B -> arb_mat, row 4000
+[   11.5s] ||B|| <= 232673.510651361
+[   26.3s] W11 columns j in [0,100): omega_chunk <= 4.055e-08, n21_chunk <= 0.0000
+[   41.1s] W11 columns j in [100,200): omega_chunk <= 1.765e-10, n21_chunk <= 0.0000
+[   55.8s] W11 columns j in [200,300): omega_chunk <= 7.605e-11, n21_chunk <= 0.0000
+[   72.4s] W11 columns j in [300,400): omega_chunk <= 1.035e-10, n21_chunk <= 0.0000
+[   89.1s] W11 columns j in [400,500): omega_chunk <= 2.305e-10, n21_chunk <= 0.0000
+[  105.7s] W11 columns j in [500,600): omega_chunk <= 2.757e-10, n21_chunk <= 0.0000
+[  121.7s] W11 columns j in [600,700): omega_chunk <= 1.871e-10, n21_chunk <= 0.0000
+[  135.8s] W11 columns j in [700,800): omega_chunk <= 2.241e-10, n21_chunk <= 0.0000
+[  151.1s] W11 columns j in [800,900): omega_chunk <= 4.548e-10, n21_chunk <= 0.0000
+[  166.4s] W11 columns j in [900,1000): omega_chunk <= 1.317e-09, n21_chunk <= 0.0000
+[  181.2s] W11 columns j in [1000,1100): omega_chunk <= 4.895e-12, n21_chunk <= 0.0001
+[  198.6s] W11 columns j in [1100,1200): omega_chunk <= 1.294e-12, n21_chunk <= 0.0002
+[  218.0s] W11 columns j in [1200,1300): omega_chunk <= 2.789e-13, n21_chunk <= 0.0003
+[  233.0s] W11 columns j in [1300,1400): omega_chunk <= 1.071e-13, n21_chunk <= 0.0007
+[  248.2s] W11 columns j in [1400,1500): omega_chunk <= 3.889e-14, n21_chunk <= 0.0014
+[  262.0s] W11 columns j in [1500,1600): omega_chunk <= 1.731e-14, n21_chunk <= 0.0030
+[  274.6s] W11 columns j in [1600,1700): omega_chunk <= 1.254e-14, n21_chunk <= 0.0061
+[  289.6s] W11 columns j in [1700,1800): omega_chunk <= 9.733e-15, n21_chunk <= 0.0125
+[  301.6s] W11 columns j in [1800,1900): omega_chunk <= 1.235e-14, n21_chunk <= 0.0257
+[  313.6s] W11 columns j in [1900,2000): omega_chunk <= 1.609e-14, n21_chunk <= 0.0531
+[  314.6s] W11 columns j in [2000,2001): omega_chunk <= 2.412e-11, n21_chunk <= 0.0531
+[  314.6s] omega = ||I - B W11|| <= 4.054836344482386e-08   n21 = ||W21|| <= 0.05310444151916482
+[  325.4s] W12 columns j in [2001,2101): ||B W12 chunk|| <= 2.4541e-02
+[  390.9s] W12 columns j in [2501,2601): ||B W12 chunk|| <= 1.8983e-04
+[  462.3s] W12 columns j in [3001,3101): ||B W12 chunk|| <= 2.1202e-06
+[  527.3s] W12 columns j in [3501,3601): ||B W12 chunk|| <= 5.1135e-08
+[  591.8s] W12 columns j in [4001,4101): ||B W12 chunk|| <= 2.1082e-08
+[  662.4s] W12 columns j in [4501,4601): ||B W12 chunk|| <= 7.1671e-11
+[  737.1s] W12 columns j in [5001,5101): ||B W12 chunk|| <= 6.6037e-13
+[  815.7s] W12 columns j in [5501,5601): ||B W12 chunk|| <= 5.1367e-15
+[  891.8s] W12 columns j in [6001,6101): ||B W12 chunk|| <= 4.2119e-17
+[  959.6s] W12 columns j in [6501,6601): ||B W12 chunk|| <= 2.4381e-19
+[ 1010.2s] e12B = ||B W12|| <= 0.02454103270443817
+[ 1010.2s] written linear_N2000_Mg2000.json

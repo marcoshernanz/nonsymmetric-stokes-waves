@@ -1,0 +1,11 @@
+python -m nsw.verify_depth prepare data/proof/p6a_i6.npz 2 2400 1200 data/depth/h2.npz 12 8 6 5 4 3.5 3 2.5
+h = 12.0: residual 1.7e-16, beta 1.3e-18, a_0 -1.050923e-02
+h = 8.0: residual 1.8e-16, beta 1.4e-18, a_0 -1.050923e-02
+h = 6.0: residual 1.3e-16, beta 2.8e-18, a_0 -1.050923e-02
+h = 5.0: residual 1.8e-16, beta 2.1e-18, a_0 -1.050923e-02
+h = 4.0: residual 2.2e-16, beta 2.1e-18, a_0 -1.050921e-02
+h = 3.5: residual 1.6e-16, beta 3.2e-18, a_0 -1.050918e-02
+h = 3.0: residual 1.1e-16, beta 1.7e-18, a_0 -1.050909e-02
+h = 2.5: residual 1.9e-16, beta 1.7e-18, a_0 -1.050884e-02
+h = 2.0: residual 1.7e-16, beta 3.9e-18, a_0 -1.050806e-02
+prepared data/depth/h2.npz: h=2.0 M=2400 Mg=1200 lam=0.19582586464193408 residual 1.7e-16; c^2 = 0.195825864609 on the grid with relative spread 2.7e-09

@@ -1,0 +1,22 @@
+python -m nsw.verify_sub prepare s2 0.4425983541 2400 1200 data/sub
+s2: eigenvalue +2.272e-11 at c0 = 0.4425983541; zero at s = 0: c = 0.442598354110, residual 4.8e-17, height 0.13498701
+s2: N=2400 Mg=1200 start residual 7.0e-17  c = 0.442598354110
+  segment 0 desing [0, 1] dx=6 dg=3: Newton residual 8.3e-17, interpolation error 6.37e-14, c from 0.4425983541 to 0.4425983438  -> data/sub/s2_00.npz [29s]
+       34.30 real        33.26 user         0.63 sys
+          1353531392  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+              116433  page reclaims
+                  78  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                   0  signals received
+                   7  voluntary context switches
+                9754  involuntary context switches
+        195858258471  instructions retired
+         71814496689  cycles elapsed
+          1346930224  peak memory footprint

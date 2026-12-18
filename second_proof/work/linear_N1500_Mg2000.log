@@ -1,0 +1,38 @@
+[    0.1s] N = 1500 Mg = 2000 M = 3000 n = 3002 prec = 128
+[    0.1s] ||gq-1||_Y <= 5.5456683207909617e-08  ||g(1+|D|w)||_Y <= 160.39884831128234  ||g w'||_Y <= 60.18647393257702  ||g||_Y <= 51.38820570350778  rho_{N+1} <= 2.1876634122325126e-07
+[    0.1s] eps <= 0.14695897183634285
+[    0.1s] loaded B_N1500_Mg2000.npy
+[    0.5s] B -> arb_mat, row 0
+[    1.6s] B -> arb_mat, row 1000
+[    2.8s] B -> arb_mat, row 2000
+[    4.2s] B -> arb_mat, row 3000
+[    7.4s] ||B|| <= 232669.99909201745
+[   22.0s] W11 columns j in [0,100): omega_chunk <= 1.544e-07, n21_chunk <= 0.0013
+[   36.1s] W11 columns j in [100,200): omega_chunk <= 2.134e-10, n21_chunk <= 0.0000
+[   49.1s] W11 columns j in [200,300): omega_chunk <= 1.773e-10, n21_chunk <= 0.0000
+[   60.0s] W11 columns j in [300,400): omega_chunk <= 5.408e-11, n21_chunk <= 0.0000
+[   70.0s] W11 columns j in [400,500): omega_chunk <= 7.645e-11, n21_chunk <= 0.0001
+[   80.8s] W11 columns j in [500,600): omega_chunk <= 1.543e-10, n21_chunk <= 0.0001
+[   91.7s] W11 columns j in [600,700): omega_chunk <= 8.073e-11, n21_chunk <= 0.0003
+[  101.9s] W11 columns j in [700,800): omega_chunk <= 2.323e-10, n21_chunk <= 0.0005
+[  111.5s] W11 columns j in [800,900): omega_chunk <= 2.252e-10, n21_chunk <= 0.0011
+[  121.3s] W11 columns j in [900,1000): omega_chunk <= 3.699e-10, n21_chunk <= 0.0021
+[  132.4s] W11 columns j in [1000,1100): omega_chunk <= 1.474e-12, n21_chunk <= 0.0043
+[  141.8s] W11 columns j in [1100,1200): omega_chunk <= 2.359e-13, n21_chunk <= 0.0086
+[  151.5s] W11 columns j in [1200,1300): omega_chunk <= 8.097e-14, n21_chunk <= 0.0173
+[  161.5s] W11 columns j in [1300,1400): omega_chunk <= 1.472e-14, n21_chunk <= 0.0348
+[  172.5s] W11 columns j in [1400,1500): omega_chunk <= 8.568e-15, n21_chunk <= 0.0709
+[  173.2s] W11 columns j in [1500,1501): omega_chunk <= 2.871e-11, n21_chunk <= 0.0708
+[  173.2s] omega = ||I - B W11|| <= 1.5440985573396585e-07   n21 = ||W21|| <= 0.07086511656615406
+[  181.7s] W12 columns j in [1501,1601): ||B W12 chunk|| <= 3.3038e-02
+[  225.1s] W12 columns j in [2001,2101): ||B W12 chunk|| <= 6.9492e-04
+[  272.3s] W12 columns j in [2501,2601): ||B W12 chunk|| <= 2.9729e-06
+[  320.4s] W12 columns j in [3001,3101): ||B W12 chunk|| <= 6.1230e-08
+[  354.5s] W12 columns j in [3501,3601): ||B W12 chunk|| <= 2.1449e-08
+[  388.3s] W12 columns j in [4001,4101): ||B W12 chunk|| <= 7.3175e-11
+[  417.9s] W12 columns j in [4501,4601): ||B W12 chunk|| <= 6.7400e-13
+[  459.2s] W12 columns j in [5001,5101): ||B W12 chunk|| <= 5.2414e-15
+[  495.6s] W12 columns j in [5501,5601): ||B W12 chunk|| <= 4.2978e-17
+[  531.9s] W12 columns j in [6001,6101): ||B W12 chunk|| <= 2.4816e-19
+[  560.5s] e12B = ||B W12|| <= 0.033037549277148005
+[  560.5s] written linear_N1500_Mg2000.json

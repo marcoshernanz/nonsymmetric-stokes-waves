@@ -1,0 +1,8 @@
+stokes: N=2400 Mg=1200 start residual 0.0e+00  c = 0.408248290464
+  segment 0 desing [0, -0.01] dx=10 dg=4: Newton residual 1.1e-16, interpolation error 7.80e-14, c from 0.4082483095 to 0.4089842660  -> data/seg/stokes_00.npz [53s]
+  segment 1 orig [0.0201098, 0.05] dx=10 dg=4: Newton residual 1.9e-17, interpolation error 1.90e-13, c from 0.4090032084 to 0.4128389525  -> data/seg/stokes_01.npz [71s]
+  segment 2 orig [0.05, 0.08] dx=10 dg=4: Newton residual 4.0e-17, interpolation error 3.36e-12, c from 0.4128955865 to 0.4201318146  -> data/seg/stokes_02.npz [88s]
+  segment 3 orig [0.08, 0.105] dx=10 dg=4: Newton residual 7.8e-17, interpolation error 3.60e-11, c from 0.4202164831 to 0.4289503275  -> data/seg/stokes_03.npz [104s]
+  segment 4 orig [0.105, 0.122] dx=10 dg=4: Newton residual 9.5e-17, interpolation error 1.27e-10, c from 0.4290365738 to 0.4363778613  -> data/seg/stokes_04.npz [120s]
+  segment 5 orig [0.122, 0.13] dx=10 dg=4: Newton residual 7.6e-17, interpolation error 5.90e-12, c from 0.4364371574 to 0.4401998436  -> data/seg/stokes_05.npz [136s]
+  segment 6 orig [0.13, 0.1355] dx=10 dg=4: Newton residual 8.8e-17, interpolation error 8.58e-12, c from 0.4402328563 to 0.4428250453  -> data/seg/stokes_06.npz [153s]

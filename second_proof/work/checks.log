@@ -1,0 +1,10 @@
+1. F(wbar): Laurent vs DFT   max |difference of midpoints| = 1.321e-38, balls overlap: True
+1. F(random deg 300): Laurent vs DFT   1.444e-33 True
+   ||F(wbar)||_Y in [3.4115819468714138625532475e-13 +/- 3.92e-39]   modes <= 3000: [2.343292495443792312367946e-14 +/- 5.21e-39]   modes > 3000: [3.1772526973270346313164529216744802e-13 +/- 8.33e-48]
+2. L_w k vs (F(w+k)-F(w-k))/2, deg k = 50:  7.637e-37 True
+2. L_w k vs (F(w+k)-F(w-k))/2, deg k = 3500:  1.981e-35 True
+3. columns: closed formula vs direct, 15 values of j, all rows: max |diff| = 1.411e-37, overlap: True
+4. tail columns: largest ratio actual/bound over sampled j > N = 1500 : 0.7273  (must be <= 1)
+5. L_w k: Arb Laurent vs float FFT on a grid: max |diff| = 4.638e-11 (values up to 2249.3)
+time 4.73222017288208
+nice -n 19 $PY checks.py 2000 1500  4.86s user 0.07s system 98% cpu 5.032 total

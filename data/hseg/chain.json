@@ -1,0 +1,404 @@
+{
+ "depth": 2.0,
+ "chain": [
+  [
+   "stokes",
+   [
+    "stokes_00",
+    "stokes_01",
+    "stokes_02",
+    "stokes_03",
+    "stokes_04",
+    "stokes_05",
+    "stokes_06"
+   ]
+  ],
+  [
+   "p3",
+   [
+    "p3_00",
+    "p3_01",
+    "p3_02"
+   ]
+  ],
+  [
+   "p36",
+   [
+    "p36_00",
+    "p36_01",
+    "p36_02",
+    "p36_03",
+    "p36_04"
+   ]
+  ],
+  [
+   "p6b",
+   [
+    "p6b_00",
+    "p6b_01",
+    "p6b_02",
+    "p6b_03",
+    "p6b_04"
+   ]
+  ]
+ ],
+ "end": "data/dseg/d1",
+ "end_t": [
+  -1.0,
+  -0.9999999999999999
+ ],
+ "points": {
+  "p3": {
+   "lam": [
+    0.19585621403500852,
+    0.19585621436332556
+   ],
+   "sqrt_lam": [
+    0.44255645293567464,
+    0.44255645330661275
+   ],
+   "c": [
+    0.4425564526566375,
+    0.4425564535837899
+   ],
+   "mean_depth": [
+    2.0105168890403946,
+    2.0105168893687115
+   ]
+  },
+  "p36": {
+   "lam": [
+    0.19582060500849813,
+    0.19582060559845732
+   ],
+   "sqrt_lam": [
+    0.4425162200513034,
+    0.44251622071790975
+   ],
+   "c": [
+    0.4425162195502853,
+    0.4425162212163623
+   ],
+   "mean_depth": [
+    2.0105103777037683,
+    2.0105103782937275
+   ]
+  },
+  "p6b": {
+   "lam": [
+    0.1958359336985159,
+    0.19583593474105968
+   ],
+   "sqrt_lam": [
+    0.44253353963118763,
+    0.44253354080913193
+   ],
+   "c": [
+    0.44253353874319534,
+    0.4425335416872939
+   ],
+   "mean_depth": [
+    2.0105129576656395,
+    2.0105129587081834
+   ]
+  }
+ },
+ "junctions": [
+  {
+   "label": "stokes_00 -> stokes_01",
+   "target": "stokes_01",
+   "t_lo": -0.9999998000020361,
+   "t_hi": -0.9999997999980011,
+   "dist": 3.4769034638508113e-13,
+   "rho": 9.034446400536253e-14,
+   "r_unique": 0.007590335895761769,
+   "ok": true
+  },
+  {
+   "label": "stokes_01 -> stokes_02",
+   "target": "stokes_02",
+   "t_lo": -1.0,
+   "t_hi": -1.0,
+   "dist": 2.3939215207388777e-12,
+   "rho": 2.154180812226867e-13,
+   "r_unique": 0.003370669557084475,
+   "ok": true
+  },
+  {
+   "label": "stokes_02 -> stokes_03",
+   "target": "stokes_03",
+   "t_lo": -1.0,
+   "t_hi": -1.0,
+   "dist": 2.3497644986502617e-11,
+   "rho": 3.855880239501403e-12,
+   "r_unique": 0.001282919616774756,
+   "ok": true
+  },
+  {
+   "label": "stokes_03 -> stokes_04",
+   "target": "stokes_04",
+   "t_lo": -1.0,
+   "t_hi": -1.0,
+   "dist": 1.0092871179223769e-10,
+   "rho": 4.1404151013096756e-11,
+   "r_unique": 0.0004486241990338412,
+   "ok": true
+  },
+  {
+   "label": "stokes_04 -> stokes_05",
+   "target": "stokes_05",
+   "t_lo": -1.0,
+   "t_hi": -1.0,
+   "dist": 1.3060228649353768e-10,
+   "rho": 1.479357251708898e-10,
+   "r_unique": 0.0002048346065118116,
+   "ok": true
+  },
+  {
+   "label": "stokes_05 -> stokes_06",
+   "target": "stokes_06",
+   "t_lo": -1.0,
+   "t_hi": -1.0,
+   "dist": 1.097892953721116e-11,
+   "rho": 6.943281211084877e-12,
+   "r_unique": 9.160110022341313e-05,
+   "ok": true
+  },
+  {
+   "label": "bifurcation point of p3",
+   "target": "stokes_06",
+   "t_lo": 0.7809781873957381,
+   "t_hi": 0.7809782271917981,
+   "dist": 5.154909784078286e-09,
+   "rho": 1.6415829707816626e-10,
+   "r_unique": 9.160110022341313e-05,
+   "ok": true
+  },
+  {
+   "label": "p3_00 -> p3_01",
+   "target": "p3_01",
+   "t_lo": -1.0,
+   "t_hi": -1.0,
+   "dist": 4.744289142037157e-13,
+   "rho": 1.6415829707816626e-10,
+   "r_unique": 1.6128459518508053e-07,
+   "ok": true
+  },
+  {
+   "label": "p3_01 -> p3_02",
+   "target": "p3_02",
+   "t_lo": -1.0,
+   "t_hi": -1.0,
+   "dist": 3.1591623345346797e-13,
+   "rho": 2.1784016537435894e-10,
+   "r_unique": 6.089813584395125e-07,
+   "ok": true
+  },
+  {
+   "label": "bifurcation point of p36",
+   "target": "p3_02",
+   "t_lo": 0.336291611947754,
+   "t_hi": 0.33629500456214256,
+   "dist": 1.841446177651763e-08,
+   "rho": 2.949793653555914e-10,
+   "r_unique": 6.089813584395125e-07,
+   "ok": true
+  },
+  {
+   "label": "p36_00 -> p36_01",
+   "target": "p36_01",
+   "t_lo": -1.0,
+   "t_hi": -1.0,
+   "dist": 2.4936393133093157e-12,
+   "rho": 2.949793653555914e-10,
+   "r_unique": 2.4378079543316083e-08,
+   "ok": true
+  },
+  {
+   "label": "p36_01 -> p36_02",
+   "target": "p36_02",
+   "t_lo": -1.0,
+   "t_hi": -1.0,
+   "dist": 7.373302813718475e-13,
+   "rho": 3.269225501934186e-10,
+   "r_unique": 4.8477957330169534e-08,
+   "ok": true
+  },
+  {
+   "label": "p36_02 -> p36_03",
+   "target": "p36_03",
+   "t_lo": -1.0,
+   "t_hi": -1.0,
+   "dist": 9.771464243660794e-13,
+   "rho": 3.8860822388076985e-10,
+   "r_unique": 9.561197712810308e-08,
+   "ok": true
+  },
+  {
+   "label": "p36_03 -> p36_04",
+   "target": "p36_04",
+   "t_lo": -1.0,
+   "t_hi": -1.0,
+   "dist": 8.316339110391421e-13,
+   "rho": 4.905990333801555e-10,
+   "r_unique": 1.9144650634425e-07,
+   "ok": true
+  },
+  {
+   "label": "bifurcation point of p6b",
+   "target": "p36_04",
+   "t_lo": 0.10270473737738027,
+   "t_hi": 0.10270789984505113,
+   "dist": 2.4239139968783118e-08,
+   "rho": 5.212716256103019e-10,
+   "r_unique": 1.9144650634425e-07,
+   "ok": true
+  },
+  {
+   "label": "p6b_00 -> p6b_01",
+   "target": "p6b_01",
+   "t_lo": -1.0,
+   "t_hi": -1.0,
+   "dist": 8.069495125790227e-12,
+   "rho": 5.212716256103019e-10,
+   "r_unique": 8.333881674565046e-08,
+   "ok": true
+  },
+  {
+   "label": "p6b_01 -> p6b_02",
+   "target": "p6b_02",
+   "t_lo": -1.0,
+   "t_hi": -1.0,
+   "dist": 5.861853392907089e-11,
+   "rho": 6.380555741050065e-10,
+   "r_unique": 9.648809484568289e-08,
+   "ok": true
+  },
+  {
+   "label": "p6b_02 -> p6b_03",
+   "target": "p6b_03",
+   "t_lo": -1.0,
+   "t_hi": -1.0,
+   "dist": 4.898713108843022e-11,
+   "rho": 1.0632920265657406e-09,
+   "r_unique": 1.355133775179009e-07,
+   "ok": true
+  },
+  {
+   "label": "p6b_03 -> p6b_04",
+   "target": "p6b_04",
+   "t_lo": -1.0,
+   "t_hi": -1.0,
+   "dist": 3.042645369541352e-12,
+   "rho": 2.4679255924592263e-09,
+   "r_unique": 2.0998904379648606e-07,
+   "ok": true
+  },
+  {
+   "label": "data/dseg/d1 at t* = -1 + [1.033e-16, 1.033e-16] (mu = exp(-2h))",
+   "target": "p6b_04",
+   "t_lo": 0.6741420827495823,
+   "t_hi": 0.6741427250763689,
+   "dist": 2.876902230960659e-08,
+   "rho": 1.237071812176471e-10,
+   "r_unique": 2.0998904379648606e-07,
+   "ok": true
+  }
+ ],
+ "ok": true,
+ "log": [
+  "depth h = 2.0",
+  "stokes: stokes_00 (desing [0, -0.01] r <= 9.03e-14, r_u >= 8.68e-03), stokes_01 (orig [0.0201098, 0.05] r <= 2.15e-13, r_u >= 7.59e-03), stokes_02 (orig [0.05, 0.08] r <= 3.86e-12, r_u >= 3.37e-03), stokes_03 (orig [0.08, 0.105] r <= 4.14e-11, r_u >= 1.28e-03), stokes_04 (orig [0.105, 0.122] r <= 1.48e-10, r_u >= 4.49e-04), stokes_05 (orig [0.122, 0.13] r <= 6.94e-12, r_u >= 2.05e-04), stokes_06 (orig [0.13, 0.1355] r <= 5.33e-10, r_u >= 9.16e-05)",
+  "p3: p3_00 (desing [0, 1] r <= 1.64e-10, r_u >= 1.94e-07), p3_01 (orig [1e-05, 3.5e-05] r <= 2.18e-10, r_u >= 1.61e-07), p3_02 (orig [3.5e-05, 6.5e-05] r <= 2.80e-10, r_u >= 6.09e-07)",
+  "p36: p36_00 (desing [0, 1] r <= 2.95e-10, r_u >= 2.82e-08), p36_01 (orig [1e-05, 2e-05] r <= 3.27e-10, r_u >= 2.44e-08), p36_02 (orig [2e-05, 4e-05] r <= 3.89e-10, r_u >= 4.85e-08), p36_03 (orig [4e-05, 8e-05] r <= 4.91e-10, r_u >= 9.56e-08), p36_04 (orig [8e-05, 0.000115] r <= 5.12e-10, r_u >= 1.91e-07)",
+  "p6b: p6b_00 (desing [0, 1] r <= 5.21e-10, r_u >= 9.08e-08), p6b_01 (orig [1e-05, 2e-05] r <= 6.38e-10, r_u >= 8.33e-08), p6b_02 (orig [2e-05, 4e-05] r <= 1.06e-09, r_u >= 9.65e-08), p6b_03 (orig [4e-05, 8e-05] r <= 2.47e-09, r_u >= 1.36e-07), p6b_04 (orig [8e-05, 0.00012] r <= 5.20e-09, r_u >= 2.10e-07)",
+  "bifurcation point of p3: lam^(1/2) in [0.4425564529357, 0.4425564533066], c in [0.4425564526566, 0.4425564535838], mean depth in [2.0105168890, 2.0105168894]",
+  "bifurcation point of p36: lam^(1/2) in [0.4425162200513, 0.4425162207179], c in [0.4425162195503, 0.4425162212164], mean depth in [2.0105103777, 2.0105103783]",
+  "bifurcation point of p6b: lam^(1/2) in [0.4425335396312, 0.4425335408091], c in [0.4425335387432, 0.4425335416873], mean depth in [2.0105129577, 2.0105129587]",
+  "stokes_00 -> stokes_01: t* in [-0.999999800002, -0.999999799998] of stokes_01: ||zbar - xbar|| <= 3.477e-13, rho = 9.034e-14, r_u = 7.590e-03  OK",
+  "stokes_01 -> stokes_02: t* in [-1.000000000000, -1.000000000000] of stokes_02: ||zbar - xbar|| <= 2.394e-12, rho = 2.154e-13, r_u = 3.371e-03  OK",
+  "stokes_02 -> stokes_03: t* in [-1.000000000000, -1.000000000000] of stokes_03: ||zbar - xbar|| <= 2.350e-11, rho = 3.856e-12, r_u = 1.283e-03  OK",
+  "stokes_03 -> stokes_04: t* in [-1.000000000000, -1.000000000000] of stokes_04: ||zbar - xbar|| <= 1.009e-10, rho = 4.140e-11, r_u = 4.486e-04  OK",
+  "stokes_04 -> stokes_05: t* in [-1.000000000000, -1.000000000000] of stokes_05: ||zbar - xbar|| <= 1.306e-10, rho = 1.479e-10, r_u = 2.048e-04  OK",
+  "stokes_05 -> stokes_06: t* in [-1.000000000000, -1.000000000000] of stokes_06: ||zbar - xbar|| <= 1.098e-11, rho = 6.943e-12, r_u = 9.160e-05  OK",
+  "bifurcation point of p3: t* in [0.780978187396, 0.780978227192] of stokes_06: ||zbar - xbar|| <= 5.155e-09, rho = 1.642e-10, r_u = 9.160e-05  OK",
+  "p3_00 -> p3_01: t* in [-1.000000000000, -1.000000000000] of p3_01: ||zbar - xbar|| <= 4.744e-13, rho = 1.642e-10, r_u = 1.613e-07  OK",
+  "p3_01 -> p3_02: t* in [-1.000000000000, -1.000000000000] of p3_02: ||zbar - xbar|| <= 3.159e-13, rho = 2.178e-10, r_u = 6.090e-07  OK",
+  "bifurcation point of p36: t* in [0.336291611948, 0.336295004562] of p3_02: ||zbar - xbar|| <= 1.841e-08, rho = 2.950e-10, r_u = 6.090e-07  OK",
+  "p36_00 -> p36_01: t* in [-1.000000000000, -1.000000000000] of p36_01: ||zbar - xbar|| <= 2.494e-12, rho = 2.950e-10, r_u = 2.438e-08  OK",
+  "p36_01 -> p36_02: t* in [-1.000000000000, -1.000000000000] of p36_02: ||zbar - xbar|| <= 7.373e-13, rho = 3.269e-10, r_u = 4.848e-08  OK",
+  "p36_02 -> p36_03: t* in [-1.000000000000, -1.000000000000] of p36_03: ||zbar - xbar|| <= 9.771e-13, rho = 3.886e-10, r_u = 9.561e-08  OK",
+  "p36_03 -> p36_04: t* in [-1.000000000000, -1.000000000000] of p36_04: ||zbar - xbar|| <= 8.316e-13, rho = 4.906e-10, r_u = 1.914e-07  OK",
+  "bifurcation point of p6b: t* in [0.102704737377, 0.102707899845] of p36_04: ||zbar - xbar|| <= 2.424e-08, rho = 5.213e-10, r_u = 1.914e-07  OK",
+  "p6b_00 -> p6b_01: t* in [-1.000000000000, -1.000000000000] of p6b_01: ||zbar - xbar|| <= 8.069e-12, rho = 5.213e-10, r_u = 8.334e-08  OK",
+  "p6b_01 -> p6b_02: t* in [-1.000000000000, -1.000000000000] of p6b_02: ||zbar - xbar|| <= 5.862e-11, rho = 6.381e-10, r_u = 9.649e-08  OK",
+  "p6b_02 -> p6b_03: t* in [-1.000000000000, -1.000000000000] of p6b_03: ||zbar - xbar|| <= 4.899e-11, rho = 1.063e-09, r_u = 1.355e-07  OK",
+  "p6b_03 -> p6b_04: t* in [-1.000000000000, -1.000000000000] of p6b_04: ||zbar - xbar|| <= 3.043e-12, rho = 2.468e-09, r_u = 2.100e-07  OK",
+  "data/dseg/d1 at t* = -1 + [1.033e-16, 1.033e-16] (mu = exp(-2h)): t* in [0.674142082750, 0.674142725076] of p6b_04: ||zbar - xbar|| <= 2.877e-08, rho = 1.237e-10, r_u = 2.100e-07  OK",
+  "all junctions: OK"
+ ],
+ "code_sha256": {
+  "__init__.py": "167cc69ca975b411238ab3ac6e57c3f112f37d2e54740e615cb22425ec9e8975",
+  "cheb.py": "28e3b06efee9ce479f71882a30bbe361ad662421aef93e6dd308f237b89e5d5e",
+  "depth.py": "6f45ea2a352ec801b1a43b9c857ff6530a05b440ce29aa31f97870c2b5383e7f",
+  "desing.py": "f3d95aece0283ed0d13c2281ed3dfb20c7ea7ad4a8061343f30b307d00c69a86",
+  "kernel.c": "8dc2369075c0ea7fe71426771191d1251528bd3cc9cb10e9dfdba33ec7244a68",
+  "kernel.py": "2c55f177ff41d484c39bfa513467db2aa7981521c23b3beded6062f8a5711b95",
+  "mr.py": "e856310f68d583d06638b791850c195d691bb139add20a9b8191795d48a5803f",
+  "nk.py": "af404db7bf1bf9847792c2da8b72e636c1c535c76edbfb4d1fe3d6a2c1f9c5e0",
+  "numerics.py": "a2cb339468a262d971579b7583c3f27694d659c5eaf7d16f26b88f460d5d1475",
+  "opblocks.py": "81fde8ed362f4babb2b8ffbb833bba8547f89b9639f3a2e072496bb6c90f9965",
+  "segment.py": "861f34d62f68d97c22442c4b55efe16f587319f375b5ab6e1d19be06e785ea4d",
+  "trig.py": "663dabccff4dedc2d90abcfa4a6deacf6f8106d0be2384326cad1f3994bd3345",
+  "verify_chain.py": "a7e01415b249fcf1fef226dcddb8d47441468b8f8cb9b439f4677ec754462996",
+  "verify_hchain.py": "e724d4dea12c7345092d8d676074ba7d568e21d0ade44543e43c4b65db6ea627",
+  "verify_point.py": "3722f343ba530e465c91cb6105090a16ac3d5d4f5525961cd480500cfce8e077",
+  "verify_seg.py": "b784ec4e159ada0a7f048c825c6b3d721f0c967b1057aee1a72845629e9b795b"
+ },
+ "inputs": {
+  "stokes_00": "a95653c1b16660c3642eb69cbeadeddf9964c4c2c1caa4b1e59bf1408c864cbc",
+  "stokes_01": "3820eebe7915724cedd979d2e189e750d0b11f8e042dcd7c517d74869606c93c",
+  "stokes_02": "aa60070f323a17c9f62c65360da94f314cfbecbcc026dab181a4f4297232ab9d",
+  "stokes_03": "09b5eec9bbaba1f9cc5628c98f032d748466db6b3976befc22a77afcbf6871fa",
+  "stokes_04": "d2f7db6a34a48f0f4eaa2de3397597656fd87aaf01e4e5ceaa7d16424b32d538",
+  "stokes_05": "ba3820bbd8fb73d5326877f53949106be4d54c59521640f01289ab7275674c19",
+  "stokes_06": "7aefd6cd45abe8b27788cb7f7fecf7bd7a24236624cad82e9707acbe82d34d4e",
+  "p3_00": "76cf17e879b77a6e7f3ab3b6a5de59df732db0537935ded55da11395bfa13af4",
+  "p3_01": "c40177d92d38cbbbc6f23ea0e6117683717987f2d1a61bf0b72bdbb25d26b579",
+  "p3_02": "2d1fa0108a6a7484eccd587394242646214e8be755bd85858d3fde36979c2fc0",
+  "p36_00": "315589607e505fe5117222ab91d62af6df33617aa065763428069f64ae37e207",
+  "p36_01": "c509aa94ee3fd0660f4b6207af904d3d7b4f0161be9dda1088c4a61c17975830",
+  "p36_02": "4e31c0dc882309eef9679c31ff5ebb4511557c3c7a66ea8d8edbd0a2380ae72e",
+  "p36_03": "d12d78f5723fdc6b94e66efb746631299f04b06d47835b27f6c378a8dad03c2f",
+  "p36_04": "b7d713e87c6db111a6f5cbaacce13c23dbfa4359a172b1caa5c303ddd1e284ba",
+  "p6b_00": "15bbc7f431c72ec13878f21b5c739c5719167f28f554c2c59716cd93e74999cb",
+  "p6b_01": "373b0dcd142fbb3115e294da1396093ca09e699631ccebceb06c2d6070c37f1a",
+  "p6b_02": "a7a2d4e03aea9aaa2c9404966b7003933fe7a8048438d95d90acff21e7d2bfa1",
+  "p6b_03": "e9ab4fc974f4b80110131e93894fa9f5ba7f4ca56125a561940d48fc3cb97202",
+  "p6b_04": "b6304f8fd0fc5b905af83d159c63ba57745d794af9aa9aebe7785d21eea91846",
+  "data/dseg/d1.npz": "9e48ed04cc216bae6801fb2301e3e966a36b5b3b5f01e6663160cb99ae16aa58",
+  "data/dseg/d1.json": "26799dd45d6408fc0db21160d2eedcd78c972d0c091ca193bb5cee4cf56a3365"
+ },
+ "results": {
+  "data/hseg/stokes_00.json": "ff53e45c06e9d691e03271e45def8c7abc0f480e85dc97700c4238fefe1d27d0",
+  "data/hseg/stokes_01.json": "639b6fd3f99f1d7c2587f0d25363aa295a435b4c2ae5fcb2e3d63d9e27c101ce",
+  "data/hseg/stokes_02.json": "8464ef7e411618f6116fc5ee82951b3072c7b94e6f855667f3e74a4001ed73ef",
+  "data/hseg/stokes_03.json": "c39e620cccc2858744fca4619ef4f224dc3b54f0d8a06b95113516b912148a35",
+  "data/hseg/stokes_04.json": "38387a6c29f6bc9e00fba07c4d0f0302717223c6e6653b12a81646fd23572089",
+  "data/hseg/stokes_05.json": "c999bcb54c3dd77cf193b3831e23f3daa3094aed7121178efede4736b63bd8b2",
+  "data/hseg/stokes_06.json": "3b88256890d213088f959a6470e41e30822370296828dcd091d77c595ac8ac1e",
+  "data/hseg/p3_00.json": "89bf1004b61e82181b9b97bc6426fb1d0ffcb9a7433a91e66d500f6425e17509",
+  "data/hseg/p3_01.json": "c4434e94c42f88ec9263cef92c54642a63ed1565743c08017db484c848bcb77d",
+  "data/hseg/p3_02.json": "9a28bdd5c357fc833537954eb158d56ec9eca2458510e7d21976910aec96aedb",
+  "data/hseg/p36_00.json": "17109586237b7fda0c20bc0aa538d10ef2e56ce6403d51a02347e130af93641e",
+  "data/hseg/p36_01.json": "8b64980e751a93f5e679dd41175644664faa4e5411a74b92acdbe3049b8d111b",
+  "data/hseg/p36_02.json": "c41a3310317655655f35d49862a6f7491ce5a877452f738b90ee160390b1067a",
+  "data/hseg/p36_03.json": "75100f91c165f3f6dbe5c981294d63f35abbe3c989327507dc474366803b29e2",
+  "data/hseg/p36_04.json": "962002174d5c75d3df48bad6a1268a8846ccdf68a9eeaeaba360ea4091bb34be",
+  "data/hseg/p6b_00.json": "c3d5c3f88aa0ae363d20d1d2ccc3e8e8d9b8553830167ffea168751637f55dc2",
+  "data/hseg/p6b_01.json": "96a03977d7fed0895da2f2a9a643e2b6daa4e53f954a36469fe7816fd0536c82",
+  "data/hseg/p6b_02.json": "c24d1a0d3254777b4a0ca43105bc81b59c0c783f98aab3331bd59e6a7522b159",
+  "data/hseg/p6b_03.json": "ac552a310c5261b6bc90eb490527cca8f044fce1446ae6594509bc7954b68c32",
+  "data/hseg/p6b_04.json": "dc1c85dd1b22a189b9f94e24dfa926d35ca808654f2a881f7d1f06c2f164c45c"
+ }
+}
